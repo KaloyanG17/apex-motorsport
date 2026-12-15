@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
 /*
- * APEX DESIGN TOKENS — names are a SHARED CONTRACT (see ARCHITECTURE.md §Design system).
- * Values are owned by the UI/UX agent and may be tuned; names must not be renamed without coordination.
- * Usage in Tailwind: bg-surface-1, text-ink-2, border-line, text-f1, bg-accent, font-display, etc.
+ * APEX DESIGN TOKENS — names are a SHARED CONTRACT (see ARCHITECTURE.md §6 and DESIGN.md).
+ * Values are owned by the UI/UX agent and may be tuned; names must not be renamed or removed.
+ * New tokens may be added. Usage in Tailwind: bg-surface-1, text-ink-2, border-line, text-f1, bg-accent, font-display …
+ *
+ * Contrast (WCAG 2.x, measured on surface-0 / surface-1 / surface-2):
+ *   ink-1   18.2 / 17.4 / 16.3   body + headlines
+ *   ink-2    9.1 /  8.7 /  8.1   secondary copy (AA + AAA)
+ *   ink-3    5.7 /  5.4 /  5.1   meta only, >= 11px (AA for normal text on surface-0..3; 4.6 on surface-3)
+ *   ink-4    2.3 /  2.2 /  2.0   NON-TEXT only (disabled glyphs, decorative rules)
+ *   accent   5.6 /  5.4 /  5.0   ok as text/icon on dark surfaces
+ *   white on accent        3.6   large text / non-text only  -> filled buttons use accent-strong
+ *   white on accent-strong 4.8   AA for small text
+ *   f1 as text             4.0   large/bold (>= 18px or >= 14px bold) only; f2 5.6, f3 9.7 fine
  */
 @theme {
-  /* Surfaces: near-black → charcoal, layered */
-  --color-surface-0: #07080a;   /* page */
-  --color-surface-1: #0d0f12;   /* panels */
-  --color-surface-2: #14171c;   /* raised */
-  --color-surface-3: #1c2027;   /* hover / inputs */
-  --color-line: #232831;        /* hairline borders */
+  /* Surfaces: near-black → charcoal, layered. Never use pure #000. */
+  --color-surface-0: #07080a; /* page */
+  --color-surface-1: #0d0f12; /* panels */
+  --color-surface-2: #14171c; /* raised */
+  --color-surface-3: #1c2027; /* hover / inputs */
+  --color-line: #232831; /* hairline borders */
   --color-line-strong: #343b47;
 
   /* Ink */
-  --color-ink-1: #f2f4f7;       /* primary text */
-  --color-ink-2: #a3abb8;       /* secondary */
-  --color-ink-3: #6b7482;       /* tertiary / meta */
+  --color-ink-1: #f2f4f7; /* primary text */
+  --color-ink-2: #a7afbc; /* secondary */
+  --color-ink-3: #808998; /* tertiary / meta (>= 11px) */
+  --color-ink-4: #454d59; /* non-text: disabled glyphs, decorative */
 
-  /* Brand accent — signal red-orange, used sparingly */
+  /* Brand accent — signal red-orange, used sparingly (one per view) */
   --color-accent: #ff3b1f;
+  --color-accent-strong: #d92e12; /* filled surfaces carrying small white text */
   --color-accent-ink: #ffffff;
 
   /* Championship identifiers */
@@ -32,7 +44,13 @@
   --color-live: #ff2d55;
   --color-ok: #2fd27a;
   --color-warn: #ffb020;
-  --color-fixture: #b48cff;     /* development-fixture badge */
+  --color-danger: #ff4d4f;
+  --color-fixture: #b48cff; /* development-fixture badge */
+
+  /* Broadcast timing colours (sector / lap classification) */
+  --color-timing-best: #b14cff; /* overall fastest (purple) */
+  --color-timing-pb: #2fd27a; /* personal best (green) */
+  --color-timing-slower: #ffd400; /* slower than PB (yellow) */
 
   /* Tyres */
   --color-tyre-soft: #ff3333;
@@ -41,40 +59,382 @@
   --color-tyre-inter: #39b54a;
   --color-tyre-wet: #0072c6;
 
-  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  /* Overlays */
+  --color-scrim: rgb(4 5 7 / 0.72);
+  --color-focus: #ff3b1f;
+
+  /* Fonts — families injected by src/app/fonts.ts (`fontVariables` on <html>) */
+  --font-display: var(--font-display-family), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: "wdth" 82;
   --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-family), ui-monospace, monospace;
+  --font-mono: var(--font-mono-family), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
 
-  --ease-apex: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Elevation — hairline first, shadow second. Only overlays get real depth. */
+  --shadow-hairline: inset 0 0 0 1px var(--color-line);
+  --shadow-raised: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-overlay: 0 0 0 1px var(--color-line-strong), 0 24px 64px -16px rgb(0 0 0 / 0.8);
+
+  --ease-apex: cubic-bezier(0.2, 0.8, 0.2, 1); /* default ease-out for UI */
+  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1); /* sheets / drawers */
+  --ease-in-out-apex: cubic-bezier(0.65, 0, 0.35, 1); /* on-screen movement */
+
+  --animate-live-pulse: live-pulse 1.6s var(--ease-in-out-apex) infinite;
+  --animate-sweep: sweep 1.4s linear infinite;
+
+  @keyframes live-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
 }
 
 :root {
   color-scheme: dark;
+
+  /* Motion durations (use as duration-[var(--dur-2)] or in framer-motion via the same numbers) */
+  --dur-1: 120ms; /* hover, press, colour */
+  --dur-2: 180ms; /* chips, tabs indicator, tooltips */
+  --dur-3: 240ms; /* dialogs, sheets, popovers */
+
+  /* Image scrims — gradients only where they earn it (legibility over photography) */
+  --scrim-bottom: linear-gradient(
+    to top,
+    rgb(7 8 10 / 0.96) 0%,
+    rgb(7 8 10 / 0.72) 28%,
+    rgb(7 8 10 / 0.18) 62%,
+    rgb(7 8 10 / 0) 100%
+  );
+  --scrim-left: linear-gradient(
+    to right,
+    rgb(7 8 10 / 0.94) 0%,
+    rgb(7 8 10 / 0.66) 38%,
+    rgb(7 8 10 / 0) 78%
+  );
+  --scrim-full: linear-gradient(to top, rgb(7 8 10 / 0.88), rgb(7 8 10 / 0.42));
+
+  /* Layout rhythm */
+  --page-max: 1440px;
+  --page-gutter: clamp(16px, 3.2vw, 40px);
+  --header-h: 56px;
+
+  /* Stacking */
+  --z-sticky: 20;
+  --z-popover: 40;
+  --z-overlay: 60;
+  --z-toast: 80;
 }
 
-html,
-body {
-  background: var(--color-surface-0);
-  color: var(--color-ink-1);
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html,
+  body {
+    background: var(--color-surface-0);
+    color: var(--color-ink-1);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 82;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Tailwind v4 preflight leaves buttons with default cursor */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="option"],
+  [role="radio"] {
+    cursor: pointer;
+  }
+
+  /* One consistent focus language: 2px signal outline, offset off the element */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 55%, transparent);
+    color: #fff;
+  }
+
+  /* Scrollbars — thin, hairline, unobtrusive */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border: 3px solid var(--color-surface-0);
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-4);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-3);
+    opacity: 1;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-::selection {
-  background: color-mix(in oklab, var(--color-accent) 60%, transparent);
-}
+/* ------------------------------------------------------------------ utilities */
 
 /* Tabular figures for any timing/data display */
-.tabular {
+@utility tabular {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "zero";
+}
+
+/* Display-face width presets (Saira variable wdth axis) */
+@utility stretch-compressed {
+  font-variation-settings: "wdth" 62;
+}
+@utility stretch-condensed {
+  font-variation-settings: "wdth" 75;
+}
+@utility stretch-semi {
+  font-variation-settings: "wdth" 88;
+}
+@utility stretch-normal {
+  font-variation-settings: "wdth" 100;
+}
+
+/* Type scale — names avoid `text-*` so tailwind-merge never confuses them with colours */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 78;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 82;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 85;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+@utility type-headline {
+  /* news card headline: display face, sentence case */
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 88;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+@utility type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-ink-3);
+}
+@utility type-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-3);
+}
+@utility type-data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "zero";
+}
+@utility type-number {
+  /* big stat numerals */
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+}
+
+/* Broadcast motifs ---------------------------------------------------- */
+
+/* Parallelogram "timing tower" cut: right edge slanted */
+@utility slant-r {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+  padding-right: calc(0.5em + 0.375rem);
+}
+/* Both edges slanted (lower-third tab) */
+@utility slant-x {
+  clip-path: polygon(0.45em 0, 100% 0, calc(100% - 0.45em) 100%, 0 100%);
+  padding-inline: calc(0.45em + 0.375rem);
+}
+
+/* Team colour accent bar on the leading edge. Set style={{"--team": color}} */
+@utility team-bar {
+  box-shadow: inset 3px 0 0 0 var(--team, var(--color-line-strong));
+}
+@utility team-bar-top {
+  box-shadow: inset 0 2px 0 0 var(--team, var(--color-line-strong));
+}
+
+/* Short accent tick above a heading */
+@utility tick {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -0.625rem;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--tick, var(--color-accent));
+  }
+}
+
+/* Diagonal hatching for placeholders / missing imagery / unavailable data */
+@utility hatch {
+  background-color: var(--color-surface-1);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in oklab, var(--color-line) 70%, transparent) 7px 8px
+  );
+}
+
+/* Image scrims */
+@utility scrim-bottom {
+  background-image: var(--scrim-bottom);
+}
+@utility scrim-left {
+  background-image: var(--scrim-left);
+}
+@utility scrim-full {
+  background-image: var(--scrim-full);
+}
+
+/* Restrained glass — OVERLAYS ONLY (sticky header, dialogs over imagery) */
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-surface-1) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Page container (12-col grid lives inside) */
+@utility page-container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+@utility grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 24px;
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+/* Standard focus ring for custom focus targets (e.g. containers using :focus-within) */
+@utility focus-ring {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Visually hidden but available to screen readers (alias of sr-only for clarity) */
+@utility visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,6 +442,8 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,0 +1,54 @@
+[
+ {
+  "position": 1,
+  "driver_number": 3,
+  "number_of_laps": 58,
+  "points": 25,
+  "dnf": false,
+  "dns": false,
+  "dsq": false,
+  "duration": 5256.635,
+  "gap_to_leader": 0,
+  "meeting_key": 1302,
+  "session_key": 11436
+ },
+ {
+  "position": 4,
+  "driver_number": 63,
+  "number_of_laps": 58,
+  "points": 12,
+  "dnf": false,
+  "dns": false,
+  "dsq": false,
+  "gap_to_leader": 9.533,
+  "duration": 5266.168,
+  "meeting_key": 1302,
+  "session_key": 11436
+ },
+ {
+  "position": 5,
+  "driver_number": 1,
+  "number_of_laps": 58,
+  "points": 10,
+  "dnf": false,
+  "dns": false,
+  "dsq": false,
+  "gap_to_leader": 13.79,
+  "duration": 5270.425,
+  "meeting_key": 1302,
+  "session_key": 11436
+ },
+ {
+  "position": null,
+  "driver_number": 41,
+  "number_of_laps": 0,
+  "points": 0,
+  "dnf": true,
+  "dns": false,
+  "dsq": false,
+  "gap_to_leader": null,
+  "duration": null,
+  "meeting_key": 1302,
+  "session_key": 11436
+ }
+]

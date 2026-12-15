@@ -17,7 +17,8 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "worker": "tsx scripts/worker.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "worker:once": "tsx scripts/worker.ts --once"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
