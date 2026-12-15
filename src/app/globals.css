@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
+/*
+ * APEX DESIGN TOKENS — names are a SHARED CONTRACT (see ARCHITECTURE.md §Design system).
+ * Values are owned by the UI/UX agent and may be tuned; names must not be renamed without coordination.
+ * Usage in Tailwind: bg-surface-1, text-ink-2, border-line, text-f1, bg-accent, font-display, etc.
+ */
+@theme {
+  /* Surfaces: near-black → charcoal, layered */
+  --color-surface-0: #07080a;   /* page */
+  --color-surface-1: #0d0f12;   /* panels */
+  --color-surface-2: #14171c;   /* raised */
+  --color-surface-3: #1c2027;   /* hover / inputs */
+  --color-line: #232831;        /* hairline borders */
+  --color-line-strong: #343b47;
+
+  /* Ink */
+  --color-ink-1: #f2f4f7;       /* primary text */
+  --color-ink-2: #a3abb8;       /* secondary */
+  --color-ink-3: #6b7482;       /* tertiary / meta */
+
+  /* Brand accent — signal red-orange, used sparingly */
+  --color-accent: #ff3b1f;
+  --color-accent-ink: #ffffff;
+
+  /* Championship identifiers */
+  --color-f1: #e10600;
+  --color-f2: #0090d0;
+  --color-f3: #9ac31c;
+
+  /* Status */
+  --color-live: #ff2d55;
+  --color-ok: #2fd27a;
+  --color-warn: #ffb020;
+  --color-fixture: #b48cff;     /* development-fixture badge */
+
+  /* Tyres */
+  --color-tyre-soft: #ff3333;
+  --color-tyre-medium: #ffd400;
+  --color-tyre-hard: #eeeeee;
+  --color-tyre-inter: #39b54a;
+  --color-tyre-wet: #0072c6;
+
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  --ease-apex: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-surface-0);
+  color: var(--color-ink-1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 60%, transparent);
+}
+
+/* Tabular figures for any timing/data display */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

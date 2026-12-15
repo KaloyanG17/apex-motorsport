@@ -1,0 +1,567 @@
+// Apex Motorsport — canonical data model.
+// Owner: Backend & Database agent (coordinate with Motorsport Data agent before changing motorsport models).
+// Conventions:
+//  * Internal ids are cuid strings. External provider ids live ONLY in ExternalRef.
+//  * Season-scoped facts (team membership, car number, livery) live on *SeasonEntry rows,
+//    never on Driver/Team, so history is never overwritten.
+//  * Every row that came from outside carries `source` provenance + `fetchedAt`.
+//  * `isFixture = true` marks clearly-labelled development fixture data. UI must badge it.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Enums ─────────────────────────
+
+enum ChampionshipCode {
+  F1
+  F2
+  F3
+}
+
+enum SessionType {
+  PRACTICE_1
+  PRACTICE_2
+  PRACTICE_3
+  SPRINT_QUALIFYING
+  SPRINT
+  QUALIFYING
+  RACE
+}
+
+enum SessionStatus {
+  SCHEDULED
+  LIVE
+  FINISHED
+  CANCELLED
+  DELAYED
+}
+
+enum ResultStatus {
+  CLASSIFIED
+  DNF
+  DNS
+  DSQ
+  NC
+}
+
+enum StandingKind {
+  DRIVER
+  TEAM
+}
+
+enum NewsCategory {
+  RACE_REPORT
+  QUALIFYING
+  TRANSFER
+  TECHNICAL
+  INTERVIEW
+  ANALYSIS
+  OFFICIAL
+  REGULATIONS
+  BUSINESS
+  OTHER
+}
+
+enum SourceKind {
+  RSS
+  API
+  OFFICIAL
+  MANUAL
+}
+
+enum AssociationMethod {
+  AUTO_ENTITY
+  MANUAL_VERIFIED
+  SOURCE_METADATA
+}
+
+enum AssetAuthenticity {
+  OFFICIAL      // licensed/official asset
+  REPRESENTATIVE // generic/procedural model, must be labelled as such in UI
+}
+
+enum EntityKind {
+  DRIVER
+  TEAM
+  CIRCUIT
+  MEETING
+  SESSION
+  SEASON
+  CHAMPIONSHIP
+}
+
+// ───────────────────────── Users ─────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  preferences UserPreference?
+  savedFeeds  SavedFeed[]
+  bookmarks   Bookmark[]
+  follows     Follow[]
+  sessions    AuthSession[]
+}
+
+model AuthSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model UserPreference {
+  id                  String             @id @default(cuid())
+  userId              String             @unique
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  championships       ChampionshipCode[]
+  notifyBreakingNews  Boolean            @default(false)
+  notifySessionStart  Boolean            @default(false)
+  notifyFollowedNews  Boolean            @default(false)
+  updatedAt           DateTime           @updatedAt
+}
+
+model Follow {
+  id         String     @id @default(cuid())
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entityKind EntityKind
+  entityId   String
+  createdAt  DateTime   @default(now())
+
+  @@unique([userId, entityKind, entityId])
+  @@index([entityKind, entityId])
+}
+
+model SavedFeed {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  /// Serialized NewsFilter (see src/contracts/news.ts). Validated with Zod on read/write.
+  filter    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, name])
+}
+
+model Bookmark {
+  id        String      @id @default(cuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  articleId String
+  article   NewsArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  @@unique([userId, articleId])
+}
+
+// ───────────────────────── Provenance ─────────────────────────
+
+/// Maps an internal entity to an id in an external provider (OpenF1, Jolpica, RSS guid, ...).
+model ExternalRef {
+  id         String     @id @default(cuid())
+  provider   String     // e.g. "openf1", "jolpica", "fia-f2"
+  externalId String
+  entityKind EntityKind
+  entityId   String
+  createdAt  DateTime   @default(now())
+
+  @@unique([provider, entityKind, externalId])
+  @@index([entityKind, entityId])
+}
+
+model ProviderSync {
+  id          String    @id @default(cuid())
+  provider    String
+  job         String
+  lastRunAt   DateTime?
+  lastOkAt    DateTime?
+  lastError   String?
+  itemsLastRun Int      @default(0)
+
+  @@unique([provider, job])
+}
+
+// ───────────────────────── Motorsport core ─────────────────────────
+
+model Championship {
+  id        String           @id @default(cuid())
+  code      ChampionshipCode @unique
+  name      String
+  shortName String
+  seasons   Season[]
+  articles  ArticleChampionship[]
+}
+
+model Season {
+  id             String       @id @default(cuid())
+  year           Int
+  championshipId String
+  championship   Championship @relation(fields: [championshipId], references: [id])
+  meetings       Meeting[]
+  driverEntries  DriverSeasonEntry[]
+  teamEntries    TeamSeasonEntry[]
+  standings      Standing[]
+
+  @@unique([championshipId, year])
+}
+
+model Driver {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  firstName   String
+  lastName    String
+  code        String?   // three-letter abbreviation, e.g. VER
+  nationality String?   // ISO 3166-1 alpha-3 where known
+  dateOfBirth DateTime?
+  biography   String?
+  imageUrl    String?
+  socials     Json?     // { x?: string, instagram?: string, website?: string }
+  isFixture   Boolean   @default(false)
+  source      String?
+  fetchedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  seasonEntries DriverSeasonEntry[]
+  results       SessionResult[]
+  standings     Standing[]
+  articles      ArticleDriver[]
+  helmets       HelmetAsset[]
+
+  @@index([lastName])
+}
+
+model Team {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String   // canonical/current brand name
+  fullName     String?
+  base         String?
+  foundedYear  Int?
+  logoUrl      String?
+  history      String?
+  isFixture    Boolean  @default(false)
+  source       String?
+  fetchedAt    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  seasonEntries TeamSeasonEntry[]
+  standings     Standing[]
+  articles      ArticleTeam[]
+  cars          CarAsset[]
+}
+
+/// A team's participation in one season (name/colours can change year to year).
+model TeamSeasonEntry {
+  id             String  @id @default(cuid())
+  teamId         String
+  team           Team    @relation(fields: [teamId], references: [id])
+  seasonId       String
+  season         Season  @relation(fields: [seasonId], references: [id])
+  entryName      String  // name as entered that season
+  primaryColor   String  // hex, e.g. #3671C6
+  secondaryColor String?
+  chassis        String?
+  powerUnit      String?
+
+  drivers DriverSeasonEntry[]
+
+  @@unique([teamId, seasonId])
+  @@index([seasonId])
+}
+
+/// A driver's seat for (part of) a season. Mid-season moves create a new row with dates.
+model DriverSeasonEntry {
+  id          String          @id @default(cuid())
+  driverId    String
+  driver      Driver          @relation(fields: [driverId], references: [id])
+  seasonId    String
+  season      Season          @relation(fields: [seasonId], references: [id])
+  teamEntryId String
+  teamEntry   TeamSeasonEntry @relation(fields: [teamEntryId], references: [id])
+  carNumber   Int?
+  startDate   DateTime?
+  endDate     DateTime?
+  isReserve   Boolean         @default(false)
+
+  @@unique([driverId, seasonId, teamEntryId])
+  @@index([seasonId])
+  @@index([teamEntryId])
+}
+
+model Circuit {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  locality    String?
+  country     String?
+  latitude    Float?
+  longitude   Float?
+  lengthKm    Float?
+  turns       Int?
+  isFixture   Boolean  @default(false)
+  source      String?
+
+  meetings Meeting[]
+  assets   CircuitAsset[]
+}
+
+/// A race weekend / Grand Prix for one championship in one season.
+model Meeting {
+  id          String   @id @default(cuid())
+  slug        String   @unique // e.g. f1-2025-las-vegas
+  seasonId    String
+  season      Season   @relation(fields: [seasonId], references: [id])
+  circuitId   String
+  circuit     Circuit  @relation(fields: [circuitId], references: [id])
+  round       Int
+  name        String   // "Las Vegas Grand Prix"
+  officialName String?
+  country     String?
+  startDate   DateTime
+  endDate     DateTime
+  isFixture   Boolean  @default(false)
+  source      String?
+  fetchedAt   DateTime?
+
+  sessions Session[]
+  articles ArticleMeeting[]
+
+  @@unique([seasonId, round])
+  @@index([startDate])
+}
+
+model Session {
+  id        String        @id @default(cuid())
+  meetingId String
+  meeting   Meeting       @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  type      SessionType
+  name      String
+  startsAt  DateTime
+  endsAt    DateTime?
+  status    SessionStatus @default(SCHEDULED)
+  source    String?
+  fetchedAt DateTime?
+
+  results SessionResult[]
+
+  @@unique([meetingId, type, name])
+  @@index([startsAt])
+}
+
+model SessionResult {
+  id          String       @id @default(cuid())
+  sessionId   String
+  session     Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  driverId    String
+  driver      Driver       @relation(fields: [driverId], references: [id])
+  position    Int?
+  gridPosition Int?
+  status      ResultStatus @default(CLASSIFIED)
+  points      Float        @default(0)
+  laps        Int?
+  timeMs      Int?
+  gapMs       Int?
+  bestLapMs   Int?
+  source      String?
+  fetchedAt   DateTime?
+
+  @@unique([sessionId, driverId])
+  @@index([driverId])
+}
+
+/// Standings snapshot after a given round. Keep all rounds for history.
+model Standing {
+  id        String       @id @default(cuid())
+  seasonId  String
+  season    Season       @relation(fields: [seasonId], references: [id])
+  kind      StandingKind
+  afterRound Int
+  driverId  String?
+  driver    Driver?      @relation(fields: [driverId], references: [id])
+  teamId    String?
+  team      Team?        @relation(fields: [teamId], references: [id])
+  position  Int
+  points    Float
+  wins      Int          @default(0)
+  source    String?
+  fetchedAt DateTime?
+
+  @@unique([seasonId, kind, afterRound, driverId, teamId])
+  @@index([seasonId, kind, afterRound])
+}
+
+// ───────────────────────── News ─────────────────────────
+
+model NewsSource {
+  id         String     @id @default(cuid())
+  slug       String     @unique
+  name       String     // publisher display name
+  homepage   String
+  kind       SourceKind
+  feedUrl    String?
+  /// Championship hint for single-series feeds (null = mixed).
+  championshipHint ChampionshipCode?
+  enabled    Boolean    @default(true)
+  /// Licence / terms note: what we may display (headline+excerpt+link by default).
+  licenceNote String?
+  lastFetchedAt DateTime?
+  lastError  String?
+
+  articles NewsArticle[]
+}
+
+model NewsArticle {
+  id            String       @id @default(cuid())
+  sourceId      String
+  source        NewsSource   @relation(fields: [sourceId], references: [id])
+  externalId    String       // guid or url from the source
+  url           String
+  canonicalUrl  String
+  /// Hash of normalised title + publisher-agnostic signature, for cross-source dedupe.
+  dedupeKey     String
+  /// If this article duplicates another, points at the primary.
+  duplicateOfId String?
+  duplicateOf   NewsArticle? @relation("Duplicates", fields: [duplicateOfId], references: [id])
+  duplicates    NewsArticle[] @relation("Duplicates")
+  title         String
+  excerpt       String?      // permitted short excerpt only — never full text
+  imageUrl      String?
+  author        String?
+  publishedAt   DateTime
+  ingestedAt    DateTime     @default(now())
+  category      NewsCategory @default(OTHER)
+  isBreaking    Boolean      @default(false)
+  isFeatured    Boolean      @default(false)
+  isFixture     Boolean      @default(false)
+  seasonYear    Int?
+  /// Postgres full-text search vector maintained by a trigger (see migration sql).
+  searchVector  Unsupported("tsvector")?
+
+  championships ArticleChampionship[]
+  drivers       ArticleDriver[]
+  teams         ArticleTeam[]
+  meetings      ArticleMeeting[]
+  bookmarks     Bookmark[]
+
+  @@unique([sourceId, externalId])
+  @@index([canonicalUrl])
+  @@index([dedupeKey])
+  @@index([publishedAt(sort: Desc)])
+  @@index([duplicateOfId])
+}
+
+model ArticleChampionship {
+  articleId      String
+  article        NewsArticle      @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  championshipId String
+  championship   Championship     @relation(fields: [championshipId], references: [id])
+  method         AssociationMethod
+  confidence     Float            @default(1)
+
+  @@id([articleId, championshipId])
+  @@index([championshipId])
+}
+
+model ArticleDriver {
+  articleId  String
+  article    NewsArticle       @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  driverId   String
+  driver     Driver            @relation(fields: [driverId], references: [id])
+  method     AssociationMethod
+  confidence Float             @default(1)
+  /// true if the driver is a primary subject (title/lead), false for passing mentions.
+  isPrimary  Boolean           @default(false)
+
+  @@id([articleId, driverId])
+  @@index([driverId])
+}
+
+model ArticleTeam {
+  articleId  String
+  article    NewsArticle       @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  teamId     String
+  team       Team              @relation(fields: [teamId], references: [id])
+  method     AssociationMethod
+  confidence Float             @default(1)
+  isPrimary  Boolean           @default(false)
+
+  @@id([articleId, teamId])
+  @@index([teamId])
+}
+
+model ArticleMeeting {
+  articleId  String
+  article    NewsArticle       @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  meetingId  String
+  meeting    Meeting           @relation(fields: [meetingId], references: [id])
+  method     AssociationMethod
+  confidence Float             @default(1)
+
+  @@id([articleId, meetingId])
+  @@index([meetingId])
+}
+
+// ───────────────────────── 3D assets ─────────────────────────
+
+model HelmetAsset {
+  id           String            @id @default(cuid())
+  driverId     String
+  driver       Driver            @relation(fields: [driverId], references: [id])
+  seasonYear   Int
+  label        String            // e.g. "2025 standard", "Monaco special"
+  modelUrl     String?           // GLB; null => procedural representative helmet
+  /// Procedural livery spec used when modelUrl is null: { base, accent, stripe, visor }
+  liverySpec   Json?
+  authenticity AssetAuthenticity @default(REPRESENTATIVE)
+  credit       String?
+  licence      String?
+
+  @@index([driverId, seasonYear])
+}
+
+model CarAsset {
+  id           String            @id @default(cuid())
+  teamId       String
+  team         Team              @relation(fields: [teamId], references: [id])
+  seasonYear   Int
+  championship ChampionshipCode
+  label        String
+  modelUrl     String?
+  liverySpec   Json?
+  authenticity AssetAuthenticity @default(REPRESENTATIVE)
+  credit       String?
+  licence      String?
+
+  @@index([teamId, seasonYear])
+}
+
+model CircuitAsset {
+  id           String            @id @default(cuid())
+  circuitId    String
+  circuit      Circuit           @relation(fields: [circuitId], references: [id])
+  /// Normalised centreline polyline [[x,y,z?],...] and metadata (sectors, corners, DRS zones).
+  layout       Json
+  source       String?           // e.g. "openf1-location-derived", "manual"
+  authenticity AssetAuthenticity @default(REPRESENTATIVE)
+  validFrom    Int?              // season year layout applies from
+
+  @@index([circuitId])
+}
