@@ -13,7 +13,8 @@ export const circuitHref = (slug: string) => `/races?circuit=${encodeURIComponen
 export const championshipHref = (code: ChampionshipCode) => `/championships?c=${code}`;
 
 /** Articles always link out to the publisher (headline + excerpt + attribution policy). */
-export const articleHref = (a: Pick<ArticleCard, "url">) => a.url;
+/** In-app article page (carries attribution + prominent link-out to the publisher). */
+export const articleHref = (a: Pick<ArticleCard, "id">) => `/news/${encodeURIComponent(a.id)}`;
 
 export function entityHref(ref: Pick<EntityRef, "kind" | "slug" | "championship" | "id">): string | null {
   switch (ref.kind) {

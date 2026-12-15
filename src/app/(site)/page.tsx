@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  * takes the page down. The static shell (headings + skeletons) prerenders; data streams at request time.
  * Scope comes from `?c=` (global championship switcher).
  */
-export default function HomePage({ searchParams }: PageProps<"/">) {
+export default function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const scope = searchParams.then((sp) => parseScope(sp.c));
 
   return (

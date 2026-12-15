@@ -1,6 +1,5 @@
 import "server-only";
 import Link from "next/link";
-import { connection } from "next/server";
 import type { CSSProperties } from "react";
 import type { ChampionshipCode } from "@/contracts/common";
 import type { MeetingSummary, SessionSummary, StandingsTable } from "@/contracts/motorsport";
@@ -12,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { formatDateRange, formatSessionUtc, SESSION_SHORT } from "../format";
 import { LocalTime } from "../local-time";
 import { championshipHref, driverHref, meetingHref, teamHref } from "../routes";
+import { requestNow } from "./request-time";
 import { CompactEmpty, CompactError, CompactUnavailable } from "./compact-states";
 
 const CHAMP_VAR: Record<ChampionshipCode, string> = { F1: "var(--color-f1)", F2: "var(--color-f2)", F3: "var(--color-f3)" };
@@ -134,10 +134,9 @@ function WeekendCard({ code, meeting, now }: { code: ChampionshipCode; meeting: 
 }
 
 export async function WeekendSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
-  await connection();
-  const now = Date.now();
+  const now = await requestNow();
   const scope = await scopeP;
-  let weekend: Awaited<ReturnType<typeof getCurrentWeekend>>;
+  let weekend: Partial<Record<ChampionshipCode, MeetingSummary | null>>;
   try {
     weekend = await getCurrentWeekend();
   } catch (e) {

@@ -2,7 +2,7 @@
  * Pure normalisation: raw OpenF1 arrays → contract `LiveSessionState` (+ UI insights).
  * No I/O, no clock reads — `now` is injected so mode logic is testable.
  */
-import type { LiveSessionState, LiveTimingRow, RaceControlMessage, WeatherSnapshot } from "@/contracts/live";
+import type { LiveTimingRow, RaceControlMessage, WeatherSnapshot } from "@/contracts/live";
 import type {
   OF1CarData,
   OF1Driver,

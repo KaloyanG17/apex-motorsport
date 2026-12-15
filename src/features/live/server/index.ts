@@ -1,6 +1,7 @@
 import "server-only";
 import type { LiveSessionState, TelemetryLap } from "@/contracts/live";
 import { logger } from "@/server/logger";
+import { LIVE_FRESHNESS_MS } from "../lib/normalise";
 import type { CircuitLayout, DriverSessionSnapshot, LiveSessionView, LiveStatus, SessionDriver, SessionSummary } from "../lib/types";
 import { getCircuitLayoutImpl } from "./layout";
 import { driverIdentity } from "./drivers";
@@ -58,11 +59,14 @@ export async function getLatestSessionState(): Promise<LiveSessionView> {
 /** Lightweight status for the nav live indicator. */
 export async function getLiveStatus(): Promise<LiveStatus> {
   const latest = await getSessionMeta("latest");
-  if (!latest) return { mode: "UNAVAILABLE", sessionKey: null, sessionName: null, meetingName: null, startsAt: null };
+  if (!latest) return { mode: "UNAVAILABLE", sessionKey: null, sessionName: null, meetingName: null, startsAt: null, dataAsOf: null };
   let mode: LiveSessionState["mode"] = "HISTORICAL";
+  let dataAsOf: string | null = null;
   if (inLiveWindow(latest)) {
     try {
-      mode = (await getInWindowState(latest)).mode;
+      const s = await getInWindowState(latest);
+      mode = s.mode;
+      dataAsOf = s.insights?.newestDataAt ?? null;
     } catch (e) {
       logger.warn("live status: in-window state failed", { err: String(e) });
       mode = "UNAVAILABLE";
@@ -70,7 +74,17 @@ export async function getLiveStatus(): Promise<LiveStatus> {
   }
   const meeting = await getMeeting(latest.meeting_key).catch(() => null);
   const meetingName = meeting?.meeting_name ?? latest.location;
-  return { mode, sessionKey: String(latest.session_key), sessionName: latest.session_name, meetingName, startsAt: latest.date_start };
+  return { mode, sessionKey: String(latest.session_key), sessionName: latest.session_name, meetingName, startsAt: latest.date_start, dataAsOf };
+}
+
+/**
+ * Re-applies the 60 s freshness rule to a (possibly cached) status: a LIVE status whose newest data point
+ * is ≥ 60 s old is downgraded to HISTORICAL, so a cache can never make LIVE outlive data freshness.
+ */
+export function enforceStatusFreshness(s: LiveStatus, now = Date.now()): LiveStatus {
+  if (s.mode !== "LIVE") return s;
+  const asOf = s.dataAsOf ? Date.parse(s.dataAsOf) : NaN;
+  return Number.isFinite(asOf) && now - asOf < LIVE_FRESHNESS_MS ? s : { ...s, mode: "HISTORICAL" };
 }
 
 export async function getTelemetryLap(sessionKey: string, driverNumber: number, lap?: number): Promise<TelemetryLap | null> {

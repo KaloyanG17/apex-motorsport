@@ -162,17 +162,33 @@ export function ErrorState({
 }
 
 /** For features whose data provider is not configured/available. Never fake the data instead. */
-export function UnavailableState({ what, reason, lastUpdated }: { what: string; reason: string; lastUpdated?: string | null }) {
+export function UnavailableState({
+  what,
+  reason,
+  lastUpdated,
+  compact = false,
+}: {
+  what: string;
+  reason: string;
+  lastUpdated?: string | null;
+  /** Smaller padding/type for dense dashboard tiles. */
+  compact?: boolean;
+}) {
   return (
-    <div className="hatch rounded-sm border border-line px-6 py-8">
+    <div className={cn("hatch rounded-sm border border-line", compact ? "px-4 py-4" : "px-6 py-8")}>
       <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
         <span aria-hidden className="size-1.5 bg-ink-3" />
         Data unavailable
       </p>
-      <p className="mt-1.5 font-display text-xl font-bold uppercase italic leading-tight text-ink-1 [font-variation-settings:'wdth'_80]">
+      <p
+        className={cn(
+          "mt-1.5 font-display font-bold uppercase italic leading-tight text-ink-1 [font-variation-settings:'wdth'_80]",
+          compact ? "text-base" : "text-xl",
+        )}
+      >
         {what}
       </p>
-      <p className="mt-2 max-w-prose text-sm text-ink-2">{reason}</p>
+      <p className={cn("mt-2 max-w-prose text-ink-2", compact ? "text-xs" : "text-sm")}>{reason}</p>
       {lastUpdated && <p className="mt-3 font-mono text-[11px] text-ink-3">Last updated {lastUpdated}</p>}
     </div>
   );

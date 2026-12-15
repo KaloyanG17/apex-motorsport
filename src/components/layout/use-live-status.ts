@@ -37,7 +37,7 @@ export function useLiveStatus(): LiveStatus | null {
       const data = query.state.data;
       if (data === "missing") return false; // endpoint not shipped — stop polling
       if (query.state.status === "error") return 120_000;
-      return data && data !== "missing" && data.mode === "LIVE" ? 20_000 : 60_000;
+      return typeof data === "object" && data.mode === "LIVE" ? 20_000 : 60_000;
     },
     refetchIntervalInBackground: false,
   });

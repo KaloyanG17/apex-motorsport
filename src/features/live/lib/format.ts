@@ -32,11 +32,3 @@ export function timingTone(value: number | null, overallBest: number | null, per
   if (personalBest != null && value <= personalBest) return "personal";
   return "normal";
 }
-
-export const COMPOUNDS: Record<string, { letter: string; className: string; label: string }> = {
-  SOFT: { letter: "S", className: "text-tyre-soft border-tyre-soft", label: "Soft" },
-  MEDIUM: { letter: "M", className: "text-tyre-medium border-tyre-medium", label: "Medium" },
-  HARD: { letter: "H", className: "text-tyre-hard border-tyre-hard", label: "Hard" },
-  INTERMEDIATE: { letter: "I", className: "text-tyre-inter border-tyre-inter", label: "Intermediate" },
-  WET: { letter: "W", className: "text-tyre-wet border-tyre-wet", label: "Wet" },
-};

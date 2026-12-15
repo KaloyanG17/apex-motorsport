@@ -59,13 +59,14 @@ export async function gotoOk(page: Page, path: string, opts: { skipOn404?: boole
 export const mainRegion = (page: Page) => page.locator("main").first();
 
 /** The primary <nav> in the header (desktop bar). */
-export const primaryNav = (page: Page) => page.getByRole("navigation").filter({ has: page.getByRole("link", { name: "News" }) }).first();
+export const primaryNav = (page: Page) => page.locator("header").getByRole("navigation", { name: "Primary" }).first();
 
-/** Open the mobile menu: a button named like "Menu"/"Open menu"/"Navigation". */
+/** Open the mobile menu (src/components/layout/mobile-menu.tsx: toggle "Open menu" → dialog "Site menu"). */
 export async function openMobileMenu(page: Page) {
-  const btn = page.getByRole("button", { name: /menu|navigation/i }).first();
-  await expect(btn, "mobile menu button (accessible name containing 'menu')").toBeVisible();
+  const btn = page.getByRole("button", { name: /^open menu$/i }).first();
+  await expect(btn, "mobile menu toggle \"Open menu\"").toBeVisible();
   await btn.click();
+  await expect(page.getByRole("dialog", { name: /site menu/i })).toBeVisible();
   return btn;
 }
 

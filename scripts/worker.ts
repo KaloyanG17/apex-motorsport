@@ -113,6 +113,13 @@ const jobs: Job[] = [
     async run() {
       const fn = await loadFn<(opts?: { seasons?: number[] }) => Promise<unknown>>(MOTORSPORT_MODULE, "runMotorsportSync");
       const r = await fn();
+      // New/changed drivers, teams or meetings → re-tag recent news so associations stay correct.
+      try {
+        const reassociate = await loadFn<(o: { days: number }) => Promise<unknown>>(NEWS_MODULE, "reassociateRecent");
+        await reassociate({ days: 60 });
+      } catch (e) {
+        console.warn("[worker] news reassociation after motorsport sync failed:", e instanceof Error ? e.message : e);
+      }
       return { items: countItems(r), errors: errorsOf(r), summary: { report: r } };
     },
   },

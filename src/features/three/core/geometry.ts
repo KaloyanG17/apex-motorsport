@@ -123,7 +123,8 @@ export function buildLoft(sections: LoftSection[], radial = 48, lengthSegs = 64,
     if (py < 0 && s.flatBottom > 0) py *= 1 - s.flatBottom * 0.6;
     out.set(s.x + px, s.y + py, s.z);
   };
-  const body = buildSurface(fn, radial, lengthSegs, { closedU: true });
+  // u runs counter-clockwise and v along +z, so flip the winding to get outward-facing triangles.
+  const body = buildSurface(fn, radial, lengthSegs, { closedU: true, flip: true });
   if (opts.cap === false) return body;
   const caps = [0, 1].map((v) => {
     const s = sectionAt(sorted, v);

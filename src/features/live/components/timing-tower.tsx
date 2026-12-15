@@ -2,32 +2,21 @@
 import { Fragment } from "react";
 import type { LiveTimingRow } from "@/contracts/live";
 import { cn } from "@/lib/utils";
-import { COMPOUNDS, formatLapTime, formatSector, timingTone, type TimingTone } from "../lib/format";
+import { TyreBadge as UiTyreBadge } from "@/components/ui/tyre-badge";
+import { formatLapTime, formatSector, timingTone, type TimingTone } from "../lib/format";
 import type { LiveSessionView } from "../lib/types";
 import { DriverDrilldown } from "./driver-drilldown";
 
 const toneClass: Record<TimingTone, string> = {
-  overall: "text-[#b36bff] font-semibold", // session best — broadcast purple
-  personal: "text-ok",
+  overall: "text-timing-best font-semibold",
+  personal: "text-timing-pb",
   normal: "text-ink-1",
 };
 
+/** Row tyre cell — shared UI TyreBadge; "—" when the provider has no stint for the driver. */
 export function TyreBadge({ tyre }: { tyre: LiveTimingRow["tyre"] }) {
   if (!tyre?.compound) return <span className="text-ink-3">—</span>;
-  const c = COMPOUNDS[tyre.compound.toUpperCase()];
-  return (
-    <span className="inline-flex items-center gap-1.5" title={`${c?.label ?? tyre.compound}${tyre.ageLaps != null ? ` · ${tyre.ageLaps} laps old` : ""}`}>
-      <span
-        className={cn(
-          "inline-flex h-5 w-5 items-center justify-center rounded-full border-2 font-display text-[10px] font-bold",
-          c?.className ?? "border-line-strong text-ink-2",
-        )}
-      >
-        {c?.letter ?? "?"}
-      </span>
-      {tyre.ageLaps != null && <span className="tabular text-ink-3">{tyre.ageLaps}</span>}
-    </span>
-  );
+  return <UiTyreBadge compound={tyre.compound} ageLaps={tyre.ageLaps} size="sm" />;
 }
 
 export function TimingTower({
@@ -122,7 +111,7 @@ export function TimingTower({
         </tbody>
       </table>
       <p className="border-t border-line px-3 py-2 font-mono text-[10px] text-ink-3">
-        <span className="text-[#b36bff]">■</span> session best · <span className="text-ok">■</span> personal best · sectors are from each driver&apos;s
+        <span className="text-timing-best">■</span> session best · <span className="text-timing-pb">■</span> personal best · sectors are from each driver&apos;s
         latest lap · tyre number = laps on set{raceLike ? "" : " · gaps computed from best laps"}
       </p>
     </div>

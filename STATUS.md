@@ -22,6 +22,14 @@ Maintained by the Lead Architect. Updated at each integration point.
 | 7 Backend | auth, user prefs/feeds/bookmarks/follows APIs, worker, health | news/motorsport job functions | 🔄 |
 | 8 QA | vitest integration, Playwright e2e, continuous checks, QA_REPORT.md | everyone | 🔄 |
 
+## Deferred to M4 (schema round — needs migration + sync changes)
+- `SessionResult.teamEntryId` (team at time of result; today resolved via entry dates).
+- `DriverSeasonEntry.stint` + unique `(driverId, seasonId, teamEntryId, stint)` — non-contiguous returns to the same team (e.g. Lawson 2026 RB→Red Bull→RB).
+- `Circuit.timeZone` (IANA) replacing `lib/circuit-timezones.ts`.
+- `Standing` unique key `NULLS NOT DISTINCT` (team rows); today delete-then-insert per (season, round).
+- Auth: `AuthSession.lastUsedAt/userAgent` + `@@index([expiresAt])`, `User.emailVerifiedAt`, `PasswordResetToken` model.
+- Optional: Draco decoder to `public/draco/` for official compressed GLBs.
+
 ## Known external limitations
 - F2/F3: no public/licensed data API → roster/calendar are labelled dev fixtures; results/standings shown as unavailable.
 - OpenF1 real-time requires a paid account → off-season/default mode is HISTORICAL, clearly labelled.

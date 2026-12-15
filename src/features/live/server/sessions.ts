@@ -175,7 +175,9 @@ export async function getTelemetryLapImpl(sessionKey: string, driverNumber: numb
   }
   const window = { session_key: session.session_key, driver_number: driverNumber, "date>=": iso(start), "date<=": iso(end) };
   const [location, car] = await Promise.all([of1.location(window, { ttl }), of1.carData(window, { ttl })]);
-  const samples = mergeTelemetry(location, car, lap.date_start).map(({ drs: _drs, ...s }) => s);
+  const samples = mergeTelemetry(location, car, lap.date_start).map((m) => ({
+    t: m.t, x: m.x, y: m.y, z: m.z, speedKph: m.speedKph, throttle: m.throttle, brake: m.brake, gear: m.gear, rpm: m.rpm,
+  }));
   if (!samples.length) {
     logger.info("live: no telemetry samples", { sessionKey, driverNumber, lap: lap.lap_number });
     return null;

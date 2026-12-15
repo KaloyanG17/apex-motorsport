@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fontVariables} dark`}>
       <body className="flex min-h-dvh flex-col bg-surface-0 text-ink-1 antialiased">

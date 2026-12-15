@@ -21,7 +21,7 @@ test.describe("primary navigation", () => {
     for (const s of SECTIONS.slice(1)) {
       const btn = await openMobileMenu(page);
       await expect(btn).toHaveAttribute("aria-expanded", "true");
-      const menu = page.getByRole("dialog").or(page.getByRole("navigation")).filter({ has: page.getByRole("link", { name: s.label }) }).last();
+      const menu = page.getByRole("dialog", { name: /site menu/i });
       for (const any of SECTIONS) await expect(menu.getByRole("link", { name: any.label }).first()).toBeVisible();
       await menu.getByRole("link", { name: s.label }).first().click();
       await expect.poll(() => new URL(page.url()).pathname).toBe(s.href);
@@ -35,6 +35,7 @@ test.describe("primary navigation", () => {
     await gotoOk(page, "/");
     const btn = await openMobileMenu(page);
     await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: /site menu/i })).toHaveCount(0);
     await expect(btn).toHaveAttribute("aria-expanded", "false");
     await expect(btn).toBeFocused();
   });

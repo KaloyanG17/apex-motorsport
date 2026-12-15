@@ -32,6 +32,17 @@ describe("buildGeometry (Yas Marina from real location data)", () => {
     expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(0.05);
   });
 
+  it("exposes the transform that maps raw OpenF1 coordinates into the unit frame", () => {
+    const { cx, cy, scale } = geo.transform;
+    expect(scale).toBeGreaterThan(0);
+    // every raw sample, transformed, lies close to the derived centreline
+    for (const p of input.points.filter((_, i) => i % 25 === 0)) {
+      const u = [(p.x - cx) * scale, (p.y - cy) * scale];
+      const d = Math.min(...geo.points.map((q) => Math.hypot(q[0] - u[0], q[1] - u[1])));
+      expect(d).toBeLessThan(0.03);
+    }
+  });
+
   it("splits sectors from the lap's sector times", () => {
     expect(geo.sectors.map((s) => s.index)).toEqual([1, 2, 3]);
     expect(geo.sectors[0].startFraction).toBe(0);

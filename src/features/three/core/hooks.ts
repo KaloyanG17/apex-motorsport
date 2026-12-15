@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type RefObject } from "react";
 
 // ───────── media queries ─────────
 
@@ -95,7 +95,8 @@ interface Disposable {
  * Disposed resources are re-uploaded transparently by three if reused (StrictMode double effects).
  */
 export function useDisposable<T extends Disposable | Disposable[]>(factory: () => T, deps: ReadonlyArray<unknown>): T {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Generic memo-with-dispose helper: deps are forwarded from callers (each call site lists them literally).
+  // eslint-disable-next-line react-hooks/use-memo, react-hooks/exhaustive-deps
   const value = useMemo(factory, deps);
   useEffect(() => {
     return () => {
@@ -104,13 +105,4 @@ export function useDisposable<T extends Disposable | Disposable[]>(factory: () =
     };
   }, [value]);
   return value;
-}
-
-/** Stable id for DOM relationships (aria-controls etc.). */
-export function useStableRef<T>(value: T) {
-  const ref = useRef(value);
-  useEffect(() => {
-    ref.current = value;
-  }, [value]);
-  return ref;
 }

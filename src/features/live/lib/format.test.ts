@@ -23,3 +23,13 @@ describe("format", () => {
     expect(timingTone(null, 1, 1)).toBe("normal");
   });
 });
+
+import { buildQuery } from "../providers/query";
+describe("OpenF1 query builder", () => {
+  it("keeps comparison operators in the key without a duplicate '='", () => {
+    expect(buildQuery({ session_key: 1, "date>=": "2026-12-05T14:58:04Z", "lap_number<": 3, x: null })).toBe(
+      "?session_key=1&date>=2026-12-05T14%3A58%3A04Z&lap_number<3",
+    );
+    expect(buildQuery({ "date>": "2026-01-01T00:00:00+00:00" })).toBe("?date>2026-01-01T00%3A00%3A00%2B00%3A00");
+  });
+});

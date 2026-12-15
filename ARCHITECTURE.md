@@ -135,6 +135,7 @@ Agents build against these signatures. Home/search (Frontend) and 3D/live (cross
 ## 6. Design system (tokens are a contract)
 
 Dark-first broadcast/editorial aesthetic. Tokens in `globals.css` `@theme`: `surface-0..3`, `line`, `line-strong`, `ink-1..3`, `accent`, `f1/f2/f3`, `live`, `ok`, `warn`, `fixture`, `tyre-*`, fonts `font-display/sans/mono`, radii `sm/md/lg` (sharp: ≤8px), ease `ease-apex`.
+**Full design guide: `DESIGN.md`. Import UI from the barrel `@/components/ui`** (Card, Panel, Tabs, Chip, MultiSelect/Combobox, SegmentedControl, Dialog/Sheet, Tooltip, Avatar, StatBlock, Table/Th/Td/TeamBarCell, PositionDelta, LiveDot, TyreBadge, CountdownTimer, ImageWithScrim, Input/Field, Kbd, Spinner, Separator). Contrast rules: `text-f1` only for large/bold; filled buttons with small white text use `accent-strong`.
 Shared primitives (`src/components/ui/primitives.tsx`, `button.tsx`): `ChampionshipBadge, FixtureBadge, ProvenanceNote, Tag, SectionHeader, Skeleton, EmptyState, ErrorState, UnavailableState, Button`. Props are stable; UI agent may restyle and add more primitives.
 Avoid: big rounded cards, pill-everything, generic gradients, emoji. Prefer: hairline rules, condensed italic display type, tabular mono numerals, team-colour accent bars, large imagery, dense-but-ordered grids.
 

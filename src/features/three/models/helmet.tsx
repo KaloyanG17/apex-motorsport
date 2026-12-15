@@ -70,7 +70,7 @@ export function HelmetModel({ spec, detail = "high", showHotspots = true }: { sp
       o.set(p.x, p.y, p.z);
     }, us, vs, { closedU: true });
 
-    const patch = (win: typeof VISOR, offset: number, vFrom = 0, vTo = 1) =>
+    const patch = (win: { theta: readonly [number, number]; phi: readonly [number, number] }, offset: number, vFrom = 0, vTo = 1) =>
       buildSurface((u, v, o) => {
         const vv = vFrom + (vTo - vFrom) * v;
         const { theta, phi } = patchAngles(win, u, vv);

@@ -41,7 +41,7 @@ export interface CareerSeason {
 export interface DriverProfile extends DriverSummary {
   dateOfBirth: string | null;
   biography: string | null;
-  socials: { x?: string; instagram?: string; website?: string } | null;
+  socials: { x?: string; instagram?: string; website?: string; wikipedia?: string } | null;
   career: CareerSeason[]; // ordered newest first; one row per season-team entry
   recentResults: ResultRow[];
 }

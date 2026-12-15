@@ -1,16 +1,11 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { UnavailableState } from "@/components/ui/primitives";
 
-/** Dense in-panel variant of UnavailableState (requested upstream as `UnavailableState compact`). */
+/** Dense in-panel variant — delegates to the shared `UnavailableState compact`. */
 export function CompactUnavailable({ what, reason, className }: { what: string; reason: string; className?: string }) {
   return (
-    <div className={cn("hatch border border-line px-4 py-4", className)}>
-      <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-ink-3 uppercase">
-        <span aria-hidden className="size-1.5 bg-ink-3" />
-        Data unavailable
-      </p>
-      <p className="mt-1 font-display text-base font-bold text-ink-1 uppercase italic stretch-condensed">{what}</p>
-      <p className="mt-1 text-xs leading-relaxed text-ink-2">{reason}</p>
+    <div className={className}>
+      <UnavailableState compact what={what} reason={reason} />
     </div>
   );
 }

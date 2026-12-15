@@ -103,6 +103,8 @@ export function scoreCategories(input: ClassifyInput): Map<NewsCategory, number>
     }
     // Interview: a direct quote in the headline is a strong cue.
     if (rule.category === "INTERVIEW" && /["“”‘’']{1}[^"“”]{6,}["“”’']/.test(input.title)) s += 1;
+    // Explainer headlines ("Why …", "How …", "What …", "Ranking …") are analysis pieces.
+    if (rule.category === "ANALYSIS" && /^(why|how|what|ranking|rating|analysis|explained|verdict)\b/.test(title)) s += 2;
     if (s > 0) scores.set(rule.category, s);
   }
   return scores;

@@ -22,6 +22,7 @@ export const CircuitLayoutSchema = z.object({
   drsZones: z.array(z.object({ startFraction: Frac, endFraction: Frac })),
   source: z.string(),
   authenticity: z.enum(["OFFICIAL", "REPRESENTATIVE"]),
+  transform: z.object({ cx: z.number(), cy: z.number(), cz: z.number(), scale: z.number().positive() }).optional(),
 });
 
 /** Stored in CircuitAsset.layout: the layout plus derivation metadata (extra keys ignored by consumers). */
@@ -130,6 +131,7 @@ function strip(l: StoredLayout): CircuitLayout {
     drsZones: l.drsZones,
     source: l.source,
     authenticity: l.authenticity,
+    ...(l.transform ? { transform: l.transform } : {}),
   };
 }
 

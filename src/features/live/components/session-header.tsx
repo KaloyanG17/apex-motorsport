@@ -1,3 +1,4 @@
+import { LiveDot } from "@/components/ui/live-dot";
 import { cn } from "@/lib/utils";
 import { formatUtc } from "../lib/format";
 import type { LiveSessionView } from "../lib/types";
@@ -7,13 +8,9 @@ import type { Connection } from "./use-live-session";
 export function ModeBadge({ state, connection }: { state: LiveSessionView; connection?: Connection }) {
   if (state.mode === "LIVE") {
     return (
-      <span className="inline-flex items-center gap-2 bg-live px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white">
-        <span className="relative flex h-2 w-2" aria-hidden>
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-        </span>
-        Live
-        {connection === "reconnecting" && <span className="font-normal normal-case tracking-normal">· reconnecting…</span>}
+      <span className="inline-flex items-center gap-2 border border-live/60 bg-live/10 px-2 py-1">
+        <LiveDot label="Live" tone="live" />
+        {connection === "reconnecting" && <span className="font-mono text-[11px] text-ink-2">· reconnecting…</span>}
       </span>
     );
   }

@@ -1,9 +1,8 @@
 import "server-only";
 import Link from "next/link";
-import { connection } from "next/server";
 import { cache } from "react";
 import { ArrowUpRight } from "lucide-react";
-import type { ChampionshipCode } from "@/contracts/common";
+import type { ChampionshipCode, EntityRef } from "@/contracts/common";
 import type { ArticleCard } from "@/contracts/news";
 import { getHomeNews, getTrendingDrivers } from "@/features/news/server";
 import { ImageWithScrim } from "@/components/ui/image-with-scrim";
@@ -14,6 +13,7 @@ import { newsFilterHref } from "@/lib/url-state/news-filter";
 import { cn } from "@/lib/utils";
 import { timeAgo } from "../format";
 import { articleHref, driverHref } from "../routes";
+import { requestNow } from "./request-time";
 import { CompactEmpty, CompactError } from "./compact-states";
 
 /** One getHomeNews() per request, shared by the hero, top-stories and stream sections. */
@@ -67,7 +67,7 @@ function Meta({ a, now, className }: { a: ArticleCard; now: number; className?: 
   );
 }
 
-type HomeNews = Awaited<ReturnType<typeof getHomeNews>>;
+type HomeNews = { featured: ArticleCard | null; breaking: ArticleCard[]; latest: ArticleCard[]; trending: ArticleCard[] };
 
 /** Deterministic split of the home news payload so hero, top stories and stream never repeat each other. */
 function pickHomeStories(home: HomeNews, scope: readonly ChampionshipCode[]) {
@@ -93,8 +93,7 @@ function pickHomeStories(home: HomeNews, scope: readonly ChampionshipCode[]) {
 /* ───────────────────────── Hero + top stories ───────────────────────── */
 
 export async function HeroSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
-  await connection();
-  const now = Date.now();
+  const now = await requestNow();
   const scope = await scopeP;
   let home: HomeNews;
   try {
@@ -133,7 +132,7 @@ export async function HeroSection({ scope: scopeP }: { scope: Promise<Championsh
               <Badges a={hero} />
             </div>
             <h2 className="type-h1 text-balance text-ink-1">
-              <a href={articleHref(hero)} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 focus-visible:outline-none">
+              <a href={articleHref(hero)} className="after:absolute after:inset-0 focus-visible:outline-none">
                 {hero.title}
               </a>
             </h2>
@@ -141,7 +140,7 @@ export async function HeroSection({ scope: scopeP }: { scope: Promise<Championsh
             <div className="relative z-10 mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Meta a={hero} now={now} className="text-ink-1/70" />
               <a
-                href={articleHref(hero)}
+                href={hero.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.15em] text-ink-1 uppercase hover:text-accent"
@@ -178,7 +177,7 @@ export async function HeroSection({ scope: scopeP }: { scope: Promise<Championsh
                     <Badges a={a} />
                   </div>
                   <h3 className="type-headline text-ink-1 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
-                    <a href={articleHref(a)} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                    <a href={articleHref(a)} className="after:absolute after:inset-0">
                       {a.title}
                     </a>
                   </h3>
@@ -196,8 +195,7 @@ export async function HeroSection({ scope: scopeP }: { scope: Promise<Championsh
 /* ───────────────────────── Latest stream ───────────────────────── */
 
 export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
-  await connection();
-  const now = Date.now();
+  const now = await requestNow();
   const scope = await scopeP;
   const allNews = withScope("/news", scope);
   const header = (
@@ -244,7 +242,7 @@ export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<Cham
                   <Badges a={a} />
                 </div>
                 <h3 className="type-headline text-pretty text-ink-1 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4 md:text-xl">
-                  <a href={articleHref(a)} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                  <a href={articleHref(a)} className="after:absolute after:inset-0">
                     {a.title}
                   </a>
                 </h3>
@@ -264,7 +262,7 @@ export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<Cham
 
 export async function TrendingDriversSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
   const scope = await scopeP;
-  let drivers: Awaited<ReturnType<typeof getTrendingDrivers>>;
+  let drivers: (EntityRef & { articleCount: number })[];
   try {
     drivers = await getTrendingDrivers({ limit: 8, days: 7, championship: scope.length === 1 ? scope[0] : undefined });
   } catch (e) {

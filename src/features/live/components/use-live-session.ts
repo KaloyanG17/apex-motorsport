@@ -54,7 +54,7 @@ export function useLiveSession(initial: LiveSessionView) {
           return;
         }
         if (ev.type === "state") {
-          setStreamed(ev.data);
+          setStreamed(ev.data as LiveSessionView);
           setStreamError(null);
           if (ev.data.mode !== "LIVE") {
             es?.close();
@@ -83,7 +83,6 @@ export function useLiveSession(initial: LiveSessionView) {
     queryKey: ["live-session", key],
     queryFn: () => fetchSession(key),
     initialData: initial,
-    initialDataUpdatedAt: Date.now(),
     enabled: !wantStream,
     staleTime: 30_000,
     refetchInterval: (q) => (q.state.data && nearWindow(q.state.data) ? 60_000 : false),

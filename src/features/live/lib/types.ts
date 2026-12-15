@@ -13,6 +13,7 @@ import type { LiveSessionState, LiveTimingRow } from "@/contracts/live";
  *   `[x, y, z] → new Vector3(x, z, -y)`.
  * - `sectors`/`corners`/`drsZones` use fractions of lap distance in [0, 1).
  * - `corners` are curvature-derived approximations; numbering may differ from the official turn numbers.
+ * - `transform` maps raw OpenF1 `location` x/y/z into this frame exactly: unit = (raw - c) * scale.
  * - `drsZones` is empty when not derivable (always empty for 2026+, where DRS no longer exists).
  */
 export type CircuitLayout = {
@@ -24,6 +25,8 @@ export type CircuitLayout = {
   drsZones: { startFraction: number; endFraction: number }[];
   source: string;
   authenticity: "OFFICIAL" | "REPRESENTATIVE";
+  /** Normalisation applied to raw OpenF1 location coords: unit = (raw - c) * scale (same scale for x, y, z). */
+  transform?: { cx: number; cy: number; cz: number; scale: number };
 };
 
 export type LiveMode = LiveSessionState["mode"];
@@ -86,6 +89,8 @@ export interface LiveStatus {
   sessionName: string | null;
   meetingName: string | null;
   startsAt: string | null;
+  /** newest provider data point (ISO) — LIVE is only valid until dataAsOf + 60 s */
+  dataAsOf: string | null;
 }
 
 export type DriverSessionSnapshot = LiveTimingRow & { sessionName: string; mode: LiveMode };

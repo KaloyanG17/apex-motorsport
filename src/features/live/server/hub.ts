@@ -2,7 +2,7 @@ import "server-only";
 import type { LiveStreamEvent } from "@/contracts/live";
 import { logger } from "@/server/logger";
 import { iso, of1, TTL, type OF1Session } from "../providers/openf1";
-import { isRaceLike, mergeDated, mergeLaps, type SessionBundle } from "../lib/normalise";
+import { isRaceLike, LIVE_FRESHNESS_MS, mergeDated, mergeLaps, type SessionBundle } from "../lib/normalise";
 import type { LiveSessionView } from "../lib/types";
 import { fetchBundle, inLiveWindow, stateFromBundle } from "./sessions";
 
@@ -147,7 +147,12 @@ const hub = (g.__liveHub ??= new Map());
 
 function tracker(session: OF1Session): SessionTracker {
   // garbage-collect idle trackers
-  for (const [k, t] of hub) if (!t.listeners.size && t.idleFor > 10 * 60_000) (t.stop(), hub.delete(k));
+  for (const [k, t] of hub) {
+    if (!t.listeners.size && t.idleFor > 10 * 60_000) {
+      t.stop();
+      hub.delete(k);
+    }
+  }
   let t = hub.get(session.session_key);
   if (!t) {
     t = new SessionTracker(session);
@@ -163,6 +168,9 @@ export async function getInWindowState(session: OF1Session): Promise<LiveSession
   const t = tracker(session);
   if (!t.state || Date.now() - t.lastRefresh > TICK_MS) await t.refresh();
   if (!t.state) throw new Error(t.lastError ?? "live state unavailable");
+  // Re-check freshness on read: if refreshes are failing, a previously LIVE state must not stay LIVE.
+  const newest = t.state.insights?.newestDataAt ? Date.parse(t.state.insights.newestDataAt) : NaN;
+  if (t.state.mode === "LIVE" && !(Date.now() - newest < LIVE_FRESHNESS_MS)) return { ...t.state, mode: "HISTORICAL" };
   return t.state;
 }
 

@@ -21,6 +21,7 @@ import {
   StintSchema,
   WeatherSchema,
 } from "./openf1-schemas";
+import { buildQuery, type Query } from "./query";
 
 export * from "./openf1-schemas";
 
@@ -86,17 +87,7 @@ function acquireSlot(): Promise<void> {
   return p;
 }
 
-export type Query = Record<string, string | number | boolean | null | undefined>;
-
-/** Builds `?a=1&date>=...` — operator stays in the key, values are encoded (so `+` in offsets survives). */
-export function buildQuery(q: Query): string {
-  const parts: string[] = [];
-  for (const [k, v] of Object.entries(q)) {
-    if (v == null) continue;
-    parts.push(`${k}=${encodeURIComponent(String(v))}`);
-  }
-  return parts.length ? `?${parts.join("&")}` : "";
-}
+export { buildQuery, type Query };
 
 async function rawGet(endpoint: string, q: Query, signal?: AbortSignal): Promise<unknown> {
   const url = `${env().OPENF1_BASE_URL.replace(/\/$/, "")}/${endpoint}${buildQuery(q)}`;

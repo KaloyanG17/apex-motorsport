@@ -6,8 +6,8 @@
  *    x, y = horizontal plane, z = elevation (OpenF1 `location` convention).
  *  - Points are NORMALISED: centred on the horizontal bounding-box centre and scaled so the
  *    larger horizontal extent spans [-1, 1]. Elevation uses the same scale factor.
- *  - `transform` (optional) records the normalisation applied to provider-native units so raw
- *    telemetry positions can be mapped into the same frame: normalised = (raw - c) * scale.
+ *  - Raw telemetry positions are mapped into the same frame by normalising them with their own bbox
+ *    (a full lap covers the same extent as the layout).
  *  - Fractions are 0..1 of lap distance measured along the centreline from the start/finish line
  *    (points[0]). A range with start > end wraps through the start/finish line.
  */
@@ -22,36 +22,12 @@ export interface TrackTransform {
   scale: number;
 }
 
-export interface CircuitSector {
-  index: 1 | 2 | 3;
-  startFraction: number;
-  endFraction: number;
-}
-
-export interface CircuitCorner {
-  number: number;
-  fraction: number;
-  label?: string;
-}
-
-export interface DrsZone {
-  startFraction: number;
-  endFraction: number;
-}
-
-export interface CircuitLayout {
-  circuitSlug: string;
-  name: string;
-  points: Vec3Tuple[];
-  sectors: CircuitSector[];
-  corners: CircuitCorner[];
-  drsZones: DrsZone[];
-  /** e.g. "openf1-location-derived" */
-  source: string;
-  authenticity: "OFFICIAL" | "REPRESENTATIVE";
-  /** Normalisation applied to provider-native coordinates (optional, recommended). */
-  transform?: TrackTransform;
-}
+/** Canonical type is owned by the Live feature; re-exported here for 3D consumers. */
+export type { CircuitLayout } from "@/features/live/lib/types";
+import type { CircuitLayout } from "@/features/live/lib/types";
+export type CircuitSector = CircuitLayout["sectors"][number];
+export type CircuitCorner = CircuitLayout["corners"][number];
+export type DrsZone = CircuitLayout["drsZones"][number];
 
 const fraction = z.number().min(0).max(1);
 
@@ -66,7 +42,6 @@ export const CircuitLayoutSchema = z.object({
   drsZones: z.array(z.object({ startFraction: fraction, endFraction: fraction })).default([]),
   source: z.string().default("unknown"),
   authenticity: z.enum(["OFFICIAL", "REPRESENTATIVE"]).default("REPRESENTATIVE"),
-  transform: z.object({ cx: z.number(), cy: z.number(), cz: z.number(), scale: z.number().positive() }).optional(),
 });
 
 /** Validate unknown JSON (e.g. CircuitAsset.layout) into a CircuitLayout, or null. */

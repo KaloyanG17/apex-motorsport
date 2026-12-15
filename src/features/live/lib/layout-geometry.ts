@@ -36,7 +36,7 @@ export interface GeometryInput {
   resolution?: number;
 }
 
-export type Geometry = Pick<CircuitLayout, "points" | "sectors" | "corners" | "drsZones">;
+export type Geometry = Pick<CircuitLayout, "points" | "sectors" | "corners" | "drsZones"> & { transform: NonNullable<CircuitLayout["transform"]> };
 
 const round = (v: number, d = 4) => Math.round(v * 10 ** d) / 10 ** d;
 
@@ -116,7 +116,7 @@ export function resampleClosed(points: TimedPoint[], n: number): [number, number
   return out;
 }
 
-export function normaliseUnit(pts: [number, number, number][]): [number, number, number][] {
+export function unitTransform(pts: [number, number, number][]): { cx: number; cy: number; cz: number; scale: number } {
   let minX = Infinity;
   let maxX = -Infinity;
   let minY = Infinity;
@@ -133,7 +133,15 @@ export function normaliseUnit(pts: [number, number, number][]): [number, number,
   const cy = (minY + maxY) / 2;
   const cz = sumZ / pts.length;
   const half = Math.max(maxX - minX, maxY - minY) / 2 || 1;
-  return pts.map(([x, y, z]) => [round((x - cx) / half), round((y - cy) / half), round((z - cz) / half)]);
+  return { cx, cy, cz, scale: 1 / half };
+}
+
+export function applyTransform(pts: [number, number, number][], t: { cx: number; cy: number; cz: number; scale: number }): [number, number, number][] {
+  return pts.map(([x, y, z]) => [round((x - t.cx) * t.scale), round((y - t.cy) * t.scale), round((z - t.cz) * t.scale)]);
+}
+
+export function normaliseUnit(pts: [number, number, number][]): [number, number, number][] {
+  return applyTransform(pts, unitTransform(pts));
 }
 
 /** Signed heading change per point on a closed polyline (radians), using a ±k neighbourhood. */
@@ -207,7 +215,8 @@ export function buildGeometry(input: GeometryInput): Geometry | null {
   const n = input.resolution ?? 400;
   const resampled = resampleClosed(pts, n);
   const smoothed = smoothCircular(resampled, 5);
-  const points = normaliseUnit(smoothed);
+  const transform = unitTransform(smoothed);
+  const points = applyTransform(smoothed, transform);
   const toFraction = makeTimeToFraction(pts);
 
   const [s1, s2, s3] = input.sectorMs;
@@ -229,5 +238,6 @@ export function buildGeometry(input: GeometryInput): Geometry | null {
     sectors,
     corners: detectCorners(points),
     drsZones: detectDrsZones(input.drs, toFraction),
+    transform: { cx: round(transform.cx, 3), cy: round(transform.cy, 3), cz: round(transform.cz, 3), scale: transform.scale },
   };
 }
