@@ -44,3 +44,7 @@ next-env.d.ts
 /src/generated/
 /test-results/
 /playwright-report/
+
+# example env (placeholder dev values only)
+!.env.example
+/showcase/
