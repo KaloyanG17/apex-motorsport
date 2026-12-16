@@ -71,13 +71,13 @@ export default function HomePage({ searchParams }: { searchParams: Promise<Recor
       </div>
 
       <div className="page-container mt-14 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <Suspense fallback={<ListSkeleton rows={8} thumbs />}>
             <LatestNewsSection scope={scope} />
           </Suspense>
         </div>
 
-        <aside className="space-y-12 lg:col-span-4" aria-label="Data rail">
+        <aside className="min-w-0 space-y-12 lg:col-span-4" aria-label="Data rail">
           <section aria-labelledby="trending-heading">
             <SectionHeader eyebrow="most talked about · 7 days" title={<span id="trending-heading">Trending</span>} />
             <Suspense fallback={<TableSkeleton rows={8} />}>

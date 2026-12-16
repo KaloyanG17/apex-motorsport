@@ -287,9 +287,9 @@ function SelectCore({
 
       <div
         className={cn(
-          "flex min-h-10 w-full flex-wrap items-center gap-1 rounded-sm border border-line-strong bg-surface-2 py-1 pl-1.5 pr-1 transition-[border-color] duration-[var(--dur-1)] ease-apex",
-          "hover:border-ink-4 has-[input:focus-visible]:border-ink-2",
-          open && "border-ink-2",
+          "flex min-h-10 w-full flex-wrap items-center gap-1 rounded-[14px] border-2 border-line-strong bg-surface-1 py-1 pl-1.5 pr-1 transition-[box-shadow] duration-[var(--dur-1)] ease-apex",
+          "has-[input:focus-visible]:shadow-[-3px_3px_0_0_var(--color-line-strong)]",
+          open && "shadow-[-3px_3px_0_0_var(--color-line-strong)]",
           disabled && "pointer-events-none opacity-50",
         )}
         onMouseDown={(e) => {
@@ -365,7 +365,7 @@ function SelectCore({
               inputRef.current?.focus();
             }}
             aria-label={`Clear all selected ${label}`}
-            className="grid size-7 shrink-0 place-items-center rounded-sm text-ink-3 hover:bg-surface-3 hover:text-ink-1"
+            className="grid size-7 shrink-0 place-items-center rounded-full text-ink-3 hover:bg-sun-soft hover:text-ink-1"
           >
             <X aria-hidden className="size-3.5" />
           </button>
@@ -382,7 +382,7 @@ function SelectCore({
               openList();
             }
           }}
-          className="grid size-7 shrink-0 place-items-center rounded-sm text-ink-3 hover:bg-surface-3 hover:text-ink-1"
+          className="grid size-7 shrink-0 place-items-center rounded-full text-ink-3 hover:bg-sun-soft hover:text-ink-1"
         >
           <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-[var(--dur-2)] ease-apex", open && "rotate-180")} />
         </button>
@@ -396,7 +396,7 @@ function SelectCore({
 
       <div
         className={cn(
-          "absolute inset-x-0 top-full z-[var(--z-popover)] mt-1 origin-top overflow-hidden rounded-sm border border-line-strong bg-surface-2 shadow-overlay",
+          "absolute inset-x-0 top-full z-[var(--z-popover)] mt-2 origin-top overflow-hidden rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-[var(--shadow-sticker)]",
           "transition-[opacity,transform] duration-[var(--dur-2)] ease-apex",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
         )}
@@ -466,7 +466,7 @@ function SelectCore({
               );
             });
             return g.name ? (
-              <div key={g.name} role="group" aria-labelledby={groupLabelId} className="border-t border-line first:border-t-0">
+              <div key={g.name} role="group" aria-labelledby={groupLabelId} className="border-t-2 border-dashed border-line first:border-t-0">
                 <div id={groupLabelId} role="presentation" className="px-3 pb-1 pt-2.5 type-eyebrow text-[10px]">
                   {g.name}
                 </div>

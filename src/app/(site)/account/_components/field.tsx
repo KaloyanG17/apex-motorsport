@@ -2,7 +2,7 @@ import type { InputHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "h-11 w-full border border-line bg-surface-2 px-3 text-sm text-ink-1 placeholder:text-ink-3 transition-colors duration-150 ease-apex hover:border-line-strong focus:border-accent focus:outline-none aria-[invalid=true]:border-warn";
+  "h-11 w-full rounded-[14px] border-2 border-line-strong bg-surface-1 px-3.5 text-[15px] font-medium text-ink-1 placeholder:text-ink-3 transition-[box-shadow] duration-150 ease-apex focus:shadow-[-3px_3px_0_0_var(--color-line-strong)] focus:outline-none aria-[invalid=true]:border-danger";
 
 export function Field({
   label,

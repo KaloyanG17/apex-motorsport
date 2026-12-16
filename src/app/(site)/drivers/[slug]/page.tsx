@@ -116,7 +116,7 @@ async function DriverProfileView({ params }: { params: Params }) {
       </DetailHero>
 
       <div className="page-container grid gap-12 py-12 lg:grid-cols-12">
-        <div className="flex flex-col gap-12 lg:col-span-8">
+        <div className="min-w-0 flex flex-col gap-12 lg:col-span-8">
           {/* ── Season stats ── */}
           <section aria-labelledby="stats-h">
             <SectionHeader eyebrow={stats ? `${stats.championship} ${stats.season}` : "Season"} title={<span id="stats-h">Season statistics</span>} />
@@ -195,7 +195,7 @@ async function DriverProfileView({ params }: { params: Params }) {
           </section>
         </div>
 
-        <aside className="flex flex-col gap-8 lg:col-span-4">
+        <aside className="min-w-0 flex flex-col gap-8 lg:col-span-4">
           <SidePanel id="facts-h" title="Key facts">
             <FactList
               rows={[

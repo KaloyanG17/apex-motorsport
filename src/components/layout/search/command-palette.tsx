@@ -267,7 +267,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
           <span className="flex-1 bg-f2" />
           <span className="flex-1 bg-f3" />
         </div>
-        <div className="flex items-center gap-3 border-b border-line px-4">
+        <div className="flex items-center gap-3 border-b-2 border-line-strong bg-sun-soft/40 px-4">
           <Search className="h-4 w-4 shrink-0 text-ink-3" aria-hidden />
           <input
             ref={inputRef}
@@ -301,7 +301,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="hidden border border-line px-1.5 py-0.5 font-mono text-[10px] text-ink-3 hover:text-ink-1 focus-visible:outline-2 focus-visible:outline-accent sm:block"
+            className="hidden rounded-full border-2 border-line-strong px-2 py-0.5 text-[10px] font-extrabold text-ink-2 hover:text-ink-1 focus-visible:outline-2 focus-visible:outline-accent sm:block"
           >
             ESC
           </button>
@@ -313,8 +313,8 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
               <span className="sr-only">Searching…</span>
               {Array.from({ length: 5 }).map((_, i) => (
                 <div key={i} className="flex items-center gap-3 px-2 py-2.5">
-                  <span className="h-6 w-1 animate-pulse bg-surface-3" />
-                  <span className="h-3 animate-pulse bg-surface-3" style={{ width: `${40 + ((i * 17) % 40)}%` }} />
+                  <span className="h-6 w-1.5 animate-pulse rounded-full bg-surface-3" />
+                  <span className="h-3 animate-pulse rounded-full bg-surface-3" style={{ width: `${40 + ((i * 17) % 40)}%` }} />
                 </div>
               ))}
             </div>
@@ -340,12 +340,12 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
               <div key={`${sec.title}-${si}`} role="group" aria-label={sec.title || "More"} className={cn(si > 0 && sec.title && "mt-1")}>
                 {sec.title && (
                   <div className="flex items-center justify-between px-4 pt-3 pb-1.5">
-                    <p className="font-mono text-[10px] tracking-[0.2em] text-ink-3 uppercase">{sec.title}</p>
+                    <p className="font-display text-sm tracking-wide text-ink-1 uppercase">{sec.title}</p>
                     {sec.title === "Recent" && (
                       <button
                         type="button"
                         onClick={() => recent.clear()}
-                        className="font-mono text-[10px] tracking-wider text-ink-3 uppercase hover:text-ink-1 focus-visible:outline-2 focus-visible:outline-accent"
+                        className="rounded-full border-2 border-line-strong bg-sun px-2 py-0.5 text-[10px] font-extrabold text-[#101421] uppercase hover:bg-sun-soft focus-visible:outline-2 focus-visible:outline-accent"
                       >
                         Clear
                       </button>
@@ -365,18 +365,17 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
                       onMouseMove={() => active !== i && setActive(i)}
                       onClick={opt.run}
                       className={cn(
-                        "relative mx-1 flex cursor-pointer items-center gap-3 px-3 py-2 text-sm",
-                        selected ? "bg-surface-3 text-ink-1" : "text-ink-2",
+                        "relative mx-2 flex cursor-pointer items-center gap-3 rounded-[12px] border-2 px-3 py-2 text-sm",
+                        selected ? "border-line-strong bg-sun-soft text-ink-1 shadow-[var(--shadow-sticker-sm)]" : "border-transparent text-ink-2",
                       )}
                     >
-                      {selected && <span aria-hidden className="absolute inset-y-1 left-0 w-0.5 bg-accent" />}
-                      {hit ? (
-                        <span aria-hidden className="h-7 w-1 shrink-0" style={{ backgroundColor: hit.color ?? "var(--color-line-strong)" }} />
+                                            {hit ? (
+                        <span aria-hidden className="h-7 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: hit.color ?? "var(--color-line-strong)" }} />
                       ) : (
-                        <span aria-hidden className="flex h-7 w-1 shrink-0 bg-line" />
+                        <span aria-hidden className="flex h-7 w-1.5 shrink-0 rounded-full bg-line" />
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className={cn("block truncate", hit?.group === "news" ? "font-sans" : "font-display font-semibold tracking-tight uppercase")}>
+                        <span className={cn("block truncate", hit?.group === "news" ? "font-sans" : "font-display tracking-wide uppercase")}>
                           {opt.label}
                         </span>
                         {(hit?.sublabel || hint || isRecent) && (
@@ -398,7 +397,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
             ))}
         </div>
 
-        <div className="hidden items-center gap-4 border-t border-line px-4 py-2 font-mono text-[10px] tracking-wider text-ink-3 uppercase sm:flex">
+        <div className="hidden items-center gap-4 border-t-2 border-line-strong bg-sun-soft/40 px-4 py-2 text-[11px] font-bold text-ink-3 sm:flex">
           <span>
             <kbd className="text-ink-2">↑↓</kbd> navigate
           </span>

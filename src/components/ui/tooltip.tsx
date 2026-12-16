@@ -76,7 +76,7 @@ export function Tooltip({
         id={id}
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute z-[var(--z-popover)] w-max max-w-64 rounded-sm border border-line-strong bg-surface-3 px-2 py-1 text-xs leading-snug text-ink-1 shadow-overlay",
+          "pointer-events-none absolute z-[var(--z-popover)] w-max max-w-64 rounded-[10px] border-2 border-line-strong bg-sun-soft px-2.5 py-1 text-xs font-semibold leading-snug text-ink-1 shadow-[var(--shadow-sticker-sm)]",
           "transition-[opacity,transform] duration-[var(--dur-2)] ease-apex",
           open ? "opacity-100" : "invisible opacity-0",
           sides[side],

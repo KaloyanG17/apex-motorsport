@@ -206,12 +206,12 @@ export default function StyleguidePage() {
           {colorGroups.map((g) => (
             <div key={g.name}>
               <p className="type-eyebrow mb-3">{g.name}</p>
-              <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 {g.tokens.map((t) => {
                   const c = contrast(t.hex, SURFACE_0);
                   return (
-                    <li key={t.name} className="bg-surface-1">
-                      <div className="h-16 border-b border-line" style={{ backgroundColor: t.hex }} />
+                    <li key={t.name} className="sticker-sm overflow-hidden rounded-[14px] bg-surface-1">
+                      <div className="h-16 border-b-2 border-line-strong" style={{ backgroundColor: t.hex }} />
                       <div className="flex flex-col gap-0.5 p-3">
                         <code className="font-mono text-xs text-ink-1">{t.name}</code>
                         <span className="type-meta">
@@ -240,8 +240,8 @@ export default function StyleguidePage() {
               ["type-h3", "Sector analysis", "Tilt Warp · 21px"],
               ["type-headline", "Hartmann holds off Marchetti in a tense final stint", "Tilt Warp · 18px — news cards"],
               ["type-body", "Body copy is set in Inter at 15px with a 1.6 line height for long-form readability on warm paper.", "Inter 400 · 15/24"],
-              ["type-eyebrow", "Round 14 · Qualifying", "JetBrains Mono · 11px · +0.18em caps"],
-              ["type-meta", "Source jolpica · Updated 12 Mar 2026, 14:05 UTC", "JetBrains Mono · 11px"],
+              ["type-eyebrow", "Round 14 · Qualifying", "Inter 800 · 11px · +0.16em caps"],
+              ["type-meta", "Source jolpica · Updated 12 Mar 2026, 14:05 UTC", "Inter 600 · 12px"],
               ["type-data", "1:21.046   +0.208   57 L", "JetBrains Mono · 13px · tabular, slashed zero"],
             ] as const
           ).map(([cls, sample, spec]) => (
@@ -264,28 +264,44 @@ export default function StyleguidePage() {
           </div>
           <div className="grid gap-2 py-5 md:grid-cols-[12rem_1fr] md:items-baseline">
             <div>
-              <code className="font-mono text-xs text-ink-1">.stretch-*</code>
-              <p className="type-meta mt-0.5">Display width axis</p>
+              <code className="font-mono text-xs text-ink-1">.font-script</code>
+              <p className="type-meta mt-0.5">Caveat · hand-written asides, eyebrows</p>
             </div>
-            <div className="flex flex-wrap gap-6 font-display text-3xl font-bold uppercase italic text-ink-1">
-              <span className="stretch-compressed">Compressed</span>
-              <span className="stretch-condensed">Condensed</span>
-              <span className="stretch-semi">Semi</span>
-              <span className="stretch-normal">Normal</span>
-            </div>
+            <p className="font-script text-3xl text-ink-2">Weekend preview, with feeling</p>
           </div>
         </div>
       </Section>
 
       {/* ------------------------------------------------ motifs */}
-      <Section id="motifs" eyebrow="Utilities" title="Broadcast motifs">
+      <Section id="motifs" eyebrow="Utilities" title="Sticker motifs">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <Specimen label=".sticker / .sticker-sm + .sticker-hover — cards">
+            <div className="flex flex-col gap-4">
+              <div className="sticker sticker-hover p-4 text-sm font-semibold text-ink-1">Hover me: lifts up-right</div>
+              <div className="sticker-sm rounded-[14px] p-3 text-sm text-ink-2">Small sticker for nested tiles</div>
+            </div>
+          </Specimen>
+          <Specimen label=".pill — chips, links, status">
+            <div className="flex flex-wrap gap-2">
+              <span className="pill bg-sun px-3 py-1 text-xs font-extrabold text-[#101421]">Full calendar</span>
+              <span className="pill bg-surface-1 px-3 py-1 text-xs font-extrabold text-ink-1 shadow-[var(--shadow-sticker-sm)]">#4</span>
+              <span className="pill bg-grass px-3 py-1 text-xs font-extrabold text-[#101421]">Completed</span>
+              <span className="pill bg-[#101421] px-3 py-1 text-xs font-extrabold text-white">Selected</span>
+            </div>
+          </Specimen>
+          <Specimen label=".tilt-grid — playful card tilts (md+)">
+            <div className="tilt-grid grid grid-cols-2 gap-3">
+              {["bg-sun-soft", "bg-sky", "bg-mint", "bg-pink"].map((c) => (
+                <div key={c} className={`sticker-sm h-14 rounded-[14px] ${c}`} />
+              ))}
+            </div>
+          </Specimen>
           <Specimen label=".slant-r / .slant-x — timing-tower tabs">
             <div className="flex flex-col gap-2">
-              <span className="slant-r inline-flex h-8 w-fit items-center bg-ink-1 pl-3 font-display text-lg font-extrabold italic text-surface-0">
+              <span className="slant-r inline-flex h-8 w-fit items-center bg-ink-1 pl-3 font-display text-lg text-surface-0">
                 P1 HAR
               </span>
-              <span className="slant-x inline-flex h-8 w-fit items-center bg-accent-strong font-display text-sm font-bold uppercase italic text-white">
+              <span className="slant-x inline-flex h-8 w-fit items-center bg-accent-strong font-display text-sm uppercase text-white">
                 Fastest lap
               </span>
             </div>
@@ -304,7 +320,7 @@ export default function StyleguidePage() {
             </div>
           </Specimen>
           <Specimen label=".hatch — missing imagery / unavailable">
-            <div className="hatch grid h-32 place-items-center rounded-sm border border-line">
+            <div className="hatch grid h-32 place-items-center rounded-[14px] border-2 border-line-strong">
               <span className="type-meta">No image supplied</span>
             </div>
           </Specimen>
@@ -312,8 +328,8 @@ export default function StyleguidePage() {
             <h3 className="type-h3 tick mt-4 text-ink-1">Upcoming sessions</h3>
           </Specimen>
           <Specimen label=".glass — overlays only">
-            <div className="hatch relative h-32 overflow-hidden rounded-sm border border-line">
-              <div className="glass absolute inset-x-3 bottom-3 rounded-sm border border-line px-3 py-2 text-sm">
+            <div className="hatch relative h-32 overflow-hidden rounded-[14px] border-2 border-line-strong">
+              <div className="glass absolute inset-x-3 bottom-3 rounded-[10px] border-2 border-line-strong px-3 py-2 text-sm">
                 Sticky header / over-image chrome
               </div>
             </div>
@@ -608,7 +624,7 @@ export default function StyleguidePage() {
       <Section id="states" eyebrow="Patterns" title="Loading, empty, error, unavailable">
         <div className="grid gap-6 md:grid-cols-2">
           <Specimen label="Skeleton (news card)">
-            <div className="flex flex-col gap-3 rounded-sm border border-line p-4">
+            <div className="sticker flex flex-col gap-3 p-4">
               <Skeleton className="aspect-video w-full" />
               <Skeleton className="h-3 w-24" />
               <Skeleton className="h-5 w-full" />

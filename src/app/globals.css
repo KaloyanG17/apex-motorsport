@@ -312,20 +312,6 @@ h4 {
   font-feature-settings: "tnum", "zero";
 }
 
-/* Legacy width presets — no-ops in this direction (kept so existing markup stays valid) */
-@utility stretch-compressed {
-  letter-spacing: -0.01em;
-}
-@utility stretch-condensed {
-  letter-spacing: -0.005em;
-}
-@utility stretch-semi {
-  letter-spacing: 0;
-}
-@utility stretch-normal {
-  letter-spacing: 0;
-}
-
 /* Type scale */
 @utility type-hero {
   font-family: var(--font-poster);

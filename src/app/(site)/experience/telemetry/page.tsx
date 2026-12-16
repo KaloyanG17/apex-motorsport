@@ -148,7 +148,7 @@ async function TelemetryContent({ searchParams }: { searchParams: SearchParams }
                   name="lap"
                   min={1}
                   defaultValue={lapNumber ?? ""}
-                  className="h-9 border border-line bg-surface-0 px-2 font-mono text-sm text-ink-1 tabular focus-visible:outline-2 focus-visible:outline-accent"
+                  className="h-9 rounded-full border-2 border-line-strong bg-surface-1 px-3 font-mono text-sm shadow-[var(--shadow-sticker-sm)] text-ink-1 tabular focus-visible:outline-2 focus-visible:outline-accent"
                 />
               </label>
               <button type="submit" className="h-9 bg-accent px-4 font-display text-sm font-semibold uppercase text-accent-ink hover:bg-accent/90">

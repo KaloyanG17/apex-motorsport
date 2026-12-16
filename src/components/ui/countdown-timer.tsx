@@ -86,11 +86,11 @@ export function CountdownTimer({
   return (
     <div role="timer" className={cn("inline-flex flex-col gap-2", className)}>
       {label && <p className="type-eyebrow">{label}</p>}
-      <time dateTime={iso} className="flex items-stretch gap-px overflow-hidden rounded-sm border border-line bg-line">
+      <time dateTime={iso} className="flex items-stretch gap-2">
         {units.map((u) => (
-          <span key={u.key} className="flex min-w-14 flex-col items-center bg-surface-1 px-2.5 py-2">
+          <span key={u.key} className="flex min-w-14 flex-col items-center rounded-[14px] border-2 border-line-strong bg-surface-1 px-2.5 py-2 shadow-[var(--shadow-sticker-sm)]">
             <span className="type-number text-3xl text-ink-1">{p ? pad(p[u.key]) : "--"}</span>
-            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3">{u.label}</span>
+            <span className="mt-1 text-[10px] font-extrabold uppercase tracking-wide text-ink-3">{u.label}</span>
           </span>
         ))}
       </time>

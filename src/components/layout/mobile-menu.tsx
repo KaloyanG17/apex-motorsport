@@ -39,7 +39,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
         onClick={() => setOpen(true)}
-        className="flex h-9 w-9 items-center justify-center text-ink-1 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
+        className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-line-strong bg-surface-1 text-ink-1 shadow-[var(--shadow-sticker-sm)] hover:bg-sun-soft focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
       >
         <Menu className="h-5 w-5" aria-hidden />
       </button>
@@ -88,7 +88,7 @@ function MenuDialog({ id, onClose }: { id: string; onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="flex h-9 w-9 items-center justify-center text-ink-1 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
+          className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-line-strong bg-surface-1 text-ink-1 hover:bg-sun-soft focus-visible:outline-2 focus-visible:outline-accent"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>

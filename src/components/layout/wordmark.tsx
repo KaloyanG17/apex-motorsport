@@ -19,7 +19,7 @@ export function Wordmark({ className, compact = false }: { className?: string; c
         Apex
       </span>
       {!compact && (
-        <span aria-hidden className="hidden -rotate-3 font-script text-xl font-bold leading-[0.85] text-ink-1 sm:block">
+        <span aria-hidden className="hidden -rotate-3 font-script text-xl font-bold leading-[0.85] text-ink-1 sm:block lg:hidden xl:block">
           motorsport
           <br />
           <span className="text-accent">intelligence</span>

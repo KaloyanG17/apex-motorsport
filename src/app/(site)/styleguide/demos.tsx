@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Info } from "lucide-react";
 import {
   Avatar,
@@ -251,6 +251,8 @@ export function TooltipDemo() {
   );
 }
 
+const noopSubscribe = () => () => {};
+
 export function CountdownDemo() {
   // targets computed once on mount so the demo keeps ticking
   const [targets] = useState(() => ({
@@ -258,6 +260,13 @@ export function CountdownDemo() {
     short: Date.now() + 8 * 1000,
   }));
   const [done, setDone] = useState(false);
+  // The targets depend on the clock, so render the timers only after hydration (server and client would disagree).
+  const hydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  if (!hydrated) return <div className="h-24" aria-hidden />;
   return (
     <div className="flex flex-wrap items-end gap-8">
       <CountdownTimer target={targets.soon} label="Lights out in" />

@@ -30,10 +30,10 @@ export function SiteHeader() {
           </Suspense>
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <div className="hidden md:block">
+          <div className="hidden md:block lg:hidden xl:block">
             <SearchTrigger />
           </div>
-          <SearchTrigger variant="icon" className="md:hidden" />
+          <SearchTrigger variant="icon" className="md:hidden lg:flex xl:hidden" />
           <div className="hidden lg:block">
             <AccountMenu />
           </div>
