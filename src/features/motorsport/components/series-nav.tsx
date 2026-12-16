@@ -25,16 +25,18 @@ export function SeriesNav({
     return `${basePath}?${p.toString()}`;
   };
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line">
-      <nav aria-label="Championship" className="flex gap-1">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <nav aria-label="Championship" className="flex flex-wrap gap-2">
         {CHAMPIONSHIPS.map((c) => (
           <Link
             key={c}
             href={href(c)}
             aria-current={c === championship ? "page" : undefined}
             className={cn(
-              "-mb-px border-b-2 px-4 py-2.5 font-display text-sm font-bold italic tracking-wide transition-colors",
-              c === championship ? "border-accent text-ink-1" : "border-transparent text-ink-3 hover:text-ink-1",
+              "inline-flex h-11 items-center rounded-full border-2 border-line-strong px-5 font-display text-[15px] transition-[transform,box-shadow] duration-200 ease-[var(--ease-bounce)]",
+              c === championship
+                ? cn(c === "F1" ? "bg-f1 text-white" : c === "F2" ? "bg-f2 text-[#101421]" : "bg-f3 text-[#101421]", "shadow-[-3px_3px_0_0_var(--color-line-strong)]")
+                : "bg-surface-1 text-ink-2 hover:-translate-y-0.5 hover:text-ink-1",
             )}
           >
             {c === "F1" ? "Formula 1" : c === "F2" ? "Formula 2" : "Formula 3"}
@@ -42,16 +44,16 @@ export function SeriesNav({
         ))}
       </nav>
       {seasons && seasons.length > 1 && (
-        <nav aria-label="Season" className="flex items-center gap-1 pb-2">
-          <span className="type-eyebrow mr-2">Season</span>
+        <nav aria-label="Season" className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 font-script text-xl font-bold text-ink-2">season</span>
           {seasons.map((s) => (
             <Link
               key={s}
               href={href(championship, s)}
               aria-current={s === season ? "page" : undefined}
               className={cn(
-                "border px-2.5 py-1 font-mono text-xs tabular transition-colors",
-                s === season ? "border-line-strong bg-surface-3 text-ink-1" : "border-line text-ink-3 hover:text-ink-1",
+                "rounded-full border-2 px-3 py-1 text-xs font-extrabold tabular transition-colors",
+                s === season ? "border-line-strong bg-[#101421] text-white" : "border-line text-ink-3 hover:border-line-strong hover:text-ink-1",
               )}
             >
               {s}

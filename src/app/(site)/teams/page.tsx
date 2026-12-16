@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { EmptyState, FixtureBadge, ProvenanceNote } from "@/components/ui";
+import { FilterBar } from "@/components/filters/filter-bar";
+import { filterTeams } from "@/features/motorsport/lib/list-filters";
 import { GridSkeleton, PageHeader } from "@/features/motorsport/components/page-header";
 import { SeriesNav } from "@/features/motorsport/components/series-nav";
-import { championshipFromParams, seasonFromParams } from "@/features/motorsport/lib/params";
+import { championshipFromParams, seasonFromParams, stringParam } from "@/features/motorsport/lib/params";
 import { mergeProvenance } from "@/features/motorsport/server/mappers";
 import { cGetCurrentSeason, cListDrivers, cListSeasons, cListTeams } from "@/features/motorsport/server/cached";
 
@@ -31,25 +33,37 @@ async function TeamsIndex({ searchParams }: { searchParams: SP }) {
   const championship = championshipFromParams(sp);
   const [seasons, current] = await Promise.all([cListSeasons(championship), cGetCurrentSeason(championship)]);
   const season = seasonFromParams(sp) ?? current;
-  const [teams, drivers] = await Promise.all([cListTeams(championship, season), cListDrivers(championship, season)]);
+  const [allTeams, drivers] = await Promise.all([cListTeams(championship, season), cListDrivers(championship, season)]);
+  const q = stringParam(sp, "q") ?? "";
+  const teams = filterTeams(allTeams, drivers, q);
   return (
     <>
       <SeriesNav basePath="/teams" championship={championship} seasons={seasons} season={season} />
-      {teams.length ? (
+      {allTeams.length ? (
         <>
-          <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {teams.map((t, i) => {
+          <FilterBar
+            searchPlaceholder="Search a team or one of its drivers…"
+            resultLabel={`${teams.length === allTeams.length ? allTeams.length : `${teams.length} of ${allTeams.length}`} teams · ${championship} ${season}`}
+          />
+          {teams.length === 0 && (
+            <div className="mt-8">
+              <EmptyState title="No teams match" description="Try another team or driver name." />
+            </div>
+          )}
+          <ol className="tilt-grid mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {teams.map((t) => {
+              const i = allTeams.indexOf(t);
               const lineup = drivers.filter((d) => d.team?.slug === t.slug);
               return (
                 <li
                   key={t.id}
-                  className="group relative flex flex-col gap-4 border border-line bg-surface-1 p-5 team-bar transition-colors hover:border-line-strong hover:bg-surface-2"
+                  className="sticker sticker-hover team-bar-top group relative flex flex-col gap-4 overflow-hidden p-5 pt-6"
                   style={{ "--team": t.primaryColor } as CSSProperties}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="type-eyebrow">{championship === "F1" ? `P${i + 1} · ${season}` : `${championship} ${season}`}</p>
-                      <h2 className="mt-1 font-display text-2xl font-bold uppercase italic leading-none stretch-condensed">
+                      <h2 className="mt-1 font-display text-2xl leading-none text-ink-1 uppercase group-hover:text-accent">
                         <Link href={`/teams/${t.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
                           {t.name}
                         </Link>
@@ -67,7 +81,7 @@ async function TeamsIndex({ searchParams }: { searchParams: SP }) {
                       </li>
                     ))}
                   </ul>
-                  <span aria-hidden className="flex h-1.5 w-full">
+                  <span aria-hidden className="flex h-3 w-full overflow-hidden rounded-full border-2 border-line-strong">
                     <span className="flex-1" style={{ backgroundColor: t.primaryColor }} />
                     {t.secondaryColor && <span className="w-1/4" style={{ backgroundColor: t.secondaryColor }} />}
                   </span>
@@ -76,7 +90,7 @@ async function TeamsIndex({ searchParams }: { searchParams: SP }) {
             })}
           </ol>
           <p className="type-meta mt-3">{championship === "F1" ? "Ordered by constructors' championship position." : "Line-ups are development fixtures."}</p>
-          <ProvenanceNote className="mt-2" provenance={mergeProvenance(teams.map((t) => t.provenance))} />
+          <ProvenanceNote className="mt-2" provenance={mergeProvenance(allTeams.map((t) => t.provenance))} />
         </>
       ) : (
         <div className="mt-6">

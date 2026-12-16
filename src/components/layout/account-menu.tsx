@@ -56,10 +56,8 @@ export function AccountMenu({ variant = "bar", onNavigate }: { variant?: "bar" |
         href="/login"
         onNavigate={onNavigate}
         className={cn(
-          "inline-flex items-center gap-2 font-display font-semibold tracking-wide uppercase transition-colors focus-visible:outline-2 focus-visible:outline-accent",
-          variant === "bar"
-            ? "h-8 border border-line-strong px-3 text-xs text-ink-1 hover:border-ink-3 hover:bg-surface-2"
-            : "h-12 w-full justify-center border border-line-strong text-sm text-ink-1",
+          "inline-flex items-center gap-2 rounded-full border-2 border-[#101421] bg-accent font-extrabold text-white shadow-[-3px_3px_0_0_#101421] transition-[transform,box-shadow] duration-200 ease-[var(--ease-bounce)] hover:-translate-y-0.5 hover:translate-x-0.5 hover:shadow-[-5px_5px_0_0_#101421] focus-visible:outline-3 focus-visible:outline-accent",
+          variant === "bar" ? "h-10 px-4 text-[13px]" : "h-12 w-full justify-center text-sm",
         )}
       >
         Sign in
@@ -73,12 +71,12 @@ export function AccountMenu({ variant = "bar", onNavigate }: { variant?: "bar" |
   if (variant === "stacked") {
     return (
       <div className="flex flex-col gap-2">
-        <p className="font-mono text-[11px] tracking-[0.15em] text-ink-3 uppercase">Signed in as {name}</p>
+        <p className="font-script text-lg font-bold text-ink-2">Signed in as {name}</p>
         <div className="flex gap-2">
           <Link
             href="/account"
             onNavigate={onNavigate}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 border border-line-strong font-display text-sm font-semibold uppercase"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-line-strong bg-surface-1 text-sm font-extrabold shadow-[-3px_3px_0_0_var(--color-line-strong)]"
           >
             <User className="h-4 w-4" aria-hidden /> Account
           </Link>
@@ -86,7 +84,7 @@ export function AccountMenu({ variant = "bar", onNavigate }: { variant?: "bar" |
             type="button"
             onClick={() => signOut.mutate()}
             disabled={signOut.isPending}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 border border-line font-display text-sm font-semibold text-ink-2 uppercase disabled:opacity-50"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-line text-sm font-bold text-ink-2 disabled:opacity-50"
           >
             <LogOut className="h-4 w-4" aria-hidden /> Sign out
           </button>
@@ -104,9 +102,9 @@ export function AccountMenu({ variant = "bar", onNavigate }: { variant?: "bar" |
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-8 items-center gap-2 border border-line pr-2.5 pl-0 text-xs text-ink-2 hover:border-line-strong hover:text-ink-1 focus-visible:outline-2 focus-visible:outline-accent"
+        className="flex h-10 items-center gap-2 rounded-full border-2 border-line-strong bg-surface-1 pr-3 pl-1 text-xs font-bold text-ink-2 shadow-[-2px_2px_0_0_var(--color-line-strong)] hover:text-ink-1 focus-visible:outline-3 focus-visible:outline-accent"
       >
-        <span className="flex h-full w-8 items-center justify-center bg-surface-3 font-display text-[11px] font-bold text-ink-1 italic">
+        <span className="flex size-7 items-center justify-center rounded-full border-2 border-line-strong bg-sun font-display text-[12px] text-[#101421]">
           {initials(name)}
         </span>
         <span className="hidden max-w-[14ch] truncate xl:inline">{name}</span>
@@ -117,9 +115,9 @@ export function AccountMenu({ variant = "bar", onNavigate }: { variant?: "bar" |
           id={menuId}
           role="menu"
           aria-label="Account"
-          className="absolute top-full right-0 z-50 mt-1 w-56 border border-line-strong bg-surface-1 py-1 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.8)]"
+          className="sticker absolute top-full right-0 z-50 mt-2 w-60 overflow-hidden py-1"
         >
-          <p className="truncate border-b border-line px-3 pt-1.5 pb-2 font-mono text-[11px] text-ink-3">{user.email}</p>
+          <p className="truncate border-b-2 border-line px-3 pt-1.5 pb-2 text-[12px] font-semibold text-ink-3">{user.email}</p>
           <Link
             role="menuitem"
             href="/account"

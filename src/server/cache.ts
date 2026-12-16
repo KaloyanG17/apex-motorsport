@@ -13,13 +13,19 @@ export interface Cache {
   del(key: string): Promise<void>;
 }
 
+/**
+ * TTL bookkeeping uses the monotonic clock (performance.now), not wall time: it is immune to clock jumps and,
+ * unlike Date.now(), Next.js allows reading it while prerendering under Cache Components.
+ */
+const monotonicMs = () => performance.now();
+
 class MemoryCache implements Cache {
   private store = new Map<string, { v: unknown; exp: number }>();
   private readonly max = 2000;
   async get<T>(key: string) {
     const hit = this.store.get(key);
     if (!hit) return null;
-    if (hit.exp < Date.now()) {
+    if (hit.exp < monotonicMs()) {
       this.store.delete(key);
       return null;
     }
@@ -30,7 +36,7 @@ class MemoryCache implements Cache {
       const first = this.store.keys().next().value;
       if (first !== undefined) this.store.delete(first);
     }
-    this.store.set(key, { v: value, exp: Date.now() + ttl * 1000 });
+    this.store.set(key, { v: value, exp: monotonicMs() + ttl * 1000 });
   }
   async del(key: string) {
     this.store.delete(key);

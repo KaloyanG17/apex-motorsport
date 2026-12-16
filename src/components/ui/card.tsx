@@ -2,10 +2,9 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { cn } from "@/lib/utils";
 
 /**
- * Card — sharp, hairline-bordered container. Not a "rounded dashboard card":
- * radius-sm, 1px line, no shadow. Use `interactive` when the whole card is a link target
- * (put the <a> inside CardTitle and use `after:absolute after:inset-0` — see DESIGN.md).
- * `accent` paints a 2px team/championship colour bar on the top (or left) edge.
+ * Card — a white "sticker": thick navy outline, rounded corners, hard offset shadow.
+ * `interactive` adds the bouncy hover lift (put the <a> inside CardTitle with `after:absolute after:inset-0`).
+ * `accent` paints a team/championship colour band on the top (or left) edge.
  */
 export function Card({
   as: Tag = "div",
@@ -28,13 +27,11 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "relative flex flex-col rounded-sm border border-line",
-        tone === "default" && "bg-surface-1",
-        tone === "raised" && "bg-surface-2",
-        tone === "sunken" && "bg-surface-0",
+        "sticker relative flex flex-col overflow-hidden",
+        tone === "raised" && "!bg-surface-2",
+        tone === "sunken" && "!bg-surface-0 !shadow-none",
         accent && (accentEdge === "top" ? "team-bar-top" : "team-bar"),
-        interactive &&
-          "transition-[border-color,background-color] duration-[var(--dur-1)] ease-apex hover:border-line-strong hover:bg-surface-2 focus-within:border-line-strong",
+        interactive && "sticker-hover",
         className,
       )}
       style={s}
@@ -57,7 +54,7 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-start justify-between gap-3 border-b border-line px-4 py-3", className)}>
+    <div className={cn("flex items-start justify-between gap-3 border-b-2 border-line px-5 py-3.5", className)}>
       <div className="min-w-0">
         {eyebrow && <p className="type-eyebrow mb-1">{eyebrow}</p>}
         {title && <CardTitle>{title}</CardTitle>}
@@ -72,20 +69,20 @@ export function CardTitle({ as: Tag = "h3", className, children }: { as?: Elemen
 }
 
 export function CardBody({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("flex-1 px-4 py-4", className)}>{children}</div>;
+  return <div className={cn("flex-1 px-5 py-4", className)}>{children}</div>;
 }
 
 export function CardFooter({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("flex items-center justify-between gap-3 border-t border-line px-4 py-2.5 type-meta", className)}>
+    <div className={cn("flex items-center justify-between gap-3 border-t-2 border-line px-5 py-3 type-meta", className)}>
       {children}
     </div>
   );
 }
 
 /**
- * Panel — a titled region (sidebar module, data panel). Renders a <section> with an
- * accessible name derived from its title, a broadcast-style header strip and optional toolbar.
+ * Panel — a titled sticker region (sidebar module, data panel). Renders a <section> with an
+ * accessible name derived from its title, a header strip with a race-red dot, and an optional toolbar.
  */
 export function Panel({
   title,
@@ -102,9 +99,7 @@ export function Panel({
   eyebrow?: ReactNode;
   actions?: ReactNode;
   footer?: ReactNode;
-  /** tighter padding for data-heavy panels */
   dense?: boolean;
-  /** no body padding (for tables / media that go edge to edge) */
   flush?: boolean;
   className?: string;
   id?: string;
@@ -112,28 +107,21 @@ export function Panel({
 }) {
   const headingId = id ? `${id}-title` : undefined;
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className={cn("flex flex-col rounded-sm border border-line bg-surface-1", className)}
-    >
-      <header className="flex min-h-11 items-center justify-between gap-3 border-b border-line px-4 py-2">
-        <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden className="h-4 w-[3px] shrink-0 bg-accent" />
+    <section id={id} aria-labelledby={headingId} className={cn("sticker flex flex-col overflow-hidden", className)}>
+      <header className="flex min-h-12 items-center justify-between gap-3 border-b-2 border-line-strong bg-surface-2 px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span aria-hidden className="size-3 shrink-0 rounded-full border-2 border-line-strong bg-accent" />
           <div className="min-w-0">
             {eyebrow && <p className="type-eyebrow">{eyebrow}</p>}
-            <h2
-              id={headingId}
-              className="truncate font-display text-sm font-bold uppercase tracking-[0.08em] text-ink-1 [font-variation-settings:'wdth'_85]"
-            >
+            <h2 id={headingId} className="truncate font-display text-base uppercase text-ink-1">
               {title}
             </h2>
           </div>
         </div>
         {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </header>
-      <div className={cn("flex-1", !flush && (dense ? "p-3" : "p-4"))}>{children}</div>
-      {footer && <footer className="border-t border-line px-4 py-2.5 type-meta">{footer}</footer>}
+      <div className={cn("flex-1", !flush && (dense ? "p-3" : "p-5"))}>{children}</div>
+      {footer && <footer className="border-t-2 border-line px-4 py-2.5 type-meta">{footer}</footer>}
     </section>
   );
 }

@@ -33,7 +33,7 @@ function LinksList({
   const hrefFor = useSectionHref();
   const live = useLiveStatus();
   return (
-    <ul className={cn(variant === "bar" ? "flex items-stretch" : "flex flex-col")}>
+    <ul className={cn(variant === "bar" ? "flex items-center gap-0.5 xl:gap-1" : "flex flex-col")}>
       {NAV_SECTIONS.map((section, i) => {
         const active = pathname != null && isActiveSection(pathname, section.href);
         const isLive = section.href === "/live" && live?.mode === "LIVE";
@@ -44,17 +44,19 @@ function LinksList({
               aria-current={active ? "page" : undefined}
               onNavigate={onNavigate}
               className={cn(
-                "relative flex items-center gap-2 font-display font-semibold tracking-wide uppercase transition-colors duration-150 ease-apex",
-                "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
+                "relative flex items-center gap-2 transition-colors duration-150 ease-apex",
+                "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 variant === "bar"
-                  ? "h-full px-2.5 text-[13px] xl:px-3.5"
-                  : "justify-between py-4 text-3xl italic tracking-tight",
-                active ? "text-ink-1" : "text-ink-2 hover:text-ink-1",
+                  ? "h-10 rounded-full px-3 text-[13.5px] font-extrabold xl:px-3.5"
+                  : "justify-between py-4 font-display text-3xl uppercase",
+                variant === "bar" && !active && "text-ink-2 hover:bg-surface-2 hover:text-ink-1",
+                variant === "bar" && active && "text-white",
+                variant === "stacked" && (active ? "text-ink-1" : "text-ink-2 hover:text-ink-1"),
               )}
             >
-              <span className="flex items-center gap-2">
+              <span className="relative z-10 flex items-center gap-2">
                 {variant === "stacked" && (
-                  <span className="w-8 font-mono text-[11px] not-italic text-ink-3 tabular">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="w-8 font-sans text-[12px] font-bold text-ink-3 tabular">{String(i + 1).padStart(2, "0")}</span>
                 )}
                 {variant === "bar" && section.short ? (
                   <>
@@ -66,20 +68,20 @@ function LinksList({
                 )}
                 {isLive && (
                   <span className="relative flex h-1.5 w-1.5" aria-label="session live">
-                    <span className="absolute inline-flex h-full w-full animate-ping bg-live opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 bg-live" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live" />
                   </span>
                 )}
               </span>
               {active && variant === "bar" && (
                 <motion.span
                   layoutId="nav-active-bar"
-                  className="absolute inset-x-2.5 bottom-0 h-0.5 bg-accent xl:inset-x-3.5"
+                  className="absolute inset-0 rounded-full border-2 border-[#101421] bg-[#101421]"
                   transition={{ type: "spring", stiffness: 520, damping: 42 }}
                   aria-hidden
                 />
               )}
-              {active && variant === "stacked" && <span className="h-6 w-1 -skew-x-[18deg] bg-accent" aria-hidden />}
+              {active && variant === "stacked" && <span className="size-4 rounded-full border-2 border-line-strong bg-accent" aria-hidden />}
             </Link>
           </li>
         );

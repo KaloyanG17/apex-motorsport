@@ -23,10 +23,10 @@ export function LiveIndicator() {
         >
           <Link
             href="/live"
-            className="group flex h-6 items-center gap-2 border border-live/50 bg-live/10 pr-2 font-mono text-[10px] tracking-[0.18em] text-ink-1 uppercase hover:bg-live/20 focus-visible:outline-2 focus-visible:outline-accent"
+            className="group flex h-7 items-center gap-2 overflow-hidden rounded-full border-2 border-line-strong bg-surface-1 pr-2.5 text-[11px] font-bold text-ink-1 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-accent"
           >
-            <span className="flex h-full items-center gap-1.5 bg-live px-1.5 font-bold text-white">
-              <span className="h-1.5 w-1.5 animate-pulse bg-white" aria-hidden />
+            <span className="flex h-full items-center gap-1.5 bg-live px-2 font-extrabold tracking-[0.12em] text-white uppercase">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden />
               Live
             </span>
             <span className="max-w-[22ch] truncate text-ink-2 group-hover:text-ink-1">

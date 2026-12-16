@@ -1,89 +1,108 @@
 @import "tailwindcss";
 
 /*
- * APEX DESIGN TOKENS — names are a SHARED CONTRACT (see ARCHITECTURE.md §6 and DESIGN.md).
- * Values are owned by the UI/UX agent and may be tuned; names must not be renamed or removed.
- * New tokens may be added. Usage in Tailwind: bg-surface-1, text-ink-2, border-line, text-f1, bg-accent, font-display …
+ * APEX DESIGN TOKENS — "Paddock Pop" direction (see DESIGN.md).
+ * Token NAMES are a shared contract (ARCHITECTURE.md §6) and are unchanged; VALUES were re-themed:
+ *   day (default)  warm paper page, white sticker cards, navy ink, thick navy outlines, hard offset shadows
+ *   night          `.theme-night` / `.starry` scope: deep navy night sky, white ink — hero, footer, image overlays
+ * Because Tailwind v4 utilities read CSS variables, `.theme-night` re-themes every token inside its subtree.
  *
- * Contrast (WCAG 2.x, measured on surface-0 / surface-1 / surface-2):
- *   ink-1   18.2 / 17.4 / 16.3   body + headlines
- *   ink-2    9.1 /  8.7 /  8.1   secondary copy (AA + AAA)
- *   ink-3    5.7 /  5.4 /  5.1   meta only, >= 11px (AA for normal text on surface-0..3; 4.6 on surface-3)
- *   ink-4    2.3 /  2.2 /  2.0   NON-TEXT only (disabled glyphs, decorative rules)
- *   accent   5.6 /  5.4 /  5.0   ok as text/icon on dark surfaces
- *   white on accent        3.6   large text / non-text only  -> filled buttons use accent-strong
- *   white on accent-strong 4.8   AA for small text
- *   f1 as text             4.0   large/bold (>= 18px or >= 14px bold) only; f2 5.6, f3 9.7 fine
+ * Contrast (WCAG 2.x, computed) day: ink-1 on paper 17.1 · ink-2 9.4 · ink-3 5.6 · accent text 4.8 · white on accent 5.1
+ *               night: ink-1 on night 18.3 · ink-2 12.5 · ink-3 7.6
  */
 @theme {
-  /* Surfaces: near-black → charcoal, layered. Never use pure #000. */
-  --color-surface-0: #07080a; /* page */
-  --color-surface-1: #0d0f12; /* panels */
-  --color-surface-2: #14171c; /* raised */
-  --color-surface-3: #1c2027; /* hover / inputs */
-  --color-line: #232831; /* hairline borders */
-  --color-line-strong: #343b47;
+  /* Surfaces — day */
+  --color-surface-0: #fff6e5; /* page paper */
+  --color-surface-1: #ffffff; /* sticker cards / panels */
+  --color-surface-2: #fff0cf; /* raised / insets */
+  --color-surface-3: #ffe6ad; /* hover / inputs active */
+  --color-line: #ecdfc2; /* hairlines inside cards */
+  --color-line-strong: #101421; /* outlines (2px) */
 
-  /* Ink */
-  --color-ink-1: #f2f4f7; /* primary text */
-  --color-ink-2: #a7afbc; /* secondary */
-  --color-ink-3: #808998; /* tertiary / meta (>= 11px) */
-  --color-ink-4: #454d59; /* non-text: disabled glyphs, decorative */
+  /* Ink — day */
+  --color-ink-1: #101421;
+  --color-ink-2: #3b4157;
+  --color-ink-3: #5c6276;
+  --color-ink-4: #bdb4a1; /* non-text only */
 
-  /* Brand accent — signal red-orange, used sparingly (one per view) */
-  --color-accent: #ff3b1f;
-  --color-accent-strong: #d92e12; /* filled surfaces carrying small white text */
+  /* Brand accent — race red */
+  --color-accent: #d02e23;
+  --color-accent-strong: #b0261c;
   --color-accent-ink: #ffffff;
 
-  /* Championship identifiers */
-  --color-f1: #e10600;
-  --color-f2: #0090d0;
-  --color-f3: #9ac31c;
+  /* Pop palette (panels, doodles, badges) */
+  --color-night: #0b1233;
+  --color-night-2: #141d4a;
+  --color-sun: #fdc902;
+  --color-sun-soft: #ffd56f;
+  --color-sky: #9fdcff;
+  --color-sky-strong: #3aa8f5;
+  --color-grass: #b4ec8c;
+  --color-grass-strong: #5cc93a;
+  --color-lilac: #cdb0ff;
+  --color-pink: #ffb0c4;
+  --color-mint: #8fe6d8;
+  --color-salmon: #ff8b6b;
+
+  /* Championship identifiers (bright, playful) */
+  --color-f1: #d02e23;
+  --color-f2: #2f9ff0;
+  --color-f3: #4cbf2e;
 
   /* Status */
   --color-live: #ff2d55;
-  --color-ok: #2fd27a;
-  --color-warn: #ffb020;
-  --color-danger: #ff4d4f;
-  --color-fixture: #b48cff; /* development-fixture badge */
+  --color-ok: #1f9d55;
+  --color-warn: #c77700;
+  --color-danger: #d92d20;
+  --color-fixture: #7c4dff;
 
-  /* Broadcast timing colours (sector / lap classification) */
-  --color-timing-best: #b14cff; /* overall fastest (purple) */
-  --color-timing-pb: #2fd27a; /* personal best (green) */
-  --color-timing-slower: #ffd400; /* slower than PB (yellow) */
+  /* Broadcast timing colours */
+  --color-timing-best: #8e3bf5;
+  --color-timing-pb: #16a34a;
+  --color-timing-slower: #b98900;
 
   /* Tyres */
   --color-tyre-soft: #ff3333;
   --color-tyre-medium: #ffd400;
-  --color-tyre-hard: #eeeeee;
+  --color-tyre-hard: #f4f4f4;
   --color-tyre-inter: #39b54a;
   --color-tyre-wet: #0072c6;
 
   /* Overlays */
-  --color-scrim: rgb(4 5 7 / 0.72);
-  --color-focus: #ff3b1f;
+  --color-scrim: rgb(11 18 51 / 0.72);
+  --color-focus: #d02e23;
 
-  /* Fonts — families injected by src/app/fonts.ts (`fontVariables` on <html>) */
-  --font-display: var(--font-display-family), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-  --font-display--font-variation-settings: "wdth" 82;
+  /* Fonts — families injected by src/app/fonts.ts */
+  --font-display: var(--font-display-family), "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --font-poster: var(--font-poster-family), var(--font-display-family), Impact, sans-serif;
+  --font-script: var(--font-script-family), "Segoe Print", cursive;
   --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-family), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 8px;
+  /* Rounded, friendly geometry */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
 
-  /* Elevation — hairline first, shadow second. Only overlays get real depth. */
+  /* Sticker elevation: hard offset shadow down-left, like a printed sticker */
   --shadow-hairline: inset 0 0 0 1px var(--color-line);
-  --shadow-raised: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --shadow-overlay: 0 0 0 1px var(--color-line-strong), 0 24px 64px -16px rgb(0 0 0 / 0.8);
+  --shadow-sticker-sm: -3px 3px 0 0 var(--color-line-strong);
+  --shadow-sticker: -4px 4px 0 0 var(--color-line-strong);
+  --shadow-sticker-lg: -7px 7px 0 0 var(--color-line-strong);
+  --shadow-raised: -4px 4px 0 0 var(--color-line-strong);
+  --shadow-overlay: -8px 8px 0 0 var(--color-line-strong), 0 30px 80px -20px rgb(11 18 51 / 0.45);
 
-  --ease-apex: cubic-bezier(0.2, 0.8, 0.2, 1); /* default ease-out for UI */
-  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1); /* sheets / drawers */
-  --ease-in-out-apex: cubic-bezier(0.65, 0, 0.35, 1); /* on-screen movement */
+  --ease-apex: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out-apex: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --animate-live-pulse: live-pulse 1.6s var(--ease-in-out-apex) infinite;
   --animate-sweep: sweep 1.4s linear infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-drift: drift 38s linear infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
 
   @keyframes live-pulse {
     0% {
@@ -104,42 +123,103 @@
       transform: translateX(100%);
     }
   }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--bob-rot, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(calc(var(--bob-rot, 0deg) * -1));
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(-12vw);
+    }
+    to {
+      transform: translateX(112vw);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.9;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Motion durations (use as duration-[var(--dur-2)] or in framer-motion via the same numbers) */
-  --dur-1: 120ms; /* hover, press, colour */
-  --dur-2: 180ms; /* chips, tabs indicator, tooltips */
-  --dur-3: 240ms; /* dialogs, sheets, popovers */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 260ms;
 
-  /* Image scrims — gradients only where they earn it (legibility over photography) */
+  /* Image scrims (navy based) — text on top of imagery sits in a `.theme-night` scope */
   --scrim-bottom: linear-gradient(
     to top,
-    rgb(7 8 10 / 0.96) 0%,
-    rgb(7 8 10 / 0.72) 28%,
-    rgb(7 8 10 / 0.18) 62%,
-    rgb(7 8 10 / 0) 100%
+    rgb(11 18 51 / 0.95) 0%,
+    rgb(11 18 51 / 0.7) 30%,
+    rgb(11 18 51 / 0.15) 65%,
+    rgb(11 18 51 / 0) 100%
   );
-  --scrim-left: linear-gradient(
-    to right,
-    rgb(7 8 10 / 0.94) 0%,
-    rgb(7 8 10 / 0.66) 38%,
-    rgb(7 8 10 / 0) 78%
-  );
-  --scrim-full: linear-gradient(to top, rgb(7 8 10 / 0.88), rgb(7 8 10 / 0.42));
+  --scrim-left: linear-gradient(to right, rgb(11 18 51 / 0.92) 0%, rgb(11 18 51 / 0.62) 40%, rgb(11 18 51 / 0) 80%);
+  --scrim-full: linear-gradient(to top, rgb(11 18 51 / 0.88), rgb(11 18 51 / 0.4));
 
-  /* Layout rhythm */
-  --page-max: 1440px;
-  --page-gutter: clamp(16px, 3.2vw, 40px);
-  --header-h: 56px;
+  --page-max: 1480px;
+  --page-gutter: clamp(16px, 3.6vw, 48px);
+  --header-h: 72px;
 
-  /* Stacking */
   --z-sticky: 20;
   --z-popover: 40;
   --z-overlay: 60;
   --z-toast: 80;
+}
+
+/* ------------------------------------------------------------------ night scope */
+/* Any subtree with .theme-night (or .starry) gets the night-sky palette for every token. */
+.theme-night,
+.starry {
+  --color-surface-0: #0b1233;
+  --color-surface-1: #141d4a;
+  --color-surface-2: #1c2759;
+  --color-surface-3: #26336d;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-line-strong: #050816;
+  --color-ink-1: #ffffff;
+  --color-ink-2: #cdd5f3;
+  --color-ink-3: #9aa6cf;
+  --color-ink-4: #4b578a;
+  --color-fixture: #b79cff;
+  --color-warn: #ffc24a;
+  --color-ok: #47e08a;
+  --color-timing-best: #c08bff;
+  --color-timing-pb: #4be38a;
+  --color-timing-slower: #ffd84d;
+  color: var(--color-ink-1);
+}
+/* Back to day inside a night section (e.g. a white sticker card on the night sky) */
+.theme-day {
+  --color-surface-0: #fff6e5;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #fff0cf;
+  --color-surface-3: #ffe6ad;
+  --color-line: #ecdfc2;
+  --color-line-strong: #101421;
+  --color-ink-1: #101421;
+  --color-ink-2: #3b4157;
+  --color-ink-3: #5c6276;
+  --color-ink-4: #bdb4a1;
+  --color-fixture: #7c4dff;
+  --color-warn: #c77700;
+  --color-ok: #1f9d55;
+  --color-timing-best: #8e3bf5;
+  --color-timing-pb: #16a34a;
+  --color-timing-slower: #b98900;
+  color: var(--color-ink-1);
 }
 
 /* ------------------------------------------------------------------ base */
@@ -157,7 +237,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "ss01", "cv11";
   }
 
   h1,
@@ -165,7 +244,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 82;
+    font-weight: 400;
     line-height: 1.05;
     text-wrap: balance;
   }
@@ -174,7 +253,6 @@
     text-wrap: pretty;
   }
 
-  /* Tailwind v4 preflight leaves buttons with default cursor */
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [role="tab"],
@@ -183,39 +261,22 @@
     cursor: pointer;
   }
 
-  /* One consistent focus language: 2px signal outline, offset off the element */
   :focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
   }
   :focus:not(:focus-visible) {
     outline: none;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 55%, transparent);
-    color: #fff;
+    background: var(--color-sun);
+    color: #101421;
   }
 
-  /* Scrollbars — thin, hairline, unobtrusive */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-line-strong) transparent;
-  }
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-line-strong);
-    border: 3px solid var(--color-surface-0);
-    border-radius: 0;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-4);
+    scrollbar-color: var(--color-ink-4) transparent;
   }
 
   input::placeholder,
@@ -229,91 +290,103 @@
   }
 }
 
+/*
+ * The previous direction used an italic, width-condensed display face. Tilt Warp has neither axis, so
+ * synthetic italics/width settings on display text are neutralised globally (unlayered → beats utilities).
+ */
+.font-display,
+.font-poster,
+h1,
+h2,
+h3,
+h4 {
+  font-style: normal !important;
+  font-variation-settings: normal !important;
+  font-synthesis: none;
+}
+
 /* ------------------------------------------------------------------ utilities */
 
-/* Tabular figures for any timing/data display */
 @utility tabular {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum", "zero";
 }
 
-/* Display-face width presets (Saira variable wdth axis) */
+/* Legacy width presets — no-ops in this direction (kept so existing markup stays valid) */
 @utility stretch-compressed {
-  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
 }
 @utility stretch-condensed {
-  font-variation-settings: "wdth" 75;
+  letter-spacing: -0.005em;
 }
 @utility stretch-semi {
-  font-variation-settings: "wdth" 88;
+  letter-spacing: 0;
 }
 @utility stretch-normal {
-  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
 }
 
-/* Type scale — names avoid `text-*` so tailwind-merge never confuses them with colours */
+/* Type scale */
 @utility type-hero {
-  font-family: var(--font-display);
-  font-variation-settings: "wdth" 75;
-  font-weight: 800;
-  font-style: italic;
+  font-family: var(--font-poster);
+  font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 5.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.75rem, 1.6rem + 4.8vw, 6.25rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
 }
 @utility type-h1 {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 78;
-  font-weight: 800;
-  font-style: italic;
+  font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.005em;
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
 }
 @utility type-h2 {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 82;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
-  line-height: 1;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.4rem);
+  line-height: 1.02;
 }
 @utility type-h3 {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 85;
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.1;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.12;
 }
 @utility type-headline {
-  /* news card headline: display face, sentence case */
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 88;
-  font-weight: 600;
-  font-size: 1.125rem;
-  line-height: 1.15;
-  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 1.12rem;
+  line-height: 1.18;
 }
 @utility type-body {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   line-height: 1.6;
 }
+@utility type-script {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
 @utility type-eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 800;
   font-size: 11px;
   line-height: 1.2;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: var(--color-ink-3);
 }
 @utility type-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
   line-height: 1.4;
-  letter-spacing: 0.02em;
   color: var(--color-ink-3);
 }
 @utility type-data {
@@ -324,61 +397,172 @@
   font-feature-settings: "tnum", "zero";
 }
 @utility type-number {
-  /* big stat numerals */
-  font-family: var(--font-display);
-  font-variation-settings: "wdth" 75;
-  font-weight: 800;
-  font-style: italic;
+  font-family: var(--font-poster);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
   line-height: 0.9;
+  letter-spacing: 0.02em;
 }
 
-/* Broadcast motifs ---------------------------------------------------- */
+/* ---- Sticker language ---------------------------------------------- */
 
-/* Parallelogram "timing tower" cut: right edge slanted */
-@utility slant-r {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
-  padding-right: calc(0.5em + 0.375rem);
+/* White card with a thick navy outline and a hard offset shadow */
+@utility sticker {
+  background-color: var(--color-surface-1);
+  border: 2.5px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
 }
-/* Both edges slanted (lower-third tab) */
-@utility slant-x {
-  clip-path: polygon(0.45em 0, 100% 0, calc(100% - 0.45em) 100%, 0 100%);
-  padding-inline: calc(0.45em + 0.375rem);
+@utility sticker-sm {
+  background-color: var(--color-surface-1);
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker-sm);
+}
+/* Hover lift: moves up-right, shadow grows (pair with sticker / sticker-sm) */
+@utility sticker-hover {
+  transition:
+    transform var(--dur-2) var(--ease-bounce),
+    box-shadow var(--dur-2) var(--ease-apex);
+  &:hover,
+  &:focus-within {
+    transform: translate(2px, -3px) rotate(0deg);
+    box-shadow: var(--shadow-sticker-lg);
+  }
+  &:active {
+    transform: translate(-1px, 1px);
+    box-shadow: var(--shadow-sticker-sm);
+  }
+}
+/* Outlined pill (chips, toggles, small buttons) */
+@utility pill {
+  border-radius: 999px;
+  border: 2px solid var(--color-line-strong);
+}
+/* Gentle playful tilts for card grids (desktop only; flattened on hover) */
+@utility tilt-l {
+  @media (width >= 48rem) {
+    rotate: -1.1deg;
+  }
+}
+@utility tilt-r {
+  @media (width >= 48rem) {
+    rotate: 1.1deg;
+  }
+}
+@utility tilt-grid {
+  @media (width >= 48rem) {
+    & > :nth-child(4n + 1) {
+      rotate: -1.2deg;
+    }
+    & > :nth-child(4n + 2) {
+      rotate: 0.8deg;
+    }
+    & > :nth-child(4n + 3) {
+      rotate: -0.6deg;
+    }
+    & > :nth-child(4n + 4) {
+      rotate: 1.2deg;
+    }
+    & > * {
+      transition: rotate var(--dur-2) var(--ease-bounce);
+    }
+    & > *:hover,
+    & > *:focus-within {
+      rotate: 0deg;
+    }
+  }
+}
+
+/* Night sky with a scatter of stars (pure CSS; no image assets) */
+@utility starry {
+  background-color: #0b1233;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgb(255 255 255 / 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 62%, rgb(255 255 255 / 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 43% 34%, rgb(255 255 255 / 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 78%, rgb(255 255 255 / 0.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 71% 22%, rgb(255 236 170 / 0.95) 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 56%, rgb(255 255 255 / 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 93% 12%, rgb(255 255 255 / 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 84%, rgb(255 255 255 / 0.6) 50%, transparent 51%),
+    radial-gradient(1200px 500px at 50% 120%, rgb(58 168 245 / 0.22), transparent 70%);
+  background-size:
+    340px 260px,
+    300px 280px,
+    420px 300px,
+    260px 240px,
+    520px 380px,
+    380px 320px,
+    460px 340px,
+    300px 300px,
+    100% 100%;
+}
+
+/* Thin dotted "racing line" rule */
+@utility race-rule {
+  background-image: radial-gradient(circle, var(--color-line-strong) 1.4px, transparent 1.6px);
+  background-size: 10px 4px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  height: 4px;
+}
+
+/* Checkered strip */
+@utility checker {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #101421 25%, transparent 25%, transparent 75%, #101421 75%),
+    linear-gradient(45deg, #101421 25%, transparent 25%, transparent 75%, #101421 75%);
+  background-size: 12px 12px;
+  background-position:
+    0 0,
+    6px 6px;
 }
 
 /* Team colour accent bar on the leading edge. Set style={{"--team": color}} */
 @utility team-bar {
-  box-shadow: inset 3px 0 0 0 var(--team, var(--color-line-strong));
+  box-shadow: inset 5px 0 0 0 var(--team, var(--color-line-strong));
 }
 @utility team-bar-top {
-  box-shadow: inset 0 2px 0 0 var(--team, var(--color-line-strong));
+  box-shadow: inset 0 5px 0 0 var(--team, var(--color-line-strong));
 }
 
-/* Short accent tick above a heading */
+/* Short accent squiggle above a heading */
 @utility tick {
   position: relative;
   &::before {
     content: "";
     position: absolute;
     left: 0;
-    top: -0.625rem;
-    width: 1.5rem;
-    height: 2px;
+    top: -0.75rem;
+    width: 2rem;
+    height: 5px;
+    border-radius: 999px;
     background: var(--tick, var(--color-accent));
   }
 }
 
-/* Diagonal hatching for placeholders / missing imagery / unavailable data */
+/* Hatching for placeholders / missing imagery / unavailable data */
 @utility hatch {
-  background-color: var(--color-surface-1);
+  background-color: var(--color-surface-2);
   background-image: repeating-linear-gradient(
     -45deg,
-    transparent 0 7px,
-    color-mix(in oklab, var(--color-line) 70%, transparent) 7px 8px
+    transparent 0 9px,
+    color-mix(in oklab, var(--color-ink-4) 45%, transparent) 9px 11px
   );
 }
 
-/* Image scrims */
+/* Legacy broadcast motifs — softened to pills in this direction */
+@utility slant-r {
+  border-radius: 999px;
+  padding-inline: 0.6rem;
+}
+@utility slant-x {
+  border-radius: 999px;
+  padding-inline: 0.6rem;
+}
+
 @utility scrim-bottom {
   background-image: var(--scrim-bottom);
 }
@@ -389,14 +573,13 @@
   background-image: var(--scrim-full);
 }
 
-/* Restrained glass — OVERLAYS ONLY (sticky header, dialogs over imagery) */
+/* Header backdrop */
 @utility glass {
-  background-color: color-mix(in oklab, var(--color-surface-1) 78%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background-color: color-mix(in oklab, var(--color-surface-0) 96%, transparent);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
 }
 
-/* Page container (12-col grid lives inside) */
 @utility page-container {
   width: 100%;
   max-width: var(--page-max);
@@ -410,21 +593,19 @@
   row-gap: 24px;
   @media (width >= 48rem) {
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    column-gap: 20px;
+    column-gap: 22px;
   }
   @media (width >= 64rem) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: 28px;
   }
 }
 
-/* Standard focus ring for custom focus targets (e.g. containers using :focus-within) */
 @utility focus-ring {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
-/* Visually hidden but available to screen readers (alias of sr-only for clarity) */
 @utility visually-hidden {
   position: absolute;
   width: 1px;

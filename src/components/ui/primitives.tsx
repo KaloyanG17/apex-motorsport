@@ -1,7 +1,6 @@
 /**
- * SHARED UI PRIMITIVES — props are a contract; visual styling is owned by the UI/UX agent.
- * Server-component safe (no hooks). Interactive primitives live in separate "use client" files
- * (see src/components/ui/index.ts for the full catalogue and DESIGN.md for usage).
+ * SHARED UI PRIMITIVES — props are a contract; visual styling follows the "Paddock Pop" direction (DESIGN.md).
+ * Server-component safe (no hooks). Interactive primitives live in separate "use client" files.
  */
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -9,17 +8,17 @@ import type { ChampionshipCode, Provenance } from "@/contracts/common";
 
 const champClass: Record<ChampionshipCode, string> = {
   F1: "bg-f1 text-white",
-  F2: "bg-f2 text-surface-0",
-  F3: "bg-f3 text-surface-0",
+  F2: "bg-f2 text-[#101421]",
+  F3: "bg-f3 text-[#101421]",
 };
 
-/** Championship identifier: slanted broadcast tab in the series colour. */
+/** Championship identifier: a chunky outlined sticker in the series colour. */
 export function ChampionshipBadge({ code, className }: { code: ChampionshipCode; className?: string }) {
   return (
     <span
       role="img"
       className={cn(
-        "slant-r inline-flex h-5 shrink-0 items-center pl-1.5 font-display text-[12px] font-extrabold italic leading-none tracking-wide [font-variation-settings:'wdth'_80]",
+        "inline-flex h-6 shrink-0 items-center rounded-full border-2 border-[#101421] px-2 font-display text-[12px] leading-none tracking-wide shadow-[-2px_2px_0_0_#101421]",
         champClass[code],
         className,
       )}
@@ -35,12 +34,12 @@ export function FixtureBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-5 shrink-0 items-center gap-1.5 rounded-sm border border-fixture/50 bg-fixture/10 px-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-fixture",
+        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border-2 border-dashed border-fixture bg-fixture/10 px-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-fixture",
         className,
       )}
       title="Development fixture — not real data"
     >
-      <span aria-hidden className="size-1.5 rotate-45 bg-fixture" />
+      <span aria-hidden className="size-1.5 rounded-full bg-fixture" />
       Dev fixture
     </span>
   );
@@ -49,15 +48,15 @@ export function FixtureBadge({ className }: { className?: string }) {
 /** Shows source + last updated time, and the fixture badge when applicable. */
 export function ProvenanceNote({ provenance, className }: { provenance: Provenance; className?: string }) {
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-ink-3", className)}>
+    <p className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-ink-3", className)}>
       {provenance.isFixture && <FixtureBadge />}
       <span>
-        <span className="uppercase tracking-[0.12em]">Source</span> <span className="text-ink-2">{provenance.source}</span>
+        <span className="uppercase tracking-[0.1em]">Source</span> <span className="text-ink-2">{provenance.source}</span>
       </span>
       {provenance.updatedAt && (
         <span>
           <span aria-hidden>· </span>
-          <span className="uppercase tracking-[0.12em]">Updated</span>{" "}
+          <span className="uppercase tracking-[0.1em]">Updated</span>{" "}
           <time dateTime={provenance.updatedAt} className="tabular text-ink-2">
             {new Date(provenance.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" })} UTC
           </time>
@@ -67,23 +66,22 @@ export function ProvenanceNote({ provenance, className }: { provenance: Provenan
   );
 }
 
-/** Static label/tag. `color` adds a team-colour bar. For removable filters use <Chip>. */
+/** Static label/tag pill. `color` adds a team-colour dot. For removable filters use <Chip>. */
 export function Tag({ children, color, className }: { children: ReactNode; color?: string; className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 rounded-sm border border-line bg-surface-2 px-2 text-xs font-medium text-ink-2",
-        color && "pl-1.5",
+        "inline-flex h-7 items-center gap-1.5 rounded-full border-2 border-line-strong bg-surface-1 px-2.5 text-xs font-bold text-ink-1",
         className,
       )}
     >
-      {color && <span className="h-3 w-[3px] shrink-0" style={{ backgroundColor: color }} aria-hidden />}
+      {color && <span className="size-2.5 shrink-0 rounded-full border border-line-strong" style={{ backgroundColor: color }} aria-hidden />}
       {children}
     </span>
   );
 }
 
-/** Section heading with eyebrow, accent tick and an optional action slot (e.g. "All news →"). */
+/** Section heading: script eyebrow, chunky display title, optional action slot (e.g. "All news →"). */
 export function SectionHeader({
   eyebrow,
   title,
@@ -96,30 +94,23 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-5 flex items-end justify-between gap-4 border-b border-line pb-3", className)}>
+    <div className={cn("mb-6 flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
-        {eyebrow && (
-          <p className="mb-1.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
-            <span aria-hidden className="h-px w-4 bg-accent" />
-            {eyebrow}
-          </p>
-        )}
-        <h2 className="font-display text-2xl font-extrabold uppercase italic leading-none tracking-tight text-ink-1 [font-variation-settings:'wdth'_78] md:text-[2rem]">
-          {title}
-        </h2>
+        {eyebrow && <p className="mb-0.5 font-script text-xl font-bold leading-none text-accent md:text-2xl">{eyebrow}</p>}
+        <h2 className="font-display text-[1.75rem] uppercase leading-none text-ink-1 md:text-[2.25rem]">{title}</h2>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }
 
-/** Loading placeholder. A slow sheen (not a pulse) reads as "fetching" without flashing. */
+/** Loading placeholder with a soft sheen. */
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-sm bg-surface-2",
-        "after:absolute after:inset-0 after:animate-sweep after:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.04),transparent)]",
+        "relative overflow-hidden rounded-md bg-surface-2",
+        "after:absolute after:inset-0 after:animate-sweep after:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.5),transparent)]",
         className,
       )}
       aria-hidden
@@ -129,11 +120,9 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function EmptyState({ title, description, action }: { title: string; description?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-sm border border-dashed border-line-strong px-6 py-10">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">No results</p>
-      <p className="font-display text-xl font-bold uppercase italic leading-tight text-ink-1 [font-variation-settings:'wdth'_80]">
-        {title}
-      </p>
+    <div className="flex flex-col items-start gap-2 rounded-lg border-[2.5px] border-dashed border-line-strong bg-surface-1 px-6 py-10">
+      <p className="font-script text-xl font-bold leading-none text-accent">Nothing here yet</p>
+      <p className="font-display text-xl uppercase leading-tight text-ink-1">{title}</p>
       {description && <div className="max-w-prose text-sm text-ink-2">{description}</div>}
       {action && <div className="mt-2">{action}</div>}
     </div>
@@ -150,11 +139,9 @@ export function ErrorState({
   action?: ReactNode;
 }) {
   return (
-    <div role="alert" className="flex flex-col items-start gap-2 rounded-sm border border-warn/40 bg-warn/[0.04] px-6 py-8 team-bar [--team:var(--color-warn)]">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-warn">Error</p>
-      <p className="font-display text-xl font-bold uppercase italic leading-tight text-ink-1 [font-variation-settings:'wdth'_80]">
-        {title}
-      </p>
+    <div role="alert" className="sticker flex flex-col items-start gap-2 !bg-[#fff1e6] px-6 py-8">
+      <p className="font-script text-xl font-bold leading-none text-danger">Oops — red flag</p>
+      <p className="font-display text-xl uppercase leading-tight text-ink-1">{title}</p>
       {description && <div className="max-w-prose text-sm text-ink-2">{description}</div>}
       {action && <div className="mt-2">{action}</div>}
     </div>
@@ -175,21 +162,14 @@ export function UnavailableState({
   compact?: boolean;
 }) {
   return (
-    <div className={cn("hatch rounded-sm border border-line", compact ? "px-4 py-4" : "px-6 py-8")}>
-      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
-        <span aria-hidden className="size-1.5 bg-ink-3" />
+    <div className={cn("hatch rounded-lg border-[2.5px] border-line-strong", compact ? "px-4 py-4" : "px-6 py-8")}>
+      <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-3">
+        <span aria-hidden className="size-2 rounded-full border-2 border-ink-3" />
         Data unavailable
       </p>
-      <p
-        className={cn(
-          "mt-1.5 font-display font-bold uppercase italic leading-tight text-ink-1 [font-variation-settings:'wdth'_80]",
-          compact ? "text-base" : "text-xl",
-        )}
-      >
-        {what}
-      </p>
-      <p className={cn("mt-2 max-w-prose text-ink-2", compact ? "text-xs" : "text-sm")}>{reason}</p>
-      {lastUpdated && <p className="mt-3 font-mono text-[11px] text-ink-3">Last updated {lastUpdated}</p>}
+      <p className={cn("mt-1.5 font-display uppercase leading-tight text-ink-1", compact ? "text-base" : "text-xl")}>{what}</p>
+      <p className={cn("mt-2 max-w-prose font-medium text-ink-2", compact ? "text-xs" : "text-sm")}>{reason}</p>
+      {lastUpdated && <p className="mt-3 text-[12px] font-semibold text-ink-3">Last updated {lastUpdated}</p>}
     </div>
   );
 }

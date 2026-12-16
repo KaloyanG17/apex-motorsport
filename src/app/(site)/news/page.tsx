@@ -17,12 +17,12 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export default function NewsPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="page-container pb-16 pt-6 md:pt-10">
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-4 pt-4">
         <div>
-          <p className="type-eyebrow">Newsroom · F1 · F2 · F3</p>
-          <h1 className="type-h1 mt-1 text-ink-1">News</h1>
+          <p className="-rotate-2 font-script text-2xl font-bold text-accent md:text-3xl">the newsroom · F1 · F2 · F3</p>
+          <h1 className="type-hero mt-1 text-ink-1 [text-shadow:-3px_3px_0_var(--color-sun)]">News</h1>
         </div>
-        <p className="max-w-md text-sm text-ink-2">
+        <p className="max-w-md text-sm font-medium text-ink-2">
           Headlines and short excerpts from publisher feeds, de-duplicated and tagged by driver, team and race. Every story links to the original.
         </p>
       </header>

@@ -9,45 +9,44 @@ import { UrlSync } from "./url-sync";
 import { Wordmark } from "./wordmark";
 
 /**
- * Broadcast-style masthead. Server component shell; interactive islands are client components.
+ * Masthead: paper bar with sticker logo, pill nav, always-visible search, then a slim series/live strip.
+ * Server component shell; interactive islands are client components.
  * Anything reading URL data (pathname / search params) sits inside <Suspense> so the static shell prerenders.
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface-0/92 backdrop-blur-md supports-[backdrop-filter]:bg-surface-0/80">
+    <header className="glass sticky top-0 z-40 border-b-[2.5px] border-line-strong">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
       >
         Skip to content
       </a>
-      <ScopeRule />
-      <div className="page-container flex h-14 items-stretch gap-4 xl:gap-6">
-        <div className="flex items-center">
-          <Wordmark />
-        </div>
-        <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-stretch lg:flex">
+      <div className="page-container flex h-[68px] items-center gap-3 xl:gap-5">
+        <Wordmark />
+        <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
           <Suspense fallback={<NavLinksStatic />}>
             <NavLinks />
           </Suspense>
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <div className="hidden lg:block">
+          <div className="hidden md:block">
             <SearchTrigger />
           </div>
-          <SearchTrigger variant="icon" className="lg:hidden" />
+          <SearchTrigger variant="icon" className="md:hidden" />
           <div className="hidden lg:block">
             <AccountMenu />
           </div>
           <MobileMenu />
         </div>
       </div>
-      <div className="border-t border-line/70">
-        <div className="page-container flex h-9 items-center justify-between gap-4">
+      <div className="border-t-2 border-line">
+        <div className="page-container flex h-10 items-center justify-between gap-4">
           <ScopeSwitcher />
           <LiveIndicator />
         </div>
       </div>
+      <ScopeRule />
       <CommandPalette />
       <Suspense fallback={null}>
         <UrlSync />

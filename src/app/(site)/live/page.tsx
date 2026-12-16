@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ChampionshipBadge, ErrorState, UnavailableState } from "@/components/ui/primitives";
 import { LiveCentre } from "@/features/live/components/live-centre";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 async function LiveContent({ searchParams }: { searchParams: SearchParams }) {
+  await connection(); // request-time: the live/recent-session state depends on the current clock
   const sp = await searchParams;
   const raw = typeof sp.session === "string" ? sp.session : null;
   const key = raw && /^\d{1,7}$/.test(raw) ? raw : null;
@@ -34,7 +36,8 @@ async function LiveContent({ searchParams }: { searchParams: SearchParams }) {
 export default function LivePage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 py-8 md:px-6">
-      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Live centre</p>
+      <p className="-rotate-2 font-script text-2xl font-bold text-accent md:text-3xl">from the pit wall</p>
+      <p className="type-hero mb-6 text-ink-1 [text-shadow:-3px_3px_0_var(--color-sun)]">Live centre</p>
       <Suspense fallback={<LiveSkeleton />}>
         <LiveContent searchParams={searchParams} />
       </Suspense>

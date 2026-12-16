@@ -122,13 +122,13 @@ export async function HeroSection({ scope: scopeP }: { scope: Promise<Championsh
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <article className="group relative lg:col-span-8">
-        <ImageWithScrim src={hero.imageUrl} alt="" ratio="none" priority zoomOnHover className="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9]">
+        <ImageWithScrim src={hero.imageUrl} alt="" ratio="none" priority zoomOnHover className="sticker aspect-[4/5] !rounded-[28px] !shadow-[var(--shadow-sticker-lg)] sm:aspect-[16/10] lg:aspect-[16/9]">
           <div className="max-w-3xl">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {hero.isBreaking && (
-                <span className="slant-r bg-live px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.2em] text-white uppercase">Breaking</span>
+                <span className="rounded-full border-2 border-[#101421] bg-live px-2.5 py-0.5 text-[11px] font-extrabold tracking-[0.12em] text-white uppercase">Breaking</span>
               )}
-              <span className="font-mono text-[11px] tracking-[0.2em] text-ink-1/80 uppercase">{CATEGORY_LABEL[hero.category]}</span>
+              <span className="rounded-full bg-sun px-2.5 py-0.5 text-[11px] font-extrabold tracking-[0.1em] text-[#101421] uppercase">{CATEGORY_LABEL[hero.category]}</span>
               <Badges a={hero} />
             </div>
             <h2 className="type-h1 text-balance text-ink-1">
@@ -143,40 +143,39 @@ export async function HeroSection({ scope: scopeP }: { scope: Promise<Championsh
                 href={hero.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.15em] text-ink-1 uppercase hover:text-accent"
+                className="inline-flex h-9 items-center gap-1 rounded-full border-2 border-[#101421] bg-white px-4 text-[12px] font-extrabold text-[#101421] shadow-[-2px_2px_0_0_#101421] hover:bg-sun"
               >
                 Read at {hero.publisher.name} <ArrowUpRight className="h-3 w-3" aria-hidden />
               </a>
               <Link
                 href={explore.href}
-                className="font-mono text-[11px] tracking-[0.15em] text-ink-1 uppercase underline-offset-4 hover:text-accent hover:underline"
+                className="text-[13px] font-bold text-ink-1 underline decoration-2 decoration-sun underline-offset-4 hover:text-sun"
               >
                 {explore.label} →
               </Link>
             </div>
           </div>
         </ImageWithScrim>
-        <span aria-hidden className="pointer-events-none absolute inset-0 ring-1 ring-transparent ring-inset transition group-focus-within:ring-accent" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] ring-4 ring-transparent transition group-focus-within:ring-accent" />
       </article>
 
-      <aside aria-labelledby="top-stories" className="lg:col-span-4">
-        <h2 id="top-stories" className="mb-1 flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-ink-3 uppercase">
-          <span aria-hidden className="h-px w-4 bg-accent" />
+      <aside aria-labelledby="top-stories" className="sticker self-start px-5 pt-4 pb-1 lg:col-span-4 lg:rotate-[0.8deg]">
+        <h2 id="top-stories" className="mb-1 flex items-center gap-2 font-script text-2xl font-bold text-accent">
           Top stories
         </h2>
         {top.length === 0 ? (
           <CompactEmpty title="Nothing else yet">More headlines arrive with the next feed refresh.</CompactEmpty>
         ) : (
-          <ol className="divide-y divide-line">
+          <ol className="divide-y-2 divide-dashed divide-line">
             {top.map((a, i) => (
               <li key={a.id} className="group relative flex gap-4 py-4">
-                <span className="type-number w-7 shrink-0 text-2xl text-ink-3 group-hover:text-accent">{i + 1}</span>
+                <span className="type-number flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-line-strong bg-sun pt-1 text-xl text-[#101421] transition-transform group-hover:-rotate-12 group-hover:bg-accent group-hover:text-white">{i + 1}</span>
                 <div className="min-w-0">
                   <div className="mb-1 flex items-center gap-2">
-                    {a.isBreaking && <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-live uppercase">Breaking</span>}
+                    {a.isBreaking && <span className="text-[10px] font-extrabold tracking-[0.14em] text-live uppercase">Breaking</span>}
                     <Badges a={a} />
                   </div>
-                  <h3 className="type-headline text-ink-1 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
+                  <h3 className="type-headline text-ink-1 group-hover:text-accent">
                     <a href={articleHref(a)} className="after:absolute after:inset-0">
                       {a.title}
                     </a>
@@ -203,7 +202,7 @@ export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<Cham
       eyebrow="Across the paddock"
       title="Latest"
       action={
-        <Link href={allNews} className="font-mono text-[11px] tracking-[0.15em] text-ink-2 uppercase hover:text-ink-1">
+        <Link href={allNews} className="inline-flex h-9 items-center rounded-full border-2 border-line-strong bg-surface-1 px-4 text-[13px] font-extrabold text-ink-1 shadow-[-2px_2px_0_0_var(--color-line-strong)] hover:bg-sun-soft">
           All news →
         </Link>
       }
@@ -232,16 +231,16 @@ export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<Cham
       {items.length === 0 ? (
         <EmptyState title="No recent stories" description="Nothing new for the selected championships yet." />
       ) : (
-        <ul className="divide-y divide-line">
+        <ul className="grid gap-5">
           {items.map((a) => (
-            <li key={a.id} className="group relative flex gap-4 py-4 first:pt-0 md:gap-5">
-              <ImageWithScrim src={a.imageUrl} alt="" ratio="3/2" scrim="none" zoomOnHover className="w-28 shrink-0 sm:w-40 md:w-48" />
+            <li key={a.id} className="sticker sticker-hover group relative flex gap-4 p-3 md:gap-5">
+              <ImageWithScrim src={a.imageUrl} alt="" ratio="3/2" scrim="none" zoomOnHover className="w-28 shrink-0 rounded-[14px] border-2 border-line-strong sm:w-40 md:w-48" />
               <div className="min-w-0 flex-1">
                 <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-ink-3 uppercase">{CATEGORY_LABEL[a.category]}</span>
+                  <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-extrabold tracking-[0.12em] text-ink-2 uppercase">{CATEGORY_LABEL[a.category]}</span>
                   <Badges a={a} />
                 </div>
-                <h3 className="type-headline text-pretty text-ink-1 group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4 md:text-xl">
+                <h3 className="type-headline text-pretty text-ink-1 group-hover:text-accent md:text-xl">
                   <a href={articleHref(a)} className="after:absolute after:inset-0">
                     {a.title}
                   </a>
@@ -249,7 +248,7 @@ export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<Cham
                 {a.excerpt && <p className="mt-1.5 line-clamp-2 hidden text-sm text-ink-2 sm:block">{a.excerpt}</p>}
                 <Meta a={a} now={now} className="mt-2" />
               </div>
-              <ArrowUpRight className="mt-1 hidden h-4 w-4 shrink-0 text-ink-3 group-hover:text-ink-1 md:block" aria-label="Opens at publisher" />
+              <ArrowUpRight className="mt-1 mr-1 hidden h-5 w-5 shrink-0 text-ink-3 group-hover:text-accent md:block" aria-label="Opens at publisher" />
             </li>
           ))}
         </ul>
@@ -276,17 +275,17 @@ export async function TrendingDriversSection({ scope: scopeP }: { scope: Promise
   }
   const max = Math.max(...list.map((d) => d.articleCount), 1);
   return (
-    <ol className="divide-y divide-line border-y border-line">
+    <ol className="sticker divide-y-2 divide-dashed divide-line px-4">
       {list.map((d, i) => (
         <li key={d.id} className="group relative flex items-center gap-3 py-2.5">
           <span className="type-data w-5 text-right text-ink-3">{i + 1}</span>
-          <span aria-hidden className="h-7 w-1 shrink-0" style={{ backgroundColor: d.color ?? "var(--color-line-strong)" }} />
+          <span aria-hidden className="size-4 shrink-0 rounded-full border-2 border-line-strong" style={{ backgroundColor: d.color ?? "var(--color-surface-3)" }} />
           <div className="min-w-0 flex-1">
-            <Link href={driverHref(d.slug)} className="block truncate font-display font-semibold text-ink-1 uppercase italic stretch-semi after:absolute after:inset-0 group-hover:text-accent">
+            <Link href={driverHref(d.slug)} className="block truncate font-display text-ink-1 after:absolute after:inset-0 group-hover:text-accent">
               {d.label}
             </Link>
-            <span aria-hidden className="mt-1 block h-0.5 bg-surface-3">
-              <span className="block h-full bg-ink-3 group-hover:bg-accent" style={{ width: `${Math.max(6, (d.articleCount / max) * 100)}%` }} />
+            <span aria-hidden className="mt-1.5 block h-2 overflow-hidden rounded-full border-[1.5px] border-line-strong bg-surface-2">
+              <span className="block h-full rounded-full bg-sun group-hover:bg-accent" style={{ width: `${Math.max(6, (d.articleCount / max) * 100)}%` }} />
             </span>
           </div>
           {d.championship && <ChampionshipBadge code={d.championship} />}

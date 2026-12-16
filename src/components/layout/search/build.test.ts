@@ -29,7 +29,7 @@ describe("search build", () => {
       championships: ["F2"],
     } as unknown as ArticleCard;
     const hit = articleToHit(a);
-    expect(hit).toMatchObject({ external: true, href: "https://example.com/a", championship: "F2", group: "news" });
+    expect(hit).toMatchObject({ external: false, href: "/news/a1", championship: "F2", group: "news" });
   });
 
   it("groups in canonical order, caps and dedupes", () => {

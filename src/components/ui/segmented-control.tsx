@@ -68,8 +68,8 @@ export function SegmentedControl<V extends string = string>({
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        "inline-flex items-stretch rounded-sm border border-line-strong bg-surface-1 p-0.5",
-        size === "sm" ? "h-8" : "h-9",
+        "inline-flex items-stretch rounded-full border-2 border-line-strong bg-surface-1 p-1",
+        size === "sm" ? "h-9" : "h-11",
         className,
       )}
     >
@@ -89,7 +89,7 @@ export function SegmentedControl<V extends string = string>({
             tabIndex={checked || (!hasChecked && i === firstEnabled) ? 0 : -1}
             onClick={() => select(o.value)}
             className={cn(
-              "relative isolate flex items-center justify-center rounded-[1px] px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-[var(--dur-1)] ease-apex",
+              "relative isolate flex items-center justify-center rounded-full px-3.5 text-[13px] font-extrabold transition-colors duration-[var(--dur-1)] ease-apex",
               "focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-40",
               checked ? "text-surface-0" : "text-ink-2 hover:text-ink-1",
             )}
@@ -98,7 +98,7 @@ export function SegmentedControl<V extends string = string>({
               <motion.span
                 layoutId={reduce ? undefined : `${uid}-seg`}
                 aria-hidden
-                className="absolute inset-0 -z-10 rounded-[1px] bg-ink-1"
+                className="absolute inset-0 -z-10 rounded-full bg-ink-1"
                 transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
               />
             )}

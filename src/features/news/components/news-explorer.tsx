@@ -105,20 +105,20 @@ export function NewsExplorer({ initialFilter, initialPage, facets }: { initialFi
   return (
     <div className="flex flex-col gap-5">
       {/* Toolbar */}
-      <div className="sticky top-[var(--header-h)] z-[var(--z-sticky)] -mx-[var(--page-gutter)] border-b border-line bg-surface-0/95 px-[var(--page-gutter)] py-3 backdrop-blur supports-[backdrop-filter]:bg-surface-0/80">
+      <div className="sticky top-[calc(var(--header-h)+42px)] z-[var(--z-sticky)] sticker p-3 md:p-4">
         <div className="flex flex-wrap items-center gap-3">
           <label className="relative min-w-[14rem] flex-1">
             <span className="sr-only">Search news</span>
-            <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
+            <span aria-hidden className="pointer-events-none absolute left-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-[#101421]"><Search className="size-4" /></span>
             <input
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search headlines and excerpts…"
-              className="h-10 w-full rounded-sm border border-line-strong bg-surface-2 pl-8 pr-8 text-sm text-ink-1 placeholder:text-ink-3"
+              className="h-11 w-full rounded-full border-2 border-line-strong bg-surface-0 pl-12 pr-10 text-[15px] font-semibold text-ink-1 placeholder:text-ink-3 focus:outline-3 focus:outline-offset-2 focus:outline-accent"
             />
             {q && (
-              <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center text-ink-3 hover:text-ink-1">
+              <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-3 hover:bg-surface-2 hover:text-ink-1">
                 <X aria-hidden className="size-4" />
               </button>
             )}
@@ -134,7 +134,7 @@ export function NewsExplorer({ initialFilter, initialPage, facets }: { initialFi
           />
           <Button variant={panelOpen && isDesktop ? "primary" : "secondary"} aria-expanded={panelOpen} aria-controls="news-filter-panel" onClick={() => setPanelOpen((o) => !o)}>
             <SlidersHorizontal aria-hidden className="size-4" /> Filters
-            {count > 0 && <span className="tabular font-mono text-xs">({count})</span>}
+            {count > 0 && <span className="tabular rounded-full bg-white px-1.5 text-xs text-[#101421]">{count}</span>}
           </Button>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -203,7 +203,7 @@ export function NewsExplorer({ initialFilter, initialPage, facets }: { initialFi
         </div>
 
         {panelOpen && isDesktop && (
-          <aside id="news-filter-panel" aria-label="News filters" className="self-start lg:sticky lg:top-[calc(var(--header-h)+140px)] lg:max-h-[calc(100vh-var(--header-h)-160px)] lg:overflow-y-auto lg:pr-1">
+          <aside id="news-filter-panel" aria-label="News filters" className="sticker self-start p-4 lg:sticky lg:top-[calc(var(--header-h)+200px)] lg:max-h-[calc(100vh-var(--header-h)-220px)] lg:overflow-y-auto">
             {panel}
           </aside>
         )}
@@ -236,10 +236,10 @@ export function NewsExplorer({ initialFilter, initialPage, facets }: { initialFi
 export function FeedSkeleton() {
   return (
     <div aria-hidden className="flex flex-col gap-6">
-      <Skeleton className="aspect-[21/9] w-full" />
+      <Skeleton className="aspect-[21/9] w-full rounded-[28px]" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="flex flex-col gap-3 border-t-2 border-line bg-surface-1 pb-4">
+          <div key={i} className="sticker flex flex-col gap-3 overflow-hidden pb-4">
             <Skeleton className="aspect-video w-full" />
             <Skeleton className="mx-4 h-3 w-1/2" />
             <Skeleton className="mx-4 h-5 w-5/6" />

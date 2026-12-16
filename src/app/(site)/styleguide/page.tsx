@@ -59,50 +59,64 @@ function contrast(a: string, b: string) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-const SURFACE_0 = "#07080a";
+const SURFACE_0 = "#fff6e5";
 
 const colorGroups: { name: string; tokens: { name: string; hex: string; note?: string }[] }[] = [
   {
-    name: "Surfaces & lines",
+    name: "Surfaces & lines (day)",
     tokens: [
-      { name: "surface-0", hex: "#07080a", note: "page" },
-      { name: "surface-1", hex: "#0d0f12", note: "panels" },
-      { name: "surface-2", hex: "#14171c", note: "raised" },
-      { name: "surface-3", hex: "#1c2027", note: "hover / inputs" },
-      { name: "line", hex: "#232831", note: "hairline" },
-      { name: "line-strong", hex: "#343b47", note: "controls" },
+      { name: "surface-0", hex: "#fff6e5", note: "paper page" },
+      { name: "surface-1", hex: "#ffffff", note: "sticker cards" },
+      { name: "surface-2", hex: "#fff0cf", note: "raised / insets" },
+      { name: "surface-3", hex: "#ffe6ad", note: "hover" },
+      { name: "line", hex: "#ecdfc2", note: "dashed dividers" },
+      { name: "line-strong", hex: "#101421", note: "2–2.5px outlines" },
     ],
   },
   {
     name: "Ink",
     tokens: [
-      { name: "ink-1", hex: "#f2f4f7", note: "primary" },
-      { name: "ink-2", hex: "#a7afbc", note: "secondary" },
-      { name: "ink-3", hex: "#808998", note: "meta ≥ 11px" },
-      { name: "ink-4", hex: "#454d59", note: "non-text only" },
+      { name: "ink-1", hex: "#101421", note: "primary" },
+      { name: "ink-2", hex: "#3b4157", note: "secondary" },
+      { name: "ink-3", hex: "#5c6276", note: "meta" },
+      { name: "ink-4", hex: "#bdb4a1", note: "non-text only" },
     ],
   },
   {
     name: "Signal & series",
     tokens: [
-      { name: "accent", hex: "#ff3b1f", note: "one per view" },
-      { name: "accent-strong", hex: "#d92e12", note: "filled + white text" },
-      { name: "f1", hex: "#e10600" },
-      { name: "f2", hex: "#0090d0" },
-      { name: "f3", hex: "#9ac31c" },
+      { name: "accent", hex: "#d02e23", note: "race red" },
+      { name: "accent-strong", hex: "#b0261c" },
+      { name: "f1", hex: "#d02e23", note: "white text" },
+      { name: "f2", hex: "#2f9ff0", note: "navy text" },
+      { name: "f3", hex: "#4cbf2e", note: "navy text" },
+    ],
+  },
+  {
+    name: "Pop palette (panels, chips, doodles)",
+    tokens: [
+      { name: "night", hex: "#0b1233", note: ".starry / .theme-night" },
+      { name: "sun", hex: "#fdc902" },
+      { name: "sun-soft", hex: "#ffd56f" },
+      { name: "sky", hex: "#9fdcff" },
+      { name: "grass", hex: "#b4ec8c" },
+      { name: "lilac", hex: "#cdb0ff" },
+      { name: "pink", hex: "#ffb0c4" },
+      { name: "mint", hex: "#8fe6d8" },
+      { name: "salmon", hex: "#ff8b6b" },
     ],
   },
   {
     name: "Status & timing",
     tokens: [
       { name: "live", hex: "#ff2d55" },
-      { name: "ok", hex: "#2fd27a" },
-      { name: "warn", hex: "#ffb020" },
-      { name: "danger", hex: "#ff4d4f" },
-      { name: "fixture", hex: "#b48cff" },
-      { name: "timing-best", hex: "#b14cff", note: "purple" },
-      { name: "timing-pb", hex: "#2fd27a", note: "green" },
-      { name: "timing-slower", hex: "#ffd400", note: "yellow" },
+      { name: "ok", hex: "#1f9d55" },
+      { name: "warn", hex: "#c77700" },
+      { name: "danger", hex: "#d92d20" },
+      { name: "fixture", hex: "#7c4dff" },
+      { name: "timing-best", hex: "#8e3bf5", note: "purple" },
+      { name: "timing-pb", hex: "#16a34a", note: "green" },
+      { name: "timing-slower", hex: "#b98900", note: "yellow" },
     ],
   },
   {
@@ -110,7 +124,7 @@ const colorGroups: { name: string; tokens: { name: string; hex: string; note?: s
     tokens: [
       { name: "tyre-soft", hex: "#ff3333" },
       { name: "tyre-medium", hex: "#ffd400" },
-      { name: "tyre-hard", hex: "#eeeeee" },
+      { name: "tyre-hard", hex: "#f4f4f4" },
       { name: "tyre-inter", hex: "#39b54a" },
       { name: "tyre-wet", hex: "#0072c6" },
     ],
@@ -220,12 +234,12 @@ export default function StyleguidePage() {
         <div className="flex flex-col divide-y divide-line">
           {(
             [
-              ["type-hero", "Lights out", "Saira 800 italic · wdth 75 · 40–88px"],
-              ["type-h1", "Title decider in the desert", "Saira 800 italic · wdth 78 · 32–56px"],
-              ["type-h2", "Championship standings", "Saira 700 · wdth 82 · 24–34px"],
-              ["type-h3", "Sector analysis", "Saira 700 · wdth 85 · 20px"],
-              ["type-headline", "Hartmann holds off Marchetti in a tense final stint", "Saira 600 · wdth 88 · 18px — news cards"],
-              ["type-body", "Body copy is set in Inter Tight at 15px with a 1.6 line height for long-form readability on dark surfaces.", "Inter Tight 400 · 15/24"],
+              ["type-hero", "Lights out", "Luckiest Guy · uppercase · 44–100px"],
+              ["type-h1", "Title decider in the desert", "Tilt Warp · uppercase · 34–60px"],
+              ["type-h2", "Championship standings", "Tilt Warp · 26–38px"],
+              ["type-h3", "Sector analysis", "Tilt Warp · 21px"],
+              ["type-headline", "Hartmann holds off Marchetti in a tense final stint", "Tilt Warp · 18px — news cards"],
+              ["type-body", "Body copy is set in Inter at 15px with a 1.6 line height for long-form readability on warm paper.", "Inter 400 · 15/24"],
               ["type-eyebrow", "Round 14 · Qualifying", "JetBrains Mono · 11px · +0.18em caps"],
               ["type-meta", "Source jolpica · Updated 12 Mar 2026, 14:05 UTC", "JetBrains Mono · 11px"],
               ["type-data", "1:21.046   +0.208   57 L", "JetBrains Mono · 13px · tabular, slashed zero"],

@@ -17,9 +17,9 @@ const MODE_OPTIONS = [
 function Section({ title, aside, children, className }: { title: string; aside?: React.ReactNode; children: React.ReactNode; className?: string }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={cn("border-t border-line pt-4", className)}>
+    <section aria-labelledby={id} className={cn("border-t-2 border-dashed border-line pt-4", className)}>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 id={id} className="type-eyebrow">
+        <h3 id={id} className="font-display text-base text-ink-1 uppercase">
           {title}
         </h3>
         {aside}
@@ -36,12 +36,12 @@ function ToggleButton({ pressed, onClick, children, tone }: { pressed: boolean; 
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-sm border px-2.5 text-[13px] transition-colors duration-[var(--dur-1)]",
+        "inline-flex h-9 items-center gap-1.5 rounded-full border-2 border-line-strong px-3 text-[13px] font-bold transition-[transform,background-color] duration-200 ease-[var(--ease-bounce)]",
         pressed
           ? tone === "exclude"
-            ? "border-warn/60 bg-warn/10 text-ink-1 line-through decoration-warn/70"
-            : "border-ink-3 bg-surface-3 text-ink-1"
-          : "border-line-strong bg-surface-2 text-ink-2 hover:bg-surface-3 hover:text-ink-1",
+            ? "bg-salmon text-[#101421] line-through decoration-2"
+            : "bg-sun text-[#101421] shadow-[-2px_2px_0_0_var(--color-line-strong)]"
+          : "bg-surface-1 text-ink-2 hover:-translate-y-0.5 hover:text-ink-1",
       )}
     >
       {children}
@@ -231,23 +231,23 @@ export function FilterPanel({ filter, facets, onPatch }: { filter: NewsFilter; f
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3">
           <label className="flex flex-col gap-1.5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">From</span>
+            <span className="text-[13px] font-extrabold text-ink-1">From</span>
             <input
               type="date"
               value={dayOf(filter.from)}
               max={dayOf(filter.to) || undefined}
               onChange={(e) => onPatch({ from: e.target.value ? `${e.target.value}T00:00:00.000Z` : undefined })}
-              className="h-9 rounded-sm border border-line-strong bg-surface-2 px-2 font-mono text-sm text-ink-1 [color-scheme:dark]"
+              className="h-10 rounded-full border-2 border-line-strong bg-surface-0 px-3 text-sm font-semibold text-ink-1"
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">To</span>
+            <span className="text-[13px] font-extrabold text-ink-1">To</span>
             <input
               type="date"
               value={dayOf(filter.to)}
               min={dayOf(filter.from) || undefined}
               onChange={(e) => onPatch({ to: e.target.value ? `${e.target.value}T23:59:59.999Z` : undefined })}
-              className="h-9 rounded-sm border border-line-strong bg-surface-2 px-2 font-mono text-sm text-ink-1 [color-scheme:dark]"
+              className="h-10 rounded-full border-2 border-line-strong bg-surface-0 px-3 text-sm font-semibold text-ink-1"
             />
           </label>
         </div>

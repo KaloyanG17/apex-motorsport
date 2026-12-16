@@ -33,7 +33,7 @@ export function SearchTrigger({ className, variant = "bar" }: { className?: stri
         onClick={() => setOpen(true)}
         aria-label="Search"
         className={cn(
-          "flex h-9 w-9 items-center justify-center text-ink-2 hover:bg-surface-2 hover:text-ink-1 focus-visible:outline-2 focus-visible:outline-accent",
+          "flex h-10 w-10 items-center justify-center rounded-full border-2 border-line-strong bg-sun text-[#101421] shadow-[-2px_2px_0_0_var(--color-line-strong)] focus-visible:outline-3 focus-visible:outline-accent",
           className,
         )}
       >
@@ -47,15 +47,15 @@ export function SearchTrigger({ className, variant = "bar" }: { className?: stri
       onClick={() => setOpen(true)}
       aria-keyshortcuts="Control+K Meta+K /"
       className={cn(
-        "group flex items-center gap-2.5 border border-line bg-surface-1 text-left text-ink-3 transition-colors hover:border-line-strong hover:text-ink-2 focus-visible:outline-2 focus-visible:outline-accent",
-        variant === "stacked" ? "h-12 w-full px-4 text-sm" : "h-8 w-56 px-2.5 text-xs xl:w-64",
+        "group flex items-center gap-2.5 rounded-full border-2 border-line-strong bg-surface-1 text-left font-semibold text-ink-3 shadow-[-3px_3px_0_0_var(--color-line-strong)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-bounce)] hover:-translate-y-0.5 hover:translate-x-0.5 hover:text-ink-1 hover:shadow-[-5px_5px_0_0_var(--color-line-strong)] focus-visible:outline-3 focus-visible:outline-accent",
+        variant === "stacked" ? "h-12 w-full px-4 text-sm" : "h-10 w-52 pl-1.5 pr-2 text-[13px] xl:w-64",
         className,
       )}
     >
-      <Search className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sun text-[#101421]"><Search className="h-3.5 w-3.5" /></span>
       <span className="flex-1 truncate">Drivers, teams, races, news…</span>
       {variant === "bar" && (
-        <kbd className="flex h-5 items-center gap-0.5 border border-line px-1 font-mono text-[10px] text-ink-3">
+        <kbd className="flex h-6 items-center gap-0.5 rounded-full border-2 border-line px-1.5 font-sans text-[10px] font-bold text-ink-3">
           {mod === "⌘" ? "⌘" : "Ctrl"}
           <span>K</span>
         </kbd>
@@ -244,7 +244,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-[8vh] sm:pt-[12vh]" onKeyDown={onKeyDown}>
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#0b1233]/60 backdrop-blur-[3px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -260,7 +260,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -6, scale: 0.99 }}
         transition={{ duration: 0.16, ease: [0.2, 0.8, 0.2, 1] }}
-        className="relative flex max-h-[76vh] w-full max-w-2xl flex-col border border-line-strong bg-surface-1 shadow-[0_32px_80px_-24px_rgb(0_0_0/0.9)]"
+        className="sticker relative flex max-h-[76vh] w-full max-w-2xl flex-col overflow-hidden !shadow-[var(--shadow-overlay)]"
       >
         <div className="flex h-1 w-full" aria-hidden>
           <span className="flex-1 bg-f1" />

@@ -25,15 +25,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080a",
-  colorScheme: "dark",
+  themeColor: "#fff6e5",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fontVariables} dark`}>
+    <html lang="en" className={fontVariables}>
       <body className="flex min-h-dvh flex-col bg-surface-0 text-ink-1 antialiased">
         <AppProviders>{children}</AppProviders>
       </body>

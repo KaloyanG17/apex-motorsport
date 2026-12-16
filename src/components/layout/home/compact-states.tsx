@@ -12,9 +12,9 @@ export function CompactUnavailable({ what, reason, className }: { what: string; 
 
 export function CompactError({ what, children }: { what: string; children?: ReactNode }) {
   return (
-    <div role="alert" className="team-bar border border-warn/40 bg-warn/[0.04] px-4 py-4 [--team:var(--color-warn)]">
-      <p className="font-mono text-[10px] tracking-[0.2em] text-warn uppercase">Couldn&apos;t load</p>
-      <p className="mt-1 font-display text-base font-bold text-ink-1 uppercase italic stretch-condensed">{what}</p>
+    <div role="alert" className="sticker-sm !bg-[#fff1e6] px-4 py-4">
+      <p className="font-script text-lg font-bold text-danger">Couldn&apos;t load</p>
+      <p className="mt-1 font-display text-base text-ink-1 uppercase">{what}</p>
       {children && <div className="mt-1 text-xs text-ink-2">{children}</div>}
     </div>
   );
@@ -22,8 +22,8 @@ export function CompactError({ what, children }: { what: string; children?: Reac
 
 export function CompactEmpty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="border border-dashed border-line-strong px-4 py-4">
-      <p className="font-display text-base font-bold text-ink-1 uppercase italic stretch-condensed">{title}</p>
+    <div className="rounded-[14px] border-2 border-dashed border-line-strong bg-surface-1 px-4 py-4">
+      <p className="font-display text-base text-ink-1 uppercase">{title}</p>
       {children && <div className="mt-1 text-xs leading-relaxed text-ink-2">{children}</div>}
     </div>
   );

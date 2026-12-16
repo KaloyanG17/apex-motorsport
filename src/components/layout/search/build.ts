@@ -80,7 +80,7 @@ export function articleToHit(a: ArticleCard): SearchHit {
     label: a.title,
     sublabel: a.publisher.name,
     href: articleHref(a),
-    external: true,
+    external: false, // internal article page (it links on to the publisher)
     championship: a.championships[0] ?? null,
     color: null,
     imageUrl: a.imageUrl,

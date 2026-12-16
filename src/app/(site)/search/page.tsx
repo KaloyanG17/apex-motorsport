@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { HeroSearch } from "@/components/search/hero-search";
+import { Floaty, Star } from "@/components/decor/doodles";
+import { cn } from "@/lib/utils";
 import { runSearch } from "@/app/api/search/run-search";
 import { formatDayMonth } from "@/components/layout/format";
-import { SEARCH_MIN_CHARS, type SearchHit } from "@/components/layout/search/types";
+import { SEARCH_GROUPS, SEARCH_MIN_CHARS, type SearchGroupKey, type SearchHit } from "@/components/layout/search/types";
 import { ListSkeleton } from "@/components/layout/home/skeletons";
 import { ChampionshipBadge, EmptyState, ErrorState, SectionHeader } from "@/components/ui/primitives";
 import { logger } from "@/server/logger";
@@ -20,55 +22,42 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
+const isType = (v: string): v is SearchGroupKey => (SEARCH_GROUPS as readonly string[]).includes(v);
+
 export default function SearchPage({ searchParams }: { searchParams: SP }) {
   const q = searchParams.then((sp) => first(sp.q).trim().slice(0, 100));
+  const type = searchParams.then((sp) => {
+    const t = first(sp.type);
+    return isType(t) ? t : null;
+  });
   return (
     <div className="page-container pt-8 pb-8 md:pt-12">
-      <p className="type-eyebrow mb-2">Search</p>
-      <Suspense fallback={<SearchForm defaultValue="" />}>
-        {q.then((value) => (
-          <SearchForm defaultValue={value} />
-        ))}
-      </Suspense>
+      <section className="relative isolate overflow-hidden rounded-[32px] border-[2.5px] border-line-strong bg-[linear-gradient(180deg,#9fdcff,#fff6e5)] px-5 py-10 shadow-[var(--shadow-sticker-lg)] md:px-10 md:py-12">
+        <Floaty className="top-6 right-[8%] hidden w-12 md:block" rot={8}>
+          <Star />
+        </Floaty>
+        <Floaty className="right-[22%] bottom-6 hidden w-8 md:block" delay={1} rot={-8}>
+          <Star fill="#ff6a8a" />
+        </Floaty>
+        <p className="-rotate-2 font-script text-2xl font-bold text-accent md:text-3xl">where to?</p>
+        <h1 className="type-hero mb-6 text-[#101421] [text-shadow:-3px_3px_0_#fff]">Search</h1>
+        <Suspense fallback={<HeroSearch id="search-q" className="max-w-3xl" />}>
+          {Promise.all([q, type]).then(([value, t]) => (
+            <HeroSearch id="search-q" defaultValue={value} hidden={{ type: t ?? undefined }} suggestions={!value} autoFocus={!value} className="max-w-3xl" />
+          ))}
+        </Suspense>
+      </section>
       <div className="mt-10">
         <Suspense fallback={<ListSkeleton rows={6} />}>
-          <Results q={q} />
+          <Results q={q} type={type} />
         </Suspense>
       </div>
     </div>
   );
 }
 
-function SearchForm({ defaultValue }: { defaultValue: string }) {
-  return (
-    <Form action="/search" role="search" className="flex items-stretch border-b-2 border-line-strong focus-within:border-accent">
-      <label htmlFor="search-q" className="sr-only">
-        Search drivers, teams, races, circuits and news
-      </label>
-      <Search className="mr-3 h-6 w-6 shrink-0 self-center text-ink-3" aria-hidden />
-      <input
-        id="search-q"
-        key={defaultValue}
-        name="q"
-        type="search"
-        defaultValue={defaultValue}
-        placeholder="Verstappen, Monza, McLaren, sprint format…"
-        maxLength={100}
-        autoComplete="off"
-        className="type-h1 min-w-0 flex-1 bg-transparent py-3 text-ink-1 normal-case not-italic placeholder:text-ink-3/60 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="ml-3 self-center border border-line-strong px-4 py-2 font-display text-sm font-semibold tracking-wide uppercase hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
-      >
-        Search
-      </button>
-    </Form>
-  );
-}
-
-async function Results({ q: qP }: { q: Promise<string> }) {
-  const q = await qP;
+async function Results({ q: qP, type: typeP }: { q: Promise<string>; type: Promise<SearchGroupKey | null> }) {
+  const [q, type] = await Promise.all([qP, typeP]);
   if (q.length < SEARCH_MIN_CHARS) {
     return (
       <EmptyState
@@ -96,16 +85,41 @@ async function Results({ q: qP }: { q: Promise<string> }) {
       />
     );
   }
+  const shown = type ? res.groups.filter((g) => g.key === type) : res.groups;
+  const tabHref = (t: SearchGroupKey | null) => `/search?${new URLSearchParams({ q, ...(t ? { type: t } : {}) }).toString()}`;
   return (
     <div className="space-y-12">
-      <p className="type-meta" aria-live="polite">
-        {res.total} result{res.total === 1 ? "" : "s"} for <span className="text-ink-1">“{q}”</span>
-        {res.degraded.length > 0 && <span className="ml-2 text-warn">· partial: {res.degraded.join(", ")} unavailable</span>}
-      </p>
-      {res.groups.map((g) => (
+      <div className="flex flex-col gap-4">
+        <p className="text-[14px] font-bold text-ink-2" aria-live="polite">
+          {res.total} result{res.total === 1 ? "" : "s"} for <span className="text-ink-1">“{q}”</span>
+          {res.degraded.length > 0 && <span className="ml-2 text-warn">· partial: {res.degraded.join(", ")} unavailable</span>}
+        </p>
+        <nav aria-label="Filter results by type" className="flex flex-wrap gap-2">
+          {[{ key: null as SearchGroupKey | null, label: "Everything", count: res.total }, ...res.groups.map((g) => ({ key: g.key, label: g.label, count: g.items.length }))].map((t) => {
+            const on = t.key === type;
+            return (
+              <Link
+                key={t.key ?? "all"}
+                href={tabHref(t.key)}
+                aria-current={on ? "page" : undefined}
+                scroll={false}
+                className={cn(
+                  "inline-flex h-10 items-center gap-2 rounded-full border-2 border-line-strong px-4 text-sm font-extrabold transition-[transform,box-shadow] duration-200 ease-[var(--ease-bounce)]",
+                  on ? "bg-[#101421] text-white shadow-[-3px_3px_0_0_var(--color-accent)]" : "bg-surface-1 text-ink-1 hover:-translate-y-0.5",
+                )}
+              >
+                {t.label}
+                <span className={cn("rounded-full px-1.5 text-[11px]", on ? "bg-white/20" : "bg-surface-2")}>{t.count}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+      {shown.length === 0 && <EmptyState title={`No ${type} matches for “${q}”`} description="Try another tab — or everything." />}
+      {shown.map((g) => (
         <section key={g.key} aria-labelledby={`g-${g.key}`}>
           <SectionHeader title={<span id={`g-${g.key}`}>{g.label}</span>} eyebrow={`${g.items.length} found`} />
-          <ul className={g.key === "news" ? "divide-y divide-line" : "grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"}>
+          <ul className={g.key === "news" ? "grid gap-4" : "tilt-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
             {g.items.map((hit) => (g.key === "news" ? <NewsRow key={hit.id} hit={hit} /> : <EntityTile key={hit.id} hit={hit} />))}
           </ul>
         </section>
@@ -116,10 +130,10 @@ async function Results({ q: qP }: { q: Promise<string> }) {
 
 function EntityTile({ hit }: { hit: SearchHit }) {
   return (
-    <li className="group relative flex items-center gap-3 bg-surface-1 p-4 hover:bg-surface-2">
-      <span aria-hidden className="h-10 w-1 shrink-0" style={{ backgroundColor: hit.color ?? "var(--color-line-strong)" }} />
+    <li className="sticker sticker-hover group relative flex items-center gap-3 p-4">
+      <span aria-hidden className="size-10 shrink-0 rounded-full border-2 border-line-strong" style={{ backgroundColor: hit.color ?? "var(--color-sun-soft)" }} />
       <div className="min-w-0 flex-1">
-        <Link href={hit.href} className="block truncate font-display text-lg font-semibold text-ink-1 uppercase italic stretch-semi after:absolute after:inset-0 group-hover:text-accent">
+        <Link href={hit.href} className="block truncate font-display text-lg text-ink-1 uppercase after:absolute after:inset-0 group-hover:text-accent">
           {hit.label}
         </Link>
         {hit.sublabel && <p className="type-meta truncate">{hit.sublabel}</p>}
@@ -131,12 +145,12 @@ function EntityTile({ hit }: { hit: SearchHit }) {
 
 function NewsRow({ hit }: { hit: SearchHit }) {
   return (
-    <li className="group relative flex items-start gap-4 py-4">
+    <li className="sticker sticker-hover group relative flex items-start gap-4 px-5 py-4">
       <div className="min-w-0 flex-1">
-        <h3 className="type-headline text-ink-1 group-hover:underline group-hover:underline-offset-4">
-          <a href={hit.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+        <h3 className="type-headline text-ink-1 group-hover:text-accent">
+          <Link href={hit.href} className="after:absolute after:inset-0">
             {hit.label}
-          </a>
+          </Link>
         </h3>
         <p className="type-meta mt-1 flex items-center gap-2">
           {hit.championship && <ChampionshipBadge code={hit.championship} />}
@@ -144,7 +158,7 @@ function NewsRow({ hit }: { hit: SearchHit }) {
           {hit.date && <time dateTime={hit.date}>· {formatDayMonth(hit.date)}</time>}
         </p>
       </div>
-      <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-ink-3" aria-label="Opens at publisher" />
+      <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-ink-3 group-hover:text-accent" aria-hidden />
     </li>
   );
 }

@@ -30,9 +30,9 @@ export function ForYouStrip() {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
-      className="flex flex-col gap-3 border border-line bg-surface-1 px-4 py-3 md:flex-row md:items-center md:gap-5"
+      className="sticker flex flex-col gap-3 px-5 py-3 md:flex-row md:items-center md:gap-5"
     >
-      <p className="shrink-0 font-mono text-[10px] tracking-[0.2em] text-ink-3 uppercase">
+      <p className="shrink-0 font-script text-xl font-bold text-ink-1">
         <span className="text-accent">●</span> {name ? `${name}'s grid` : "Following"}
       </p>
       <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]">
@@ -43,9 +43,9 @@ export function ForYouStrip() {
             <li key={`${f.kind}:${f.id}`} className="shrink-0">
               <Link
                 href={href}
-                className="flex h-8 items-center gap-2 border border-line bg-surface-0 pr-3 text-sm text-ink-1 hover:border-line-strong hover:bg-surface-2"
+                className="flex h-9 items-center gap-2 rounded-full border-2 border-line-strong bg-surface-0 pr-3.5 pl-1.5 text-sm font-bold text-ink-1 hover:bg-sun-soft"
               >
-                <span aria-hidden className="h-full w-1" style={{ backgroundColor: f.color ?? "var(--color-line-strong)" }} />
+                <span aria-hidden className="size-5 rounded-full border-2 border-line-strong" style={{ backgroundColor: f.color ?? "var(--color-surface-3)" }} />
                 {f.championship && <ChampionshipBadge code={f.championship} />}
                 <span className="whitespace-nowrap">{f.label}</span>
               </Link>
@@ -54,7 +54,7 @@ export function ForYouStrip() {
         })}
       </ul>
       {feed && (
-        <Link href={feed} className="shrink-0 font-mono text-[11px] tracking-[0.15em] text-ink-1 uppercase hover:text-accent">
+        <Link href={feed} className="shrink-0 text-[13px] font-extrabold text-ink-1 underline decoration-2 decoration-accent underline-offset-4 hover:text-accent">
           Your news feed →
         </Link>
       )}

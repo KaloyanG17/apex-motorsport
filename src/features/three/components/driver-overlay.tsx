@@ -8,7 +8,7 @@ export interface DriverSeasonStats {
   wins: number | null;
 }
 
-const champClass = { F1: "bg-f1 text-white", F2: "bg-f2 text-white", F3: "bg-f3 text-black" } as const;
+const champClass = { F1: "bg-f1 text-white", F2: "bg-f2 text-[#101421]", F3: "bg-f3 text-[#101421]" } as const;
 
 /** Broadcast-style name plate shown over a showcase. Only renders real data; missing stats are omitted. */
 export function DriverOverlay({ driver, stats, className }: { driver: DriverSummary; stats?: DriverSeasonStats | null; className?: string }) {

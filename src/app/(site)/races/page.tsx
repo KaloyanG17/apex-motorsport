@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { FilterBar } from "@/components/filters/filter-bar";
+import { filterMeetings, parseRaceFilters } from "@/features/motorsport/lib/list-filters";
 import { EmptyState, ProvenanceNote } from "@/components/ui";
 import { MeetingList } from "@/features/motorsport/components/meeting-list";
 import { PageHeader, RowsSkeleton } from "@/features/motorsport/components/page-header";
@@ -79,27 +81,49 @@ async function RacesIndex({ searchParams }: { searchParams: SP }) {
   const championship = championshipFromParams(sp);
   const [seasons, current] = await Promise.all([cListSeasons(championship), cGetCurrentSeason(championship)]);
   const season = seasonFromParams(sp) ?? current;
-  const meetings = await cListMeetings(championship, season);
+  const all = await cListMeetings(championship, season);
   const now = new Date(nowIso);
-  const done = meetings.filter((m) => weekendPhase(m, now) === "COMPLETED").length;
+  const done = all.filter((m) => weekendPhase(m, now) === "COMPLETED").length;
+  const meetings = filterMeetings(all, now, parseRaceFilters(sp));
 
   return (
     <>
       <SeriesNav basePath="/races" championship={championship} seasons={seasons} season={season} />
-      {meetings.length ? (
+      {all.length ? (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <p className="type-meta">
-              {championship} {season} · {meetings.length} rounds · {done} completed
+              {championship} {season} · {all.length} rounds · {done} completed
             </p>
-            <div className="h-1 min-w-40 flex-1 bg-surface-3" role="progressbar" aria-label="Season progress" aria-valuemin={0} aria-valuemax={meetings.length} aria-valuenow={done}>
-              <div className="h-full bg-accent" style={{ width: `${(done / meetings.length) * 100}%` }} />
+            <div className="h-3 min-w-40 flex-1 overflow-hidden rounded-full border-2 border-line-strong bg-surface-1" role="progressbar" aria-label="Season progress" aria-valuemin={0} aria-valuemax={all.length} aria-valuenow={done}>
+              <div className="h-full rounded-full bg-accent" style={{ width: `${(done / all.length) * 100}%` }} />
             </div>
           </div>
-          <div className="mt-4">
-            <MeetingList meetings={meetings} nowIso={nowIso} />
+          <FilterBar
+            searchPlaceholder="Search a race, circuit, country or round…"
+            resultLabel={meetings.length === all.length ? `${all.length} rounds` : `${meetings.length} of ${all.length} rounds`}
+            controls={[
+              {
+                kind: "pills",
+                param: "status",
+                label: "Show",
+                defaultValue: "all",
+                options: [
+                  { value: "all", label: "All" },
+                  { value: "upcoming", label: "Upcoming" },
+                  { value: "completed", label: "Completed" },
+                ],
+              },
+            ]}
+          />
+          <div className="mt-6">
+            {meetings.length ? (
+              <MeetingList meetings={meetings} nowIso={nowIso} />
+            ) : (
+              <EmptyState title="No races match" description="Try another race, circuit or country — or switch the status filter." />
+            )}
           </div>
-          <ProvenanceNote className="mt-3" provenance={mergeProvenance(meetings.map((m) => m.provenance))} />
+          <ProvenanceNote className="mt-3" provenance={mergeProvenance(all.map((m) => m.provenance))} />
         </>
       ) : (
         <div className="mt-6">

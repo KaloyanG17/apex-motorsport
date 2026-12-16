@@ -72,9 +72,10 @@ export function ImageWithScrim({
       )}
       {scrim !== "none" && <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-[5]", scrims[scrim])} />}
       {credit && (
-        <span className="absolute right-2 top-2 bg-surface-0/70 px-1.5 py-0.5 font-mono text-[10px] text-ink-2">{credit}</span>
+        <span className="absolute right-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-semibold text-[#101421]">{credit}</span>
       )}
-      {children && <div className="absolute inset-x-0 bottom-0 p-4 md:p-6">{children}</div>}
+      {/* Overlay text sits on the navy scrim → night palette so ink tokens render light. */}
+      {children && <div className="theme-night absolute inset-x-0 bottom-0 p-4 md:p-6">{children}</div>}
     </div>
   );
 }

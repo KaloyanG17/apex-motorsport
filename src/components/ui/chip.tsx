@@ -38,18 +38,18 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-sm border text-ink-1",
-        size === "sm" ? "h-6 text-xs" : "h-7 text-[13px]",
-        selected ? "border-ink-3 bg-surface-3" : "border-line-strong bg-surface-2",
-        color || leading ? "pl-1" : "pl-2",
-        onRemove ? "pr-0" : "pr-2",
+        "inline-flex max-w-full items-center gap-1.5 overflow-hidden rounded-full border-2 border-line-strong text-ink-1",
+        size === "sm" ? "h-7 text-xs" : "h-8 text-[13px]",
+        selected ? "bg-sun-soft text-[#101421]" : "bg-surface-1",
+        color || leading ? "pl-1.5" : "pl-3",
+        onRemove ? "pr-0" : "pr-3",
         disabled && "opacity-50",
         className,
       )}
     >
-      {color && <span aria-hidden className="h-3.5 w-[3px] shrink-0" style={{ backgroundColor: color }} />}
+      {color && <span aria-hidden className="size-3.5 shrink-0 rounded-full border-[1.5px] border-line-strong" style={{ backgroundColor: color }} />}
       {leading}
-      <span className="truncate font-medium">{children}</span>
+      <span className="truncate font-bold">{children}</span>
       {onRemove && (
         <button
           type="button"
@@ -57,8 +57,8 @@ export function Chip({
           disabled={disabled}
           aria-label={label}
           className={cn(
-            "grid h-full shrink-0 place-items-center border-l border-line-strong text-ink-3 transition-colors duration-[var(--dur-1)] hover:bg-surface-3 hover:text-ink-1 focus-visible:outline-offset-0",
-            size === "sm" ? "w-6" : "w-7",
+            "grid h-full shrink-0 place-items-center text-ink-2 transition-colors duration-[var(--dur-1)] hover:bg-salmon hover:text-[#101421] focus-visible:outline-offset-0",
+            size === "sm" ? "w-7" : "w-8",
           )}
         >
           <X aria-hidden className="size-3.5" strokeWidth={2.25} />
