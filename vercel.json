@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "news-ingestion": { "schedule": "*/30 * * * *", "path": "/api/ingest/news", "requestMethod": "POST" },
+    "motorsport-sync": { "schedule": "15 */6 * * *", "path": "/api/ingest/motorsport", "requestMethod": "POST" }
+  }
+}

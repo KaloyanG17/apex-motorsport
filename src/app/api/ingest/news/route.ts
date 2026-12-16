@@ -5,6 +5,8 @@ import { ApiError, handle, ok } from "@/server/api";
 import { cache } from "@/server/cache";
 import { env } from "@/server/env";
 
+export const maxDuration = 300;
+
 const BodySchema = z
   .object({
     /** re-run entity association for recent articles after ingesting (e.g. once driver/team data changed) */

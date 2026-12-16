@@ -48,3 +48,6 @@ next-env.d.ts
 # example env (placeholder dev values only)
 !.env.example
 /showcase/
+
+.vercel
+.env*
