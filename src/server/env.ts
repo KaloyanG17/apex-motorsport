@@ -8,6 +8,8 @@ const EnvSchema = z.object({
   INGEST_TOKEN: z.string().min(8),
   OPENF1_BASE_URL: z.string().url().default("https://api.openf1.org/v1"),
   JOLPICA_BASE_URL: z.string().url().default("https://api.jolpi.ca/ergast/f1"),
+  /** Optional bearer token from a paid OpenF1 account (enables real-time data). */
+  OPENF1_ACCESS_TOKEN: z.string().optional(),
   SEED_FIXTURES: z.enum(["true", "false"]).default("true"),
 });
 

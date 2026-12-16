@@ -1,5 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 import { ZodError } from "zod";
 import type { ApiErr, ApiErrorCode, ApiOk } from "@/contracts/common";
 import { ProviderError } from "@/contracts/providers";
@@ -36,6 +37,8 @@ export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response
     try {
       return await fn(...args);
     } catch (e) {
+      // Let Next.js control-flow errors (prerender bailout, notFound, redirect) through untouched.
+      unstable_rethrow(e);
       if (e instanceof ApiError) return fail(e.code, e.message, e.details);
       if (e instanceof ZodError) return fail("BAD_REQUEST", "Invalid input", e.issues);
       if (e instanceof ProviderError) return fail("UPSTREAM_UNAVAILABLE", e.message);

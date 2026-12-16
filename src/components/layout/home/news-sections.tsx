@@ -261,6 +261,7 @@ export async function LatestNewsSection({ scope: scopeP }: { scope: Promise<Cham
 /* ───────────────────────── Trending drivers ───────────────────────── */
 
 export async function TrendingDriversSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
+  await requestNow(); // request-time: trending reads the clock + runtime cache, never prerender it
   const scope = await scopeP;
   let drivers: (EntityRef & { articleCount: number })[];
   try {

@@ -160,6 +160,7 @@ export async function WeekendSection({ scope: scopeP }: { scope: Promise<Champio
 /* ───────────────────────── Calendar strip ───────────────────────── */
 
 export async function CalendarStripSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
+  await requestNow(); // request-time: reads the clock (current season / upcoming)
   const scope = await scopeP;
   let meetings: MeetingSummary[];
   try {
@@ -293,6 +294,7 @@ function StandingsBlock({ code, table, error }: { code: ChampionshipCode; table:
 }
 
 export async function StandingsSection({ scope: scopeP }: { scope: Promise<ChampionshipCode[]> }) {
+  await requestNow(); // request-time: reads the clock (current season / upcoming)
   const scope = await scopeP;
   const blocks = await Promise.all(scope.map(loadStandings));
   if (!blocks.length) return <CompactEmpty title="No championship selected" />;
