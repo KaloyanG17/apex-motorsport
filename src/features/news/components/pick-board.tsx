@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import type { ChampionshipCode } from "@/contracts/common";
 import type { MatchMode, NewsFilter } from "@/contracts/news";
@@ -18,6 +18,22 @@ const MODE_OPTIONS = [
   { value: "ALL" as MatchMode, label: "All together", description: "Stories that mention every pick" },
 ];
 
+const WIDE = "(min-width: 40rem)";
+/** Phones start with the board folded; wider screens start with it open. */
+function useIsWide() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(WIDE);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+}
+
+const noopSubscribe = () => () => {};
+
 const toggle = (xs: string[], x: string) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
 const nf = new Intl.NumberFormat("en-GB");
 const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -27,7 +43,13 @@ const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short"
  * filter, click again to drop it — picks accumulate, so several drivers (or races) can be combined.
  */
 export function PickBoard({ filter, facets, onPatch }: { filter: NewsFilter; facets: NewsFacets; onPatch: Patch }) {
-  const [open, setOpen] = useState(true);
+  // null until the user toggles: then CSS decides the first paint (folded below sm), so there is no flash on load.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const wide = useIsWide();
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const open = choice ?? wide;
+  // Before hydration the server can't know the screen size, so CSS picks the label and fold state.
+  const cssDriven = choice === null && !hydrated;
   const [tab, setTab] = useState<Tab>("drivers");
   const [series, setSeries] = useState<ChampionshipCode>(filter.championships[0] ?? "F1");
   const [seasonPick, setSeasonPick] = useState<number | null>(null);
@@ -82,16 +104,25 @@ export function PickBoard({ filter, facets, onPatch }: { filter: NewsFilter; fac
           type="button"
           aria-expanded={open}
           aria-controls={`${boardId}-body`}
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setChoice(!open)}
           className="inline-flex h-9 items-center gap-1.5 rounded-full border-2 border-line-strong bg-surface-1 px-3 text-[13px] font-extrabold text-ink-1 shadow-[var(--shadow-sticker-sm)] hover:bg-sun"
         >
-          {open ? "Hide board" : "Show board"}
-          <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-200", open && "rotate-180")} />
+          {cssDriven ? (
+            <>
+              <span className="sm:hidden">Show board</span>
+              <span className="hidden sm:inline">Hide board</span>
+            </>
+          ) : open ? (
+            "Hide board"
+          ) : (
+            "Show board"
+          )}
+          <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-200", cssDriven ? "sm:rotate-180" : open && "rotate-180")} />
         </button>
       </div>
 
-      {open && (
-        <div id={`${boardId}-body`} className="flex flex-col gap-4 p-4">
+      {(open || cssDriven) && (
+        <div id={`${boardId}-body`} className={cn("flex-col gap-4 p-4", cssDriven ? "hidden sm:flex" : "flex")}>
           {/* what to pick + which series */}
           <div className="flex flex-wrap items-center gap-3">
             <div role="tablist" aria-label="What to pick" className="flex flex-wrap gap-2">
