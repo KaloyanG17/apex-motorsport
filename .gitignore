@@ -45,9 +45,10 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 
-# example env (placeholder dev values only)
-!.env.example
 /showcase/
 
 .vercel
 .env*
+
+# example env (placeholder dev values only)
+!.env.example
