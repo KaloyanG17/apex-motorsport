@@ -18,6 +18,7 @@ import { DriverLiveSnapshot } from "@/features/motorsport/components/driver-live
 import { EntityNews } from "@/features/motorsport/components/entity-news";
 import { FollowButton } from "@/features/motorsport/components/follow-button";
 import { RowsSkeleton } from "@/features/motorsport/components/page-header";
+import { DetailHero, FactList, HeroPill, SidePanel } from "@/features/motorsport/components/detail-hero";
 import { ResultsTable } from "@/features/motorsport/components/results-table";
 import { DriverHelmetSlot } from "@/features/motorsport/components/showcases";
 import { NoResultsFeed } from "@/features/motorsport/components/unavailable";
@@ -72,41 +73,26 @@ async function DriverProfileView({ params }: { params: Params }) {
   return (
     <article style={{ "--team": color } as CSSProperties}>
       {/* ── Hero ── */}
-      <header className="relative overflow-hidden border-b border-line bg-surface-1">
-        <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: color }} />
-        <span
-          aria-hidden
-          className="type-number pointer-events-none absolute -bottom-10 right-4 select-none text-[16rem] leading-none opacity-[0.07] md:text-[22rem]"
-          style={{ color }}
-        >
-          {d.carNumber ?? ""}
-        </span>
-        <div className="page-container relative grid gap-6 pb-0 pt-10 md:grid-cols-[1fr_auto]">
-          <div className="flex flex-col gap-4 pb-10">
-            <p className="type-eyebrow flex flex-wrap items-center gap-2">
-              {d.championship && <ChampionshipBadge code={d.championship} />}
-              {d.team && (
-                <Link href={`/teams/${d.team.slug}`} className="hover:text-ink-1">
-                  {d.team.name}
-                </Link>
-              )}
-              {d.provenance.isFixture && <FixtureBadge />}
-            </p>
-            <h1 className="type-hero text-ink-1">
-              <span className="block text-[0.45em] text-ink-2">{d.firstName}</span>
-              {d.lastName}
-            </h1>
-            <div className="flex flex-wrap items-center gap-3">
-              {d.carNumber != null && (
-                <span className="type-number text-5xl" style={{ color }}>
-                  {d.carNumber}
-                </span>
-              )}
-              {d.code && <span className="border border-line-strong px-2 py-1 font-mono text-sm text-ink-1">{d.code}</span>}
-              <FollowButton entityKind="DRIVER" entityId={d.slug} label={name} />
-            </div>
-          </div>
-          {d.imageUrl && (
+      <DetailHero
+        color={color}
+        watermark={d.carNumber ?? undefined}
+        labelledBy="driver-h"
+        eyebrow={
+          <>
+            {d.championship && <ChampionshipBadge code={d.championship} />}
+            {d.team && (
+              <Link href={`/teams/${d.team.slug}`} className="pill border-2 border-line-strong bg-white px-3 py-0.5 text-[#101421] hover:bg-sun-soft">
+                <span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-full border border-line-strong" style={{ backgroundColor: color }} />
+                {d.team.name}
+              </Link>
+            )}
+            {d.provenance.isFixture && <FixtureBadge />}
+          </>
+        }
+        script={d.firstName}
+        title={d.lastName}
+        media={
+          d.imageUrl ? (
             // OpenF1 headshot (media.formula1.com). Plain <img> until the host is in next.config images.remotePatterns.
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -114,14 +100,22 @@ async function DriverProfileView({ params }: { params: Params }) {
               alt={`${name} headshot`}
               width={320}
               height={320}
-              className="h-64 w-64 self-end object-contain object-bottom md:h-80 md:w-80"
+              className="h-56 w-56 object-contain object-bottom drop-shadow-[-6px_6px_0_rgba(16,20,33,0.25)] md:h-80 md:w-80"
               referrerPolicy="no-referrer"
             />
-          )}
-        </div>
-      </header>
+          ) : undefined
+        }
+      >
+        {d.carNumber != null && (
+          <HeroPill className="font-poster text-2xl" style={{ backgroundColor: color, color: "#fff", textShadow: "-1px 1px 0 #101421" }}>
+            #{d.carNumber}
+          </HeroPill>
+        )}
+        {d.code && <HeroPill className="font-mono tracking-widest">{d.code}</HeroPill>}
+        <FollowButton entityKind="DRIVER" entityId={d.slug} label={name} />
+      </DetailHero>
 
-      <div className="page-container grid gap-12 py-10 lg:grid-cols-12">
+      <div className="page-container grid gap-12 py-12 lg:grid-cols-12">
         <div className="flex flex-col gap-12 lg:col-span-8">
           {/* ── Season stats ── */}
           <section aria-labelledby="stats-h">
@@ -201,34 +195,23 @@ async function DriverProfileView({ params }: { params: Params }) {
           </section>
         </div>
 
-        <aside className="flex flex-col gap-10 lg:col-span-4">
-          <section aria-labelledby="facts-h">
-            <h2 id="facts-h" className="type-eyebrow mb-3">
-              Key facts
-            </h2>
-            <dl className="divide-y divide-line border-y border-line text-sm">
-              {[
+        <aside className="flex flex-col gap-8 lg:col-span-4">
+          <SidePanel id="facts-h" title="Key facts">
+            <FactList
+              rows={[
                 ["Nationality", nationalityLabel(d.nationality)],
                 ["Born", d.dateOfBirth ? `${formatDate(d.dateOfBirth)} (age ${ageOn(d.dateOfBirth, nowIso)})` : null],
                 ["Car number", d.carNumber != null ? String(d.carNumber) : null],
                 ["Team", d.team?.name ?? null],
                 ["Championship", d.championship ?? null],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-2.5">
-                  <dt className="text-ink-3">{k}</dt>
-                  <dd className="text-right text-ink-1">{v ?? "—"}</dd>
-                </div>
-              ))}
-            </dl>
-            <ProvenanceNote className="mt-2" provenance={d.provenance} />
-          </section>
+              ]}
+            />
+            <ProvenanceNote className="mt-3" provenance={d.provenance} />
+          </SidePanel>
 
           {(d.wikipediaUrl || d.socials) && (
-            <section aria-labelledby="links-h">
-              <h2 id="links-h" className="type-eyebrow mb-3">
-                Biography & links
-              </h2>
-              <ul className="flex flex-col gap-2 text-sm">
+            <SidePanel id="links-h" title="Biography & links" tone="bg-sky">
+              <ul className="flex flex-col gap-2 text-sm font-semibold">
                 {d.wikipediaUrl && (
                   <li>
                     <a href={d.wikipediaUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-1 hover:underline">
@@ -258,15 +241,12 @@ async function DriverProfileView({ params }: { params: Params }) {
                   </li>
                 )}
               </ul>
-            </section>
+            </SidePanel>
           )}
 
-          <section aria-labelledby="upcoming-h">
-            <h2 id="upcoming-h" className="type-eyebrow mb-3">
-              Upcoming sessions
-            </h2>
+          <SidePanel id="upcoming-h" title="Upcoming sessions" tone="bg-grass">
             {nextSessions.length ? (
-              <ul className="divide-y divide-line border-y border-line text-sm">
+              <ul className="divide-y-2 divide-dashed divide-line text-sm">
                 {nextSessions.map(({ m, s }) => {
                   const t = formatDateTime(s.startsAt);
                   return (
@@ -284,7 +264,7 @@ async function DriverProfileView({ params }: { params: Params }) {
             ) : (
               <p className="text-sm text-ink-2">No upcoming sessions on the published calendar — the season is complete.</p>
             )}
-          </section>
+          </SidePanel>
         </aside>
       </div>
     </article>

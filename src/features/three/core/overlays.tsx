@@ -48,7 +48,7 @@ export function LoadingOverlay({ visible, progress, label = "Preparing studio" }
 /** Static card when WebGL is unavailable. */
 export function WebGLFallback({ title = "3D view unavailable", children, className }: { title?: string; children?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("flex h-full min-h-[18rem] w-full flex-col justify-end border border-line bg-surface-1 p-6", className)} role="note">
+    <div className={cn("flex h-full min-h-[18rem] w-full flex-col justify-end rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm p-6", className)} role="note">
       <div
         aria-hidden
         className="mb-auto h-24 w-full opacity-60"
@@ -58,7 +58,7 @@ export function WebGLFallback({ title = "3D view unavailable", children, classNa
         }}
       />
       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">WebGL not available</p>
-      <p className="mt-1 font-display text-xl font-bold uppercase italic text-ink-1">{title}</p>
+      <p className="mt-1 font-display text-xl font-bold uppercase text-ink-1">{title}</p>
       <p className="mt-2 max-w-prose text-sm text-ink-2">
         Your browser or device can&apos;t create a WebGL context, so the interactive 3D view is disabled. Try a recent
         desktop browser with hardware acceleration enabled.
@@ -71,7 +71,7 @@ export function WebGLFallback({ title = "3D view unavailable", children, classNa
 /** Skeleton shown by next/dynamic while three.js loads. */
 export function StudioSkeleton({ className, label = "Loading 3D experience" }: { className?: string; label?: string }) {
   return (
-    <div className={cn("relative grid aspect-[16/10] w-full place-items-center overflow-hidden border border-line bg-surface-1", className)} role="status">
+    <div className={cn("relative grid aspect-[16/10] w-full place-items-center overflow-hidden rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm", className)} role="status">
       <div aria-hidden className="absolute inset-0 animate-pulse bg-[radial-gradient(ellipse_at_center,var(--color-surface-2),transparent_70%)]" />
       <p className="relative font-mono text-[10px] uppercase tracking-[0.25em] text-ink-3">{label}</p>
     </div>

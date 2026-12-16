@@ -21,7 +21,7 @@ export async function EntityNews({ kind, slug, limit = 6, label }: { kind: "driv
   if (!items) return <EmptyState title="News unavailable" description="The news service could not be reached. Try again shortly." />;
   if (!items.length) return <EmptyState title="No recent coverage" description={`No articles linked to ${label} yet.`} />;
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
       {items.map((a) => (
         <li key={a.id} className="group relative flex gap-4 py-3">
           {a.imageUrl && (

@@ -20,6 +20,7 @@ import { DriverCard } from "@/features/motorsport/components/driver-card";
 import { EntityNews } from "@/features/motorsport/components/entity-news";
 import { FollowButton } from "@/features/motorsport/components/follow-button";
 import { RowsSkeleton } from "@/features/motorsport/components/page-header";
+import { DetailHero, HeroPill } from "@/features/motorsport/components/detail-hero";
 import { ResultsTable } from "@/features/motorsport/components/results-table";
 import { TeamCarSlot } from "@/features/motorsport/components/showcases";
 import { StandingsTable } from "@/features/motorsport/components/standings-table";
@@ -63,37 +64,29 @@ async function TeamProfileView({ params }: { params: Params }) {
 
   return (
     <article style={{ "--team": t.primaryColor } as CSSProperties}>
-      <header className="relative overflow-hidden border-b border-line bg-surface-1">
-        <span aria-hidden className="absolute inset-x-0 top-0 flex h-1.5">
-          <span className="flex-1" style={{ backgroundColor: t.primaryColor }} />
-          {t.secondaryColor && <span className="w-1/5" style={{ backgroundColor: t.secondaryColor }} />}
-        </span>
-        <div className="page-container flex flex-col gap-4 py-12">
-          <p className="type-eyebrow flex flex-wrap items-center gap-2">
+      <DetailHero
+        color={t.primaryColor}
+        labelledBy="team-h"
+        eyebrow={
+          <>
             {t.championship && <ChampionshipBadge code={t.championship} />}
-            {t.currentSeason && <span>{t.currentSeason} entry</span>}
+            {t.currentSeason && <HeroPill className="py-0.5 text-xs">{t.currentSeason} entry</HeroPill>}
             {t.provenance.isFixture && <FixtureBadge />}
-          </p>
-          <h1 className="type-hero text-ink-1">{t.name}</h1>
-          {t.fullName && <p className="text-ink-2">{t.fullName}</p>}
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="flex items-center gap-2 type-meta">
-              <span aria-hidden className="size-3" style={{ backgroundColor: t.primaryColor }} />
-              {t.primaryColor}
-              {t.secondaryColor && (
-                <>
-                  <span aria-hidden className="ml-2 size-3" style={{ backgroundColor: t.secondaryColor }} />
-                  {t.secondaryColor}
-                </>
-              )}
-            </span>
-            <FollowButton entityKind="TEAM" entityId={t.slug} label={t.name} />
-          </div>
-          <ProvenanceNote provenance={t.provenance} />
-        </div>
-      </header>
+          </>
+        }
+        script={t.fullName && t.fullName !== t.name ? t.fullName : undefined}
+        title={t.name}
+      >
+        <HeroPill>
+          <span aria-hidden className="size-4 rounded-full border-2 border-line-strong" style={{ backgroundColor: t.primaryColor }} />
+          {t.secondaryColor && <span aria-hidden className="-ml-2.5 size-4 rounded-full border-2 border-line-strong" style={{ backgroundColor: t.secondaryColor }} />}
+          <span className="font-mono text-xs">{t.primaryColor}{t.secondaryColor ? ` · ${t.secondaryColor}` : ""}</span>
+        </HeroPill>
+        <FollowButton entityKind="TEAM" entityId={t.slug} label={t.name} />
+        <ProvenanceNote provenance={t.provenance} />
+      </DetailHero>
 
-      <div className="page-container grid gap-12 py-10 lg:grid-cols-12">
+      <div className="page-container grid gap-12 py-12 lg:grid-cols-12">
         <div className="flex flex-col gap-12 lg:col-span-8">
           <section aria-labelledby="lineup-h">
             <SectionHeader eyebrow={t.currentSeason ? `${t.currentSeason} season` : "Line-up"} title={<span id="lineup-h">Drivers</span>} />
@@ -134,9 +127,9 @@ async function TeamProfileView({ params }: { params: Params }) {
           </section>
         </div>
 
-        <aside className="flex flex-col gap-10 lg:col-span-4">
+        <aside className="flex flex-col gap-8 lg:col-span-4">
           <section aria-labelledby="standings-h">
-            <h2 id="standings-h" className="type-eyebrow mb-3">
+            <h2 id="standings-h" className="mb-3 font-display text-xl uppercase text-ink-1">
               {t.championship} {t.currentSeason} constructors
             </h2>
             {standings ? (
@@ -149,7 +142,7 @@ async function TeamProfileView({ params }: { params: Params }) {
           </section>
 
           <section aria-labelledby="history-h">
-            <h2 id="history-h" className="type-eyebrow mb-3">
+            <h2 id="history-h" className="mb-3 font-display text-xl uppercase text-ink-1">
               History by season
             </h2>
             <Table caption="Team history by season" captionHidden dense>
@@ -176,7 +169,7 @@ async function TeamProfileView({ params }: { params: Params }) {
               Seasons listed are those in which a synced driver raced for this entrant. Positions from Jolpica constructors&apos; standings.
             </p>
             {isF1 && (
-              <Link href={`/championships/F1`} className="type-meta mt-3 inline-block hover:text-ink-1">
+              <Link href={`/championships/F1`} className="pill mt-3 inline-flex border-2 border-line-strong bg-sun px-4 py-1.5 text-sm font-bold text-[#101421] shadow-sticker-sm hover:bg-sun-soft">
                 Full F1 standings →
               </Link>
             )}

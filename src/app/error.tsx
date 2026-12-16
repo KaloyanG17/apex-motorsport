@@ -15,7 +15,7 @@ export default function RootError({ error, retry }: { error: unknown; retry: () 
   return (
     <main id="main" className="flex flex-1 items-center">
       <div className="page-container py-24">
-        <Link href="/" className="font-display text-2xl font-black tracking-tight text-ink-1 uppercase italic">
+        <Link href="/" className="font-display text-2xl font-black tracking-tight text-ink-1 uppercase">
           Apex
         </Link>
         <div className="mt-10 max-w-xl border-l-2 border-warn pl-6">
@@ -33,7 +33,7 @@ export default function RootError({ error, retry }: { error: unknown; retry: () 
             >
               Try again
             </button>
-            <Link href="/" className="inline-flex h-10 items-center border border-line-strong px-4 font-display text-sm font-semibold tracking-wide text-ink-1 uppercase hover:bg-surface-2">
+            <Link href="/" className="inline-flex h-10 items-center rounded-full border-2 border-line-strong bg-white px-5 shadow-sticker-sm font-display text-sm tracking-wide text-ink-1 uppercase hover:bg-surface-2">
               Home
             </Link>
           </div>

@@ -67,8 +67,8 @@ async function ChampionshipView({ params, searchParams }: { params: Params; sear
       </PageHeader>
       <SeriesNav basePath="/championships" pathFor={(c) => `/championships/${c}`} championship={code} seasons={seasons} season={season} />
       {meetings.length > 0 && (
-        <div className="mt-4 h-1 bg-surface-3" role="progressbar" aria-label="Season progress" aria-valuemin={0} aria-valuemax={meetings.length} aria-valuenow={done}>
-          <div className="h-full bg-accent" style={{ width: `${(done / meetings.length) * 100}%` }} />
+        <div className="mt-4 h-3 overflow-hidden rounded-full border-2 border-line-strong bg-surface-1" role="progressbar" aria-label="Season progress" aria-valuemin={0} aria-valuemax={meetings.length} aria-valuenow={done}>
+          <div className="h-full rounded-full bg-accent" style={{ width: `${(done / meetings.length) * 100}%` }} />
         </div>
       )}
       <div className="mt-10 grid gap-12 xl:grid-cols-12">
@@ -86,7 +86,7 @@ async function ChampionshipView({ params, searchParams }: { params: Params; sear
           eyebrow="Calendar"
           title={<span id="calendar-h">Rounds</span>}
           action={
-            <Link href={`/races?c=${code}&season=${season}`} className="type-meta hover:text-ink-1">
+            <Link href={`/races?c=${code}&season=${season}`} className="pill inline-flex border-2 border-line-strong bg-sun px-4 py-1.5 text-sm font-bold text-[#101421] shadow-sticker-sm hover:bg-sun-soft">
               Full calendar →
             </Link>
           }

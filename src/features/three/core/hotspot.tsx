@@ -78,7 +78,7 @@ export function Hotspot({ id: idProp, index, position, label, description, norma
         >
           <span aria-hidden className={cn("absolute inset-0 rounded-full", !active && "motion-safe:animate-ping bg-white/10")} />
           <span className="relative">{index}</span>
-          <span className="pointer-events-none absolute left-full ml-2 hidden whitespace-nowrap border border-line bg-surface-1/95 px-2 py-0.5 font-sans text-[11px] text-ink-1 group-hover:block group-focus-visible:block">
+          <span className="pointer-events-none absolute left-full ml-2 hidden whitespace-nowrap rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm/95 px-2 py-0.5 font-sans text-[11px] text-ink-1 group-hover:block group-focus-visible:block">
             {label}
           </span>
         </button>
@@ -110,7 +110,7 @@ export function HotspotPanel() {
       aria-live="polite"
       aria-label="Component details"
       className={cn(
-        "pointer-events-auto absolute right-3 bottom-16 z-20 w-[min(22rem,calc(100%-1.5rem))] border border-line bg-surface-1/95 backdrop-blur-md",
+        "pointer-events-auto absolute right-3 bottom-16 z-20 w-[min(22rem,calc(100%-1.5rem))] rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm/95 backdrop-blur-md",
         "transition-[opacity,transform] duration-300 ease-apex",
         active ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
@@ -120,7 +120,7 @@ export function HotspotPanel() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">Component {String(active.index).padStart(2, "0")}</p>
-              <h3 className="mt-1 font-display text-lg font-bold uppercase italic leading-tight text-ink-1">{active.label}</h3>
+              <h3 className="mt-1 font-display text-lg font-bold uppercase leading-tight text-ink-1">{active.label}</h3>
             </div>
             <button
               ref={closeRef}

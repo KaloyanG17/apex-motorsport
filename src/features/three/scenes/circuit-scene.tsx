@@ -125,7 +125,7 @@ export function CircuitScene({ layout, cars, showSectors: initialSectors = true,
       overlay={
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2 bg-gradient-to-b from-surface-0/90 to-transparent p-3 pb-8 md:p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="font-display text-lg font-bold uppercase italic text-ink-1 md:text-xl">{layout.name}</p>
+            <p className="font-display text-lg font-bold uppercase text-ink-1 md:text-xl">{layout.name}</p>
             <p className="border border-warn/40 bg-surface-0/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-warn">
               {layout.authenticity === "OFFICIAL" ? "Official layout" : "Representative layout"} · {layout.source}
             </p>

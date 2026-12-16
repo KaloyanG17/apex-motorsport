@@ -8,7 +8,7 @@ export default function RootLoading() {
         <span className="flex-1 animate-pulse bg-f3 [animation-delay:300ms]" />
       </div>
       <div className="page-container flex h-14 items-center border-b border-line">
-        <span className="font-display text-[26px] leading-none font-black tracking-[-0.04em] text-ink-1/30 uppercase italic">Apex</span>
+        <span className="font-display text-[26px] leading-none font-black tracking-[-0.04em] text-ink-1/30 uppercase">Apex</span>
       </div>
       <div className="page-container space-y-6 py-10">
         <div className="aspect-[16/7] w-full animate-pulse bg-surface-2" />

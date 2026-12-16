@@ -64,7 +64,7 @@ export function PreferencesForm({ initial }: { initial: PreferencesView }) {
     <form onSubmit={onSubmit} className="flex flex-col gap-8" aria-busy={pending}>
       <FormError message={error} />
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2">Championships</legend>
+        <legend className="mb-3 font-display text-lg uppercase text-ink-1">Championships</legend>
         <p className="-mt-1 text-xs text-ink-3">Your default scope. Leave all unchecked to see everything.</p>
         <div className="flex flex-wrap gap-2">
           {CHAMPIONSHIPS.map((code) => {
@@ -87,9 +87,9 @@ export function PreferencesForm({ initial }: { initial: PreferencesView }) {
       </fieldset>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2">Notifications</legend>
+        <legend className="mb-3 font-display text-lg uppercase text-ink-1">Notifications</legend>
         <p className="-mt-1 text-xs text-ink-3">Saved to your account. Notification delivery is not switched on yet — nothing will be sent until it is.</p>
-        <div className="divide-y divide-line border-y border-line">
+        <div className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
           {NOTIFY.map(({ key, label }) => (
             <label key={key} className="flex cursor-pointer items-center gap-3 py-3 text-sm text-ink-1">
               <input

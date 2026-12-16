@@ -48,7 +48,7 @@ export function Picker({
                   {it.meta && <span className="font-mono text-[11px] text-ink-3 tabular">{it.meta}</span>}
                   {it.fixture && <span className="font-mono text-[9px] uppercase text-fixture">fixture</span>}
                 </span>
-                <span className="block truncate font-display text-sm font-bold uppercase italic leading-tight text-ink-1">{it.title}</span>
+                <span className="block truncate font-display text-sm font-bold uppercase leading-tight text-ink-1">{it.title}</span>
                 {it.subtitle && <span className="block truncate text-[11px] text-ink-3">{it.subtitle}</span>}
               </span>
               {(isA || isB) && (

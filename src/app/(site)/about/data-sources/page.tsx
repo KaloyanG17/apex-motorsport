@@ -55,11 +55,11 @@ export default function DataSourcesPage() {
 
       <section className="mt-14" aria-labelledby="providers">
         <SectionHeader eyebrow="Providers" title={<span id="providers">Motorsport data</span>} />
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
           {PROVIDERS.map((p) => (
             <li key={p.slug} className="grid gap-3 py-6 md:grid-cols-12 md:gap-6">
               <div className="md:col-span-4">
-                <p className="font-display text-xl font-bold text-ink-1 uppercase italic stretch-condensed">
+                <p className="font-display text-xl font-bold text-ink-1 uppercase">
                   {p.href.startsWith("http") ? (
                     <a href={p.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
                       {p.name} ↗
@@ -206,7 +206,7 @@ async function SyncStatus() {
   }
   if (!rows.length) return <EmptyState title="No syncs recorded yet" description="Sync jobs record their last run here once the worker has run." />;
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
       {rows.map((r) => (
         <li key={`${r.provider}:${r.job}`} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 text-sm">
           <span className="type-data text-ink-1">

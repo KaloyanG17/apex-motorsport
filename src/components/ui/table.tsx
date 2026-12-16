@@ -30,7 +30,7 @@ export function Table({
   return (
     <div
       className={cn(
-        "relative w-full overflow-x-auto rounded-sm border border-line bg-surface-1",
+        "sticker relative w-full overflow-x-auto",
         stickyHeader && "overflow-y-auto",
         className,
       )}
@@ -57,7 +57,7 @@ export function TableHead({ className, children }: { className?: string; childre
   return (
     <thead
       className={cn(
-        "bg-surface-2",
+        "border-b-2 border-line-strong bg-sun-soft",
         "[[data-sticky]_&]:sticky [[data-sticky]_&]:top-0 [[data-sticky]_&]:z-[1]",
         className,
       )}
@@ -84,9 +84,9 @@ export function Tr({
   return (
     <tr
       className={cn(
-        "border-b border-line transition-colors duration-[var(--dur-1)]",
+        "border-b border-dashed border-line transition-colors duration-[var(--dur-1)]",
         interactive && "hover:bg-surface-2",
-        highlight && "bg-accent/[0.06] shadow-[inset_2px_0_0_0_var(--color-accent)]",
+        highlight && "bg-sun-soft/50 shadow-[inset_4px_0_0_0_var(--color-accent)]",
         className,
       )}
       aria-current={highlight ? "true" : undefined}
@@ -115,13 +115,13 @@ export function Th({
   /** current sort direction for this column; renders aria-sort + glyph */
   sort?: "ascending" | "descending" | "none";
 }) {
-  if (bar) return <th aria-hidden className="w-[3px] p-0" />;
+  if (bar) return <th aria-hidden className="w-[14px] p-0 pl-2" />;
   return (
     <th
       scope={scope}
       aria-sort={sort}
       className={cn(
-        "h-9 whitespace-nowrap px-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-3",
+        "h-10 whitespace-nowrap px-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink-1",
         "[[data-dense]_&]:h-8",
         alignCls[align ?? (numeric ? "right" : "left")],
         className,
@@ -158,7 +158,7 @@ export function Td({
       className={cn(
         "h-11 px-3 align-middle text-ink-1 [[data-dense]_&]:h-9",
         numeric && "type-data whitespace-nowrap",
-        position && "w-12 font-display text-base font-bold italic tabular [font-variation-settings:'wdth'_75]",
+        position && "w-12 font-poster text-lg tabular",
         muted && "text-ink-2",
         alignCls[align ?? (numeric ? "right" : position ? "center" : "left")],
         className,
@@ -171,9 +171,9 @@ export function Td({
 /** Narrow team-colour bar cell — first column of a timing row. */
 export function TeamBarCell({ color, label }: { color: string | null | undefined; label?: string }) {
   return (
-    <td className="w-[3px] p-0" aria-hidden={label ? undefined : true}>
+    <td className="w-[14px] p-0 pl-2" aria-hidden={label ? undefined : true}>
       <span
-        className="block h-11 w-[3px] [[data-dense]_&]:h-9"
+        className="block h-7 w-[6px] rounded-full [[data-dense]_&]:h-6"
         style={{ backgroundColor: color ?? "var(--color-line-strong)" } as CSSProperties}
       />
       {label && <span className="sr-only">{label}</span>}

@@ -76,7 +76,7 @@ async function CircuitsContent({ searchParams }: { searchParams: SearchParams })
         )}
       </section>
       <aside aria-label="Circuits">
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Circuits · {entries.length}</p>
+        <p className="mb-2 -rotate-2 font-script text-2xl font-bold normal-case tracking-normal text-accent">Circuits · {entries.length}</p>
         <ul className="grid max-h-[70vh] gap-px overflow-y-auto border border-line bg-line">
           {entries.map((e) => {
             const active = e.slug === selected;
@@ -90,7 +90,7 @@ async function CircuitsContent({ searchParams }: { searchParams: SearchParams })
                     active ? "bg-surface-3 shadow-[inset_2px_0_0_var(--color-accent)]" : "hover:bg-surface-2",
                   )}
                 >
-                  <span className="truncate font-display text-sm font-bold uppercase italic text-ink-1">{e.name}</span>
+                  <span className="truncate font-display text-sm font-bold uppercase text-ink-1">{e.name}</span>
                   <span className={cn("shrink-0 font-mono text-[10px] uppercase", e.stored ? "text-ok" : "text-ink-3")}>{e.stored ? "Stored" : (e.detail ?? "")}</span>
                 </Link>
               </li>

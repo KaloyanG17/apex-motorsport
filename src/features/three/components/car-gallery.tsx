@@ -60,7 +60,7 @@ export function CarGallery({ teams, specs, championship, initialTeam, initialCom
       </section>
       <section aria-label="Choose a team" className="grid gap-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+          <p className="-rotate-2 font-script text-2xl font-bold normal-case tracking-normal text-accent">
             {comparing ? "Pick livery B" : "Pick a team"} · {teams.length}
           </p>
           {teams.length > 1 && (

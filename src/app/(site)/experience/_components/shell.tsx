@@ -21,14 +21,14 @@ export function parseSeason(v: string | null): number | undefined {
 
 export function ExperienceHeader({ eyebrow, title, intro, back = true }: { eyebrow: string; title: string; intro: ReactNode; back?: boolean }) {
   return (
-    <header className="mb-6 border-b border-line pb-5">
+    <header className="mb-8">
       {back && (
-        <Link href="/experience" className="mb-3 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-ink-3 hover:text-ink-1">
+        <Link href="/experience" className="mb-4 inline-flex items-center gap-1 rounded-full border-2 border-line-strong bg-surface-1 px-3 py-1 text-xs font-bold text-ink-1 shadow-sticker-sm hover:bg-sun-soft">
           <ChevronLeft className="h-3 w-3" aria-hidden /> 3D Experience
         </Link>
       )}
-      <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">{eyebrow}</p>
-      <h1 className="mt-1 font-display text-3xl font-bold uppercase italic leading-none tracking-tight text-ink-1 md:text-5xl">{title}</h1>
+      <p className="-rotate-2 self-start font-script text-2xl font-bold text-accent md:text-3xl">{eyebrow}</p>
+      <h1 className="type-hero mt-1 text-ink-1 [text-shadow:-3px_3px_0_var(--color-sun)]">{title}</h1>
       <div className="mt-3 max-w-2xl text-sm text-ink-2">{intro}</div>
     </header>
   );
@@ -36,8 +36,8 @@ export function ExperienceHeader({ eyebrow, title, intro, back = true }: { eyebr
 
 const chip = (active: boolean) =>
   cn(
-    "inline-flex h-8 items-center px-3 font-mono text-[11px] uppercase tracking-wider transition-colors",
-    active ? "bg-surface-3 text-ink-1 shadow-[inset_0_-2px_0_var(--color-accent)]" : "text-ink-2 hover:bg-surface-2 hover:text-ink-1",
+    "inline-flex h-8 shrink-0 items-center rounded-full border-2 border-line-strong px-3.5 text-xs font-bold transition-colors",
+    active ? "bg-[#101421] text-white" : "bg-surface-1 text-ink-1 hover:bg-sun-soft",
   );
 
 /** Championship + season filter as plain links (shareable URLs, no client JS). */
@@ -55,7 +55,7 @@ export function ChampionshipSeasonFilter({
   const href = (c: ChampionshipCode, s?: number) => `${basePath}?c=${c}${s ? `&season=${s}` : ""}`;
   return (
     <nav aria-label="Filter" className="mb-5 flex flex-wrap items-center gap-3">
-      <div className="flex border border-line" role="list" aria-label="Championship">
+      <div className="flex gap-1.5" role="list" aria-label="Championship">
         {CHAMPIONSHIPS.map((c) => (
           <Link key={c} role="listitem" href={href(c)} aria-current={c === championship ? "page" : undefined} className={chip(c === championship)}>
             {c}
@@ -63,7 +63,7 @@ export function ChampionshipSeasonFilter({
         ))}
       </div>
       {seasons.length > 0 && (
-        <div className="flex max-w-full overflow-x-auto border border-line [scrollbar-width:none]" role="list" aria-label="Season">
+        <div className="flex max-w-full gap-1.5 overflow-x-auto py-0.5 [scrollbar-width:none]" role="list" aria-label="Season">
           {seasons.slice(0, 8).map((s) => (
             <Link key={s} role="listitem" href={href(championship, s)} aria-current={s === season ? "page" : undefined} className={chip(s === season)}>
               {s}

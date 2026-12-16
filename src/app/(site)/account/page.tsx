@@ -37,13 +37,13 @@ async function AccountContent() {
 
   return (
     <>
-      <header className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-line-strong pb-6">
-        <div className="border-l-2 border-accent pl-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Account</p>
-          <h1 className="mt-1 font-display text-4xl font-bold uppercase italic leading-none tracking-tight text-ink-1 md:text-5xl">
+      <header className="relative mb-12 flex flex-wrap items-end justify-between gap-6 overflow-hidden rounded-[32px] border-[2.5px] border-line-strong bg-[linear-gradient(180deg,#9fdcff_0%,#d6f1ff_60%,#fff6e5_100%)] px-6 py-8 text-[#101421] shadow-[var(--shadow-sticker-lg)] md:px-10">
+        <div>
+          <p className="-rotate-2 font-script text-2xl font-bold normal-case tracking-normal text-accent">Account</p>
+          <h1 className="type-hero mt-1 text-[#101421] [text-shadow:-3px_3px_0_#fff]">
             {user.displayName || "Your Apex"}
           </h1>
-          <p className="mt-2 font-mono text-xs text-ink-2">{user.email}</p>
+          <p className="mt-3 inline-flex rounded-full border-2 border-line-strong bg-white px-3 py-1 font-mono text-xs text-[#101421]">{user.email}</p>
         </div>
         <SignOutButton />
       </header>
@@ -65,7 +65,7 @@ async function AccountContent() {
 }
 
 function Count({ n }: { n: number }) {
-  return <span className="ml-2 font-mono text-sm font-normal not-italic text-ink-3 tabular-nums">{n}</span>;
+  return <span className="ml-2 font-mono text-sm font-normal text-ink-3 tabular-nums">{n}</span>;
 }
 
 function FeedsSection({ feeds }: { feeds: FeedView[] }) {
@@ -91,7 +91,7 @@ function FeedsSection({ feeds }: { feeds: FeedView[] }) {
           }
         />
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
           {feeds.map((f) => (
             <li key={f.id} className="flex items-center gap-4 py-3">
               <Link href={feedHref(f.filter)} className="group min-w-0 flex-1">
@@ -156,7 +156,7 @@ function FollowsSection({ follows }: { follows: FollowView[] }) {
           }
         />
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
           {follows.map((f) => {
             const href = followHref(f);
             const label = f.entity?.label ?? "No longer available";
@@ -205,7 +205,7 @@ function BookmarksSection({ bookmarks }: { bookmarks: BookmarkView[] }) {
       {bookmarks.length === 0 ? (
         <EmptyState title="No bookmarks" description="Bookmark stories from the news feed to read them later." />
       ) : (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
           {bookmarks.map((b) => (
             <li key={b.articleId} className="flex items-start gap-4 py-3">
               <div className="min-w-0 flex-1">
@@ -240,7 +240,7 @@ function BookmarksSection({ bookmarks }: { bookmarks: BookmarkView[] }) {
 function AccountSkeleton() {
   return (
     <div aria-busy aria-label="Loading account">
-      <div className="mb-12 border-b border-line-strong pb-6">
+      <div className="mb-12 rounded-[32px] border-[2.5px] border-line-strong bg-surface-1 p-8">
         <Skeleton className="h-3 w-20" />
         <Skeleton className="mt-3 h-10 w-72" />
         <Skeleton className="mt-3 h-3 w-48" />

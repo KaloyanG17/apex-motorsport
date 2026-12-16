@@ -15,7 +15,7 @@ export function Field({
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2">
+      <label htmlFor={id} className="font-display text-lg uppercase text-ink-1">
         {label}
       </label>
       <input id={id} aria-invalid={error ? true : undefined} aria-describedby={describedBy} className={inputClass} {...props} />

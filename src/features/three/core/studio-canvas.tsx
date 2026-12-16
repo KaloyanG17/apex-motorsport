@@ -223,7 +223,7 @@ function StudioToolbar({ reduced, hidePresets, extra, canAutoRotate }: { reduced
       <div
         role="toolbar"
         aria-label="View controls"
-        className="pointer-events-auto flex max-w-full items-center gap-px overflow-x-auto border border-line bg-surface-1/90 backdrop-blur-md [scrollbar-width:none]"
+        className="pointer-events-auto flex max-w-full items-center gap-px overflow-x-auto rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm/90 backdrop-blur-md [scrollbar-width:none]"
       >
         {!hidePresets &&
           presets.map((p) => (

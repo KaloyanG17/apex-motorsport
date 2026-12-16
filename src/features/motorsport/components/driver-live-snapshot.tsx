@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { LiveDot, StatBlock, StatGrid } from "@/components/ui";
 import { formatLap } from "../lib/format";
@@ -14,6 +15,8 @@ type Snapshot = {
 
 /** Latest/live session row for a driver from the Live feature (request-time; render inside <Suspense>). */
 export async function DriverLiveSnapshot({ slug }: { slug: string }) {
+  // live state depends on the current time: render at request time (parent is a Suspense boundary)
+  await connection();
   let snap: Snapshot | null = null;
   try {
     const live = await import("@/features/live/server");

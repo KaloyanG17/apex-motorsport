@@ -56,7 +56,7 @@ async function ChampionshipCard({ code, nowIso }: { code: ChampionshipCode; nowI
   const done = meetings.filter((m) => weekendPhase(m, new Date(nowIso)) === "COMPLETED").length;
   const fixture = meetings.some((m) => m.provenance.isFixture);
   return (
-    <article className="group relative flex flex-col gap-5 border border-line bg-surface-1 p-5 hover:border-line-strong">
+    <article className="sticker sticker-hover group relative flex flex-col gap-5 p-5">
       <div className="flex items-center justify-between gap-2">
         <ChampionshipBadge code={code} />
         {fixture && <FixtureBadge className="relative z-10" />}
@@ -74,13 +74,13 @@ async function ChampionshipCard({ code, nowIso }: { code: ChampionshipCode; nowI
           {meetings.length ? `${done} / ${meetings.length} rounds completed` : "No calendar synced"}
         </p>
         {meetings.length > 0 && (
-          <div className="mt-1.5 h-1 bg-surface-3" aria-hidden>
-            <div className="h-full bg-accent" style={{ width: `${(done / meetings.length) * 100}%` }} />
+          <div className="mt-1.5 h-3 overflow-hidden rounded-full border-2 border-line-strong bg-surface-2" aria-hidden>
+            <div className="h-full rounded-full bg-accent" style={{ width: `${(done / meetings.length) * 100}%` }} />
           </div>
         )}
       </div>
       {drivers && teams ? (
-        <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-line pt-4 text-sm">
+        <dl className="mt-auto grid grid-cols-2 gap-4 border-t-2 border-dashed border-line pt-4 text-sm">
           <div>
             <dt className="type-eyebrow">Drivers&apos; leader</dt>
             <dd className="mt-1 font-semibold text-ink-1">
@@ -95,7 +95,7 @@ async function ChampionshipCard({ code, nowIso }: { code: ChampionshipCode; nowI
           </div>
         </dl>
       ) : (
-        <p className="mt-auto border-t border-line pt-4 text-sm text-ink-2">
+        <p className="mt-auto border-t-2 border-dashed border-line pt-4 text-sm text-ink-2">
           {code === "F1" ? "Standings not synced for this season." : `No licensed ${code} results feed configured — standings unavailable.`}
         </p>
       )}

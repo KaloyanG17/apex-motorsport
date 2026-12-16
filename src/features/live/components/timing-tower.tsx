@@ -31,11 +31,11 @@ export function TimingTower({
   const i = state.insights;
   const raceLike = i?.isRaceLike ?? true;
   return (
-    <div className="overflow-x-auto border border-line bg-surface-1">
+    <div className="overflow-x-auto rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm">
       <table className="w-full min-w-[760px] border-collapse font-mono text-[13px] tabular">
         <caption className="sr-only">Timing for {state.sessionName}</caption>
         <thead>
-          <tr className="border-b border-line text-left text-[10px] uppercase tracking-[0.15em] text-ink-3">
+          <tr className="border-b-2 border-line-strong bg-sun-soft text-left text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-[#101421]">
             <th scope="col" className="w-10 py-2 pl-3 pr-1 text-right">Pos</th>
             <th scope="col" className="py-2 pl-3">Driver</th>
             <th scope="col" className="py-2 text-right">{raceLike ? "Gap" : "Gap (best)"}</th>

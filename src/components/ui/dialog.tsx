@@ -208,7 +208,7 @@ function Overlay({
                 <div className={cn("min-w-0", hideTitle && "sr-only")}>
                   <h2
                     id={titleId}
-                    className="font-display text-xl font-extrabold uppercase italic leading-tight [font-variation-settings:'wdth'_80]"
+                    className="font-display text-xl font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_80]"
                   >
                     {title}
                   </h2>

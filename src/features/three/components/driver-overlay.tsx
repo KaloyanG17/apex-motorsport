@@ -28,7 +28,7 @@ export function DriverOverlay({ driver, stats, className }: { driver: DriverSumm
             <span className="border border-fixture/50 bg-fixture/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fixture">Dev fixture</span>
           )}
         </div>
-        <p className="mt-1 truncate font-display text-xl leading-tight font-bold uppercase italic text-ink-1 md:text-2xl">
+        <p className="mt-1 truncate font-display text-xl leading-tight font-bold uppercase text-ink-1 md:text-2xl">
           <span className="font-semibold text-ink-2">{driver.firstName} </span>
           {driver.lastName}
         </p>
@@ -69,7 +69,7 @@ export function TeamOverlay({ team, championship, seasonYear, className }: { tea
           {championship}
           {seasonYear ? ` · ${seasonYear}` : ""}
         </p>
-        <p className="font-display text-xl font-bold uppercase italic leading-tight text-ink-1 md:text-2xl">{team.name}</p>
+        <p className="font-display text-xl font-bold uppercase leading-tight text-ink-1 md:text-2xl">{team.name}</p>
       </div>
     </div>
   );

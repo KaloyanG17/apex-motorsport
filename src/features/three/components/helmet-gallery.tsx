@@ -72,7 +72,7 @@ export function HelmetGallery({ drivers, specs, stats, initialDriver, initialCom
 
       <aside aria-label="Choose a driver" className="grid content-start gap-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+          <p className="-rotate-2 font-script text-2xl font-bold normal-case tracking-normal text-accent">
             {comparing ? "Pick driver B" : "Pick a driver"} · {drivers.length}
           </p>
           {drivers.length > 1 && (

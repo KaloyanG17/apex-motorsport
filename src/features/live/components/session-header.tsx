@@ -1,3 +1,4 @@
+import { ChampionshipBadge } from "@/components/ui";
 import { LiveDot } from "@/components/ui/live-dot";
 import { cn } from "@/lib/utils";
 import { formatUtc } from "../lib/format";
@@ -16,7 +17,7 @@ export function ModeBadge({ state, connection }: { state: LiveSessionView; conne
   }
   if (state.mode === "HISTORICAL") {
     return (
-      <span className="inline-flex flex-wrap items-center gap-x-2 border border-line-strong bg-surface-2 px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-2">
+      <span className="inline-flex flex-wrap items-center gap-x-2 rounded-full border-2 border-line-strong bg-sun-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#101421]">
         <span className="font-bold text-ink-1">Historical</span>
         <span>— {state.sessionName}</span>
         <span className="normal-case tracking-normal text-ink-3">· last updated {formatUtc(state.provenance.updatedAt)}</span>
@@ -24,7 +25,7 @@ export function ModeBadge({ state, connection }: { state: LiveSessionView; conne
     );
   }
   return (
-    <span className="inline-flex items-center border border-line px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-3">
+    <span className="inline-flex items-center rounded-full border-2 border-line-strong bg-surface-1 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-ink-2">
       No data
     </span>
   );
@@ -43,21 +44,21 @@ const TRACK_TONE: Record<string, string> = {
 export function SessionHeader({ state, connection }: { state: LiveSessionView; connection: Connection }) {
   const i = state.insights;
   return (
-    <header className="border-b border-line pb-5">
+    <header className="sticker p-5 md:p-6">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex h-5 items-center bg-f1 px-1.5 font-display text-[11px] font-bold italic tracking-wider text-white">F1</span>
+        <ChampionshipBadge code="F1" />
         <ModeBadge state={state} connection={connection} />
         {i?.trackStatus && state.mode === "LIVE" && (
-          <span className={cn("border px-2 py-1 font-mono text-[11px] uppercase tracking-wider", TRACK_TONE[i.trackStatus] ?? "text-ink-2 border-line")}>
+          <span className={cn("rounded-full border-2 px-3 py-1 text-[11px] font-bold uppercase tracking-wide", TRACK_TONE[i.trackStatus] ?? "text-ink-2 border-line")}>
             {i.trackStatus}
           </span>
         )}
       </div>
-      <h1 className="mt-3 font-display text-3xl font-bold uppercase italic leading-none tracking-tight text-ink-1 md:text-5xl">
+      <h1 className="mt-3 font-display text-3xl uppercase leading-none text-ink-1 md:text-5xl">
         {state.meetingName || "Live timing"}
       </h1>
       <div className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2 font-mono text-sm text-ink-2">
-        <span className="font-display text-lg font-semibold uppercase not-italic text-ink-1">{state.sessionName}</span>
+        <span className="font-display text-lg font-semibold uppercase text-ink-1">{state.sessionName}</span>
         {state.status && (
           <span>
             <span className="text-ink-3">Status </span>

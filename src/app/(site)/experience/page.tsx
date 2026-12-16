@@ -53,32 +53,32 @@ export default function ExperiencePage() {
           </>
         }
       />
-      <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+      <ul className="tilt-grid grid gap-6 sm:grid-cols-2">
         {EXPERIENCES.map((e) => (
-          <li key={e.href} className="bg-surface-0">
+          <li key={e.href} className="sticker sticker-hover overflow-hidden">
             <Link
               href={e.href}
-              className="group relative flex h-full min-h-56 flex-col justify-between gap-6 overflow-hidden p-6 transition-colors duration-200 ease-apex hover:bg-surface-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent md:p-8"
+              className="group relative flex h-full min-h-56 flex-col justify-between gap-6 overflow-hidden p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent md:p-8"
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute -right-6 -bottom-10 font-display text-[9rem] leading-none font-black italic text-surface-2 transition-colors duration-300 group-hover:text-surface-3"
+                className="pointer-events-none absolute -right-6 -bottom-10 font-poster text-[9rem] leading-none text-sun-soft transition-colors duration-300 group-hover:text-sun"
               >
                 {e.index}
               </span>
               <div className="relative flex items-start justify-between gap-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">{e.note}</p>
+                <p className="-rotate-2 font-script text-2xl font-bold normal-case tracking-normal text-accent">{e.note}</p>
                 <ArrowUpRight className="h-5 w-5 text-ink-3 transition-transform duration-200 ease-apex group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" aria-hidden />
               </div>
               <div className="relative">
-                <h2 className="font-display text-2xl font-bold uppercase italic text-ink-1 md:text-3xl">{e.title}</h2>
+                <h2 className="font-display text-2xl uppercase text-ink-1 md:text-3xl">{e.title}</h2>
                 <p className="mt-2 max-w-md text-sm text-ink-2">{e.body}</p>
               </div>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="mt-4 font-mono text-[11px] text-ink-3">
+      <p className="mt-6 text-xs font-semibold text-ink-3">
         Needs a WebGL-capable browser. 3D views pause when off screen and respect reduced-motion settings.
       </p>
     </PageFrame>

@@ -91,8 +91,8 @@ export function TabList({
       onKeyDown={onKeyDown}
       data-size={size}
       className={cn(
-        "relative flex items-stretch gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]",
-        size === "sm" ? "h-9" : "h-11",
+        "relative flex items-center gap-2 overflow-x-auto px-1 pt-1 pb-2 [scrollbar-width:none]",
+        size === "sm" ? "text-xs" : "text-sm",
         className,
       )}
     >
@@ -128,21 +128,21 @@ export function Tab({
       disabled={disabled}
       onClick={() => setValue(value)}
       className={cn(
-        "relative flex shrink-0 items-center gap-2 px-3 font-display text-sm font-semibold uppercase tracking-[0.06em] [font-variation-settings:'wdth'_85]",
+        "relative isolate flex shrink-0 items-center gap-2 rounded-full border-2 border-line-strong px-4 py-1.5 font-bold shadow-sticker-sm",
         "transition-colors duration-[var(--dur-1)] ease-apex focus-visible:-outline-offset-2",
         "disabled:cursor-not-allowed disabled:opacity-40",
-        selected ? "text-ink-1" : "text-ink-3 hover:text-ink-1",
+        selected ? "text-white" : "bg-surface-1 text-ink-1 hover:bg-sun-soft",
         className,
       )}
     >
       {children}
-      {count != null && <span className="font-mono text-[10px] font-normal tabular text-ink-3">{count}</span>}
+      {count != null && <span className={cn("rounded-full px-1.5 text-[11px] tabular", selected ? "bg-white/20" : "bg-surface-2")}>{count}</span>}
       {selected && (
         <motion.span
           aria-hidden
           layoutId={reduce ? undefined : `${baseId}-indicator`}
           transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-          className="absolute inset-x-0 -bottom-px h-0.5 bg-accent"
+          className="absolute inset-[-2px] -z-10 rounded-full border-2 border-line-strong bg-[#101421]"
         />
       )}
     </button>

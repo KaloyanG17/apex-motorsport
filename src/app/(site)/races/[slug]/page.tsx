@@ -24,6 +24,7 @@ import { NoResultsFeed } from "@/features/motorsport/components/unavailable";
 import { weekendPhase } from "@/features/motorsport/lib/calendar";
 import { formatDateRange } from "@/features/motorsport/lib/format";
 import { cGetMeeting, cGetStandings, cNow } from "@/features/motorsport/server/cached";
+import { DetailHero, FactList, HeroPill, SidePanel } from "@/features/motorsport/components/detail-hero";
 
 type Params = Promise<{ slug: string }>;
 
@@ -52,6 +53,8 @@ export default function RacePage({ params }: { params: Params }) {
   );
 }
 
+const CHAMP_COLOR: Record<string, string> = {"F1":"#d02e23","F2":"#2f9ff0","F3":"#4cbf2e"};
+
 async function RaceView({ params }: { params: Params }) {
   const { slug } = await params;
   const m = await cGetMeeting(slug);
@@ -77,37 +80,41 @@ async function RaceView({ params }: { params: Params }) {
 
   return (
     <article>
-      <header className="border-b border-line bg-surface-1">
-        <div className="page-container flex flex-col gap-4 py-10">
-          <nav aria-label="Breadcrumb" className="type-meta flex flex-wrap items-center gap-2">
-            <Link href={`/races?c=${m.championship}&season=${m.season}`} className="hover:text-ink-1">
-              {m.championship} {m.season} calendar
-            </Link>
-            <span aria-hidden>/</span>
-            <span>Round {m.round}</span>
-          </nav>
-          <p className="type-eyebrow flex flex-wrap items-center gap-2">
+      <DetailHero
+        color={CHAMP_COLOR[m.championship] ?? null}
+        watermark={m.round}
+        labelledBy="race-h"
+        eyebrow={
+          <>
+            <nav aria-label="Breadcrumb" className="w-full text-sm font-semibold text-[#3b4157]">
+              <Link href={`/races?c=${m.championship}&season=${m.season}`} className="underline-offset-2 hover:underline">
+                {m.championship} {m.season} calendar
+              </Link>
+              <span aria-hidden className="mx-2">/</span>
+              <span>Round {m.round}</span>
+            </nav>
             <ChampionshipBadge code={m.championship} />
-            <span>Round {m.round}</span>
-            <span>· {formatDateRange(m.startDate, m.endDate)}</span>
-            <span className={phase === "ONGOING" ? "text-accent" : undefined}>
-              · {phase === "ONGOING" ? "This weekend" : phase === "UPCOMING" ? "Upcoming" : "Completed"}
-            </span>
+            <HeroPill className="py-0.5 text-xs">Round {m.round}</HeroPill>
+            <HeroPill className="py-0.5 text-xs">{formatDateRange(m.startDate, m.endDate)}</HeroPill>
+            <HeroPill className={phase === "ONGOING" ? "bg-accent py-0.5 text-xs text-white" : phase === "UPCOMING" ? "bg-sun py-0.5 text-xs" : "bg-grass py-0.5 text-xs"}>
+              {phase === "ONGOING" ? "This weekend" : phase === "UPCOMING" ? "Upcoming" : "Completed"}
+            </HeroPill>
             {m.provenance.isFixture && <FixtureBadge />}
-          </p>
-          <h1 className="type-hero text-ink-1">{m.name}</h1>
-          {m.officialName && <p className="text-sm text-ink-2">{m.officialName}</p>}
-          <p className="text-ink-2">
-            <Link href={`/races?circuit=${m.circuit.slug}`} className="font-semibold text-ink-1 hover:underline">
-              {m.circuit.name}
-            </Link>
-            {[m.circuit.locality, m.country].filter(Boolean).length ? ` · ${[m.circuit.locality, m.country].filter(Boolean).join(", ")}` : ""}
-          </p>
-          <ProvenanceNote provenance={m.provenance} />
-        </div>
-      </header>
+          </>
+        }
+        script={m.officialName && m.officialName !== m.name ? m.officialName : undefined}
+        title={m.name}
+      >
+        <p className="font-semibold text-[#3b4157]">
+          <Link href={`/races?circuit=${m.circuit.slug}`} className="font-bold text-[#101421] underline-offset-2 hover:underline">
+            {m.circuit.name}
+          </Link>
+          {[m.circuit.locality, m.country].filter(Boolean).length ? ` · ${[m.circuit.locality, m.country].filter(Boolean).join(", ")}` : ""}
+        </p>
+        <ProvenanceNote provenance={m.provenance} />
+      </DetailHero>
 
-      <div className="page-container grid gap-12 py-10 lg:grid-cols-12">
+      <div className="page-container grid gap-12 py-12 lg:grid-cols-12">
         <div className="flex flex-col gap-12 lg:col-span-8">
           <section aria-labelledby="results-h">
             <SectionHeader eyebrow="Classification" title={<span id="results-h">Session results</span>} />
@@ -168,9 +175,9 @@ async function RaceView({ params }: { params: Params }) {
           </section>
         </div>
 
-        <aside className="flex flex-col gap-10 lg:col-span-4">
+        <aside className="flex flex-col gap-8 lg:col-span-4">
           <section aria-labelledby="schedule-h">
-            <h2 id="schedule-h" className="type-eyebrow mb-3">
+            <h2 id="schedule-h" className="mb-3 font-display text-xl uppercase text-ink-1">
               Weekend schedule
             </h2>
             {m.sessions.length ? (
@@ -182,45 +189,37 @@ async function RaceView({ params }: { params: Params }) {
             {m.provenance.isFixture && <p className="type-meta mt-1">Fixture timetable — not an official schedule.</p>}
           </section>
 
-          <section aria-labelledby="circuit-h">
-            <h2 id="circuit-h" className="type-eyebrow mb-3">
-              Circuit
-            </h2>
-            <dl className="divide-y divide-line border-y border-line text-sm">
-              {[
+          <SidePanel id="circuit-h" title="Circuit" tone="bg-sky">
+            <FactList
+              rows={[
                 ["Name", m.circuit.name],
                 ["Location", [m.circuit.locality, m.circuit.country].filter(Boolean).join(", ") || null],
                 ["Length", m.circuit.lengthKm != null ? `${m.circuit.lengthKm} km` : null],
                 ["Turns", m.circuit.turns != null ? String(m.circuit.turns) : null],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-2.5">
-                  <dt className="text-ink-3">{k}</dt>
-                  <dd className="text-right text-ink-1">{v ?? "—"}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href={`/races?circuit=${m.circuit.slug}`} className="type-meta mt-3 inline-block hover:text-ink-1">
+              ]}
+            />
+            <Link href={`/races?circuit=${m.circuit.slug}`} className="pill mt-4 inline-flex border-2 border-line-strong bg-sun px-4 py-1.5 text-sm font-bold text-[#101421] shadow-sticker-sm hover:bg-sun-soft">
               All events at this circuit →
             </Link>
-          </section>
+          </SidePanel>
 
           {(m.prev || m.next) && (
-            <nav aria-label="Adjacent rounds" className="grid grid-cols-2 gap-px border border-line bg-line text-sm">
+            <nav aria-label="Adjacent rounds" className="grid grid-cols-2 gap-3 text-sm font-bold">
               {m.prev ? (
-                <Link href={`/races/${m.prev.slug}`} className="bg-surface-1 p-3 hover:bg-surface-2">
+                <Link href={`/races/${m.prev.slug}`} className="sticker-sm sticker-hover p-3">
                   <span className="type-meta block">← Previous</span>
                   {m.prev.name}
                 </Link>
               ) : (
-                <span className="bg-surface-1" />
+                <span />
               )}
               {m.next ? (
-                <Link href={`/races/${m.next.slug}`} className="bg-surface-1 p-3 text-right hover:bg-surface-2">
+                <Link href={`/races/${m.next.slug}`} className="sticker-sm sticker-hover p-3 text-right">
                   <span className="type-meta block">Next →</span>
                   {m.next.name}
                 </Link>
               ) : (
-                <span className="bg-surface-1" />
+                <span />
               )}
             </nav>
           )}

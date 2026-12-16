@@ -25,14 +25,14 @@ export default function NotFound() {
               <Link href="/" className="inline-flex h-10 items-center bg-accent px-4 font-display text-sm font-semibold tracking-wide text-accent-ink uppercase hover:bg-accent/90">
                 Back to home
               </Link>
-              <Link href="/search" className="inline-flex h-10 items-center border border-line-strong px-4 font-display text-sm font-semibold tracking-wide text-ink-1 uppercase hover:bg-surface-2">
+              <Link href="/search" className="inline-flex h-10 items-center rounded-full border-2 border-line-strong bg-white px-5 shadow-sticker-sm font-display text-sm tracking-wide text-ink-1 uppercase hover:bg-surface-2">
                 Search
               </Link>
             </div>
           </div>
           <nav aria-label="Popular sections" className="md:col-span-4 md:col-start-9">
             <p className="type-eyebrow mb-3">Pit lane exits</p>
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
               {[
                 ["/news", "Latest news"],
                 ["/drivers", "Drivers"],
@@ -40,7 +40,7 @@ export default function NotFound() {
                 ["/championships", "Standings"],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="flex justify-between py-3 font-display font-semibold text-ink-2 uppercase italic hover:text-ink-1">
+                  <Link href={href} className="flex justify-between py-3 font-display font-semibold text-ink-2 uppercase hover:text-ink-1">
                     {label} <span aria-hidden>→</span>
                   </Link>
                 </li>

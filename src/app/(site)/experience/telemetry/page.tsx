@@ -50,7 +50,7 @@ const rowCls = (active: boolean) =>
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title} className="grid content-start gap-2">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+      <p className="-rotate-2 font-script text-2xl font-bold normal-case tracking-normal text-accent">
         <span className="text-accent">{String(n).padStart(2, "0")}</span> {title}
       </p>
       {children}
@@ -138,7 +138,7 @@ async function TelemetryContent({ searchParams }: { searchParams: SearchParams }
           {!session || !driver ? (
             <p className="border border-dashed border-line p-4 text-sm text-ink-3">Choose a driver to load their fastest lap.</p>
           ) : (
-            <form action="/experience/telemetry" className="flex items-end gap-2 border border-line bg-surface-1 p-3">
+            <form action="/experience/telemetry" className="flex items-end gap-2 rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm p-3">
               <input type="hidden" name="session" value={session.sessionKey} />
               <input type="hidden" name="driver" value={driver.driverNumber} />
               <label className="grid flex-1 gap-1">

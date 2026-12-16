@@ -16,8 +16,8 @@ const FLAG_TONE: Record<string, string> = {
 
 export function RaceControlFeed({ messages }: { messages: RaceControlMessage[] }) {
   return (
-    <section aria-labelledby="rc-title" className="border border-line bg-surface-1">
-      <h2 id="rc-title" className="border-b border-line px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+    <section aria-labelledby="rc-title" className="rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm">
+      <h2 id="rc-title" className="rounded-t-[12px] border-b-2 border-line-strong bg-salmon px-3 py-2 font-display text-lg uppercase leading-none text-[#101421]">
         Race control
       </h2>
       {messages.length === 0 ? (
@@ -27,7 +27,7 @@ export function RaceControlFeed({ messages }: { messages: RaceControlMessage[] }
       ) : (
         <ol className="max-h-[420px] overflow-y-auto">
           {messages.map((m, idx) => (
-            <li key={`${m.at}-${idx}`} className="flex gap-3 border-b border-line/60 px-3 py-2 last:border-b-0">
+            <li key={`${m.at}-${idx}`} className="flex gap-3 border-b-2 border-dashed border-line px-3 py-2 last:border-b-0">
               <span className={cn("mt-1 h-3 w-1 shrink-0", (m.flag && FLAG_TONE[m.flag]) || "bg-line-strong")} aria-hidden />
               <div className="min-w-0">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
@@ -59,8 +59,8 @@ function Stat({ label, value, unit }: { label: string; value: number | string | 
 
 export function WeatherPanel({ weather }: { weather: WeatherSnapshot | null }) {
   return (
-    <section aria-labelledby="wx-title" className="border border-line bg-surface-1">
-      <h2 id="wx-title" className="border-b border-line px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+    <section aria-labelledby="wx-title" className="rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm">
+      <h2 id="wx-title" className="rounded-t-[12px] border-b-2 border-line-strong bg-sky px-3 py-2 font-display text-lg uppercase leading-none text-[#101421]">
         Weather
       </h2>
       {weather ? (

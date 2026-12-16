@@ -45,17 +45,17 @@ async function ArticleView({ params }: { params: Params }) {
 
   return (
     <>
-      <article className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0">
+      <article className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="sticker min-w-0 p-5 md:p-8">
           <div className="flex flex-wrap items-center gap-2 type-meta">
-            {a.isBreaking && <span className="bg-accent-strong px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">Breaking</span>}
+            {a.isBreaking && <span className="rounded-full border-2 border-line-strong bg-accent px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-white">Breaking</span>}
             {a.championships.map((c) => (
               <ChampionshipBadge key={c} code={c} />
             ))}
-            <span>{CATEGORY_LABELS[a.category]}</span>
+            <span className="rounded-full border-2 border-line-strong bg-lilac px-2.5 py-0.5 text-[11px] font-bold text-[#101421]">{CATEGORY_LABELS[a.category]}</span>
             {a.provenance.isFixture && <FixtureBadge />}
           </div>
-          <h1 className="mt-3 max-w-4xl font-display text-3xl font-bold leading-[1.04] tracking-tight text-ink-1 stretch-semi md:text-[46px]">{a.title}</h1>
+          <h1 className="mt-4 max-w-4xl font-display text-3xl leading-[1.08] text-ink-1 [text-shadow:-2px_2px_0_var(--color-sun)] md:text-[44px]">{a.title}</h1>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 type-meta">
             <a href={a.publisher.homepage} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink-1 hover:underline">
               {a.publisher.name}
@@ -75,7 +75,7 @@ async function ArticleView({ params }: { params: Params }) {
           <ImageWithScrim src={a.imageUrl} alt="" ratio="16/9" scrim="none" priority credit={a.imageUrl ? `Image: ${a.publisher.name}` : null} className="mt-6" />
 
           {a.excerpt ? (
-            <blockquote className="mt-6 border-l-2 border-accent pl-4">
+            <blockquote className="mt-6 rounded-[18px] border-2 border-line-strong bg-sun-soft/40 p-5">
               <p className="text-lg leading-relaxed text-ink-1 md:text-xl">{a.excerpt}</p>
               <footer className="mt-2 type-meta">Excerpt as published in the {a.publisher.name} feed</footer>
             </blockquote>
@@ -94,7 +94,7 @@ async function ArticleView({ params }: { params: Params }) {
           </p>
 
           {a.duplicateOf && (
-            <p className="mt-6 border border-line bg-surface-1 px-4 py-3 text-sm text-ink-2">
+            <p className="mt-6 rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm px-4 py-3 text-sm text-ink-2">
               First reported elsewhere:{" "}
               <Link href={`/news/${a.duplicateOf.id}`} className="text-ink-1 underline underline-offset-4">
                 {a.duplicateOf.title}
@@ -106,7 +106,7 @@ async function ArticleView({ params }: { params: Params }) {
         <aside className="flex flex-col gap-6">
           {a.tags.length > 0 && (
             <section aria-labelledby="tags-h">
-              <h2 id="tags-h" className="type-eyebrow mb-3">
+              <h2 id="tags-h" className="mb-3 font-display text-xl uppercase text-ink-1">
                 In this story
               </h2>
               <ArticleTags tags={a.tags} max={12} />
@@ -114,10 +114,10 @@ async function ArticleView({ params }: { params: Params }) {
           )}
           {a.alsoReportedBy.length > 0 && (
             <section aria-labelledby="also-h">
-              <h2 id="also-h" className="type-eyebrow mb-3">
+              <h2 id="also-h" className="mb-3 font-display text-xl uppercase text-ink-1">
                 Also reported by
               </h2>
-              <ul className="divide-y divide-line border-y border-line">
+              <ul className="divide-y-2 divide-dashed divide-line rounded-[22px] border-[2.5px] border-line-strong bg-surface-1 px-4 shadow-sticker">
                 {a.alsoReportedBy.map((c) => (
                   <li key={c.id} className="py-2.5">
                     <a href={c.url} target="_blank" rel="noopener noreferrer" className="group block">

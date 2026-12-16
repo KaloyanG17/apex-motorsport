@@ -151,7 +151,7 @@ function Hud({ prep, store }: { prep: PreparedTelemetry; store: StoreApi<Playbac
   const t = useStore(store, (s) => s.t);
   const s = interpolateSample(prep, t);
   return (
-    <div className="grid gap-3 border border-line bg-surface-1 p-4 sm:grid-cols-[auto_1fr]">
+    <div className="grid gap-3 rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm p-4 sm:grid-cols-[auto_1fr]">
       <div className="flex items-end gap-5">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-wider text-ink-3">Speed</p>
@@ -239,7 +239,7 @@ function Controls({ prep, store }: { prep: PreparedTelemetry; store: StoreApi<Pl
   const rate = useStore(store, (s) => s.rate);
   const set = useStore(store, (s) => s.set);
   return (
-    <div className="flex flex-wrap items-center gap-2 border border-line bg-surface-1 p-2">
+    <div className="flex flex-wrap items-center gap-2 rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm p-2">
       <button
         type="button"
         onClick={() => set({ playing: !playing })}
@@ -357,7 +357,7 @@ export function TelemetryReplay({ layout, lap, color = "#ff3b1f", driverLabel, c
           className="aspect-[4/3] w-full border border-line md:aspect-[16/9]"
           overlay={
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-baseline justify-between gap-2 bg-gradient-to-b from-surface-0/90 to-transparent p-3 pb-8">
-              <p className="font-display text-lg font-bold uppercase italic text-ink-1">
+              <p className="font-display text-lg font-bold uppercase text-ink-1">
                 <span className="mr-2 inline-block h-3 w-1 align-middle" style={{ backgroundColor: col }} aria-hidden />
                 {label}
               </p>
@@ -373,14 +373,14 @@ export function TelemetryReplay({ layout, lap, color = "#ff3b1f", driverLabel, c
           <Marker prep={prep} store={store} map={map} color={col} label={label} />
         </StudioCanvas>
       ) : (
-        <p className="border border-line bg-surface-1 p-4 text-sm text-ink-2">
+        <p className="rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm p-4 text-sm text-ink-2">
           This lap has no position samples and no circuit layout is available, so only the telemetry traces are shown.
         </p>
       )}
       <Controls prep={prep} store={store} />
       <Hud prep={prep} store={store} />
       {charts.length > 0 && (
-        <div className="border border-line bg-surface-1 px-4 py-1">
+        <div className="rounded-[14px] border-2 border-line-strong bg-surface-1 shadow-sticker-sm px-4 py-1">
           {charts.map((c) => (
             <Chart key={c.k} prep={prep} store={store} k={c.k} label={c.label} max={c.max} color={c.color} />
           ))}
