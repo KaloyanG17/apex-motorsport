@@ -68,7 +68,7 @@ export function ActiveFilters({ filter, facets, onPatch, onClear }: { filter: Ne
           </Chip>
         ))}
       </ChipGroup>
-      <button type="button" onClick={onClear} className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3 underline-offset-4 hover:text-ink-1 hover:underline">
+      <button type="button" onClick={onClear} className="text-[13px] font-extrabold text-ink-3 underline-offset-4 hover:text-accent hover:underline">
         Clear all
       </button>
     </div>

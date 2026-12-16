@@ -10,6 +10,7 @@ import type { NewsFacets } from "../lib/types";
 import { ActiveFilters } from "./active-filters";
 import { ArticleCard } from "./article-card";
 import { FilterPanel } from "./filter-panel";
+import { PickBoard } from "./pick-board";
 import { useNewsFeed } from "./use-news-feed";
 
 const DESKTOP = "(min-width: 1024px)";
@@ -147,6 +148,8 @@ export function NewsExplorer({ initialFilter, initialPage, facets }: { initialFi
           <ActiveFilters filter={filter} facets={facets} onPatch={patch} onClear={clearAll} />
         </div>
       </div>
+
+      <PickBoard filter={filter} facets={facets} onPatch={patch} />
 
       <div className={cn("grid gap-6", panelOpen && isDesktop && "lg:grid-cols-[minmax(0,1fr)_360px]")}>
         <div className={cn("min-w-0 transition-opacity duration-[var(--dur-2)]", refreshing && "opacity-60")} aria-busy={feed.isFetching}>
